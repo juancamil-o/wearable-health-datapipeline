@@ -1,0 +1,152 @@
+# Data Quality Checks
+
+## Legend
+- **Severity** follows D-002 (`DECISIONS.md`): `ERROR` fails the run, `QUARANTINE`
+  removes the row from silver, `WARNING` keeps the row with a `dq_flags` entry.
+  Every check is counted in the DQ report, including those with 0 violations.
+- **All severities and actions in this file are proposals.** Confirm before implementing.
+- **`TBD`** = pending decision. Do not implement until it is decided and recorded.
+- **Config keys** are constants in `config.py`. Values are not decided yet.
+- **Ranges** are written `[min, max]`. Whether bounds are inclusive is `TBD`.
+- Every cleaning action needs a unit test, a fixture that reproduces the defect,
+  and a count in the DQ report (`CLAUDE.md`).
+- Dimensions (`participants`, `device_metadata`) are never quarantined: an invalid
+  field is set to null and flagged (D-002 rule 3).
+
+---
+
+## 0. Files and schema (all sources)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| FS-01 | The 3 CSV files exist | ERROR | — | — |
+| FS-02 | `sleep.json`, `steps.json`, `heart_rate.json` exist for every participant | WARNING (report coverage gap) | — | — |
+| FS-03 | File is parseable (valid CSV / valid JSON array) | ERROR | — | — |
+| FS-04 | Expected columns / keys are present | ERROR | — | `EXPECTED_SCHEMAS` |
+| FS-05 | No unexpected columns / keys | WARNING (report) | — | `EXPECTED_SCHEMAS` |
+| FS-06 | Values cast to the declared type (int, float, date, timestamp) | QUARANTINE (facts) / null + flag (dimensions) | — | — |
+| FS-07 | Strings normalized before enum/format checks (whitespace, case, BOM) | — | `TBD` (trim / lowercase / strip BOM) | — |
+
+## 1. `participants.csv` (dimension)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| PAR-01 | `participant_id` not null and matches pattern | ERROR (a dimension row without a key can be neither kept nor nulled) | — | `PARTICIPANT_ID_PATTERN` |
+| PAR-02 | `participant_id` unique | — | Drop exact duplicates; conflicting duplicates `TBD` | — |
+| PAR-03 | `device_id` not null and matches pattern | WARNING | Null + flag | `DEVICE_ID_PATTERN` |
+| PAR-04 | `device_id` unique across participants | `TBD` | `TBD` | — |
+| PAR-05 | `age` in range | WARNING | Null + flag | `AGE_MIN`, `AGE_MAX` |
+| PAR-06 | `height_cm` in range | WARNING | Null + flag | `HEIGHT_CM_MIN`, `HEIGHT_CM_MAX` |
+| PAR-07 | `gender` in allowed values | WARNING | Null + flag | `GENDER_VALUES` |
+| PAR-08 | `chronotype` in allowed values | WARNING | Null + flag (participant excluded from cohort comparison) | `CHRONOTYPE_VALUES` |
+| PAR-09 | `max_heart_rate` in range | WARNING | Null + flag | `MAX_HR_MIN`, `MAX_HR_MAX` |
+| PAR-10 | `max_heart_rate` consistent with `220 − age` within tolerance | WARNING | Flag only | `MAX_HR_OFFSET_TOLERANCE` |
+| PAR-11 | Row count equals expected participants | WARNING (report) | — | `EXPECTED_PARTICIPANTS` |
+
+## 2. `device_metadata.csv` (dimension)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| DEV-01 | `participant_id` exists in `participants` | WARNING | Flag (orphan device) | — |
+| DEV-02 | `device_id` exists in `participants` | WARNING | Flag | — |
+| DEV-03 | The `(participant_id, device_id)` pair matches `participants.csv` | WARNING | Which source wins: `TBD` | — |
+| DEV-04 | `device_id` unique; `participant_id` unique | — | Drop exact duplicates; conflicting duplicates `TBD` | — |
+| DEV-05 | Every participant has a device row | WARNING (report) | — | — |
+| DEV-06 | `wear_site` in allowed values | WARNING | Null + flag | `WEAR_SITE_VALUES` |
+| DEV-07 | `calibration_date` is a valid ISO date | WARNING | Null + flag | — |
+| DEV-08 | `calibration_date` is before the study start | WARNING | Flag only | `STUDY_START` |
+| DEV-09 | `firmware_version` matches the version pattern | WARNING | Fill from `device_label` when blank | `FIRMWARE_PATTERN` |
+| DEV-10 | `device_label` is parseable (firmware and SN extractable) | WARNING | Flag | `DEVICE_LABEL_PATTERN` |
+| DEV-11 | Label firmware equals `firmware_version` when both present | WARNING | Overwrite with label vs fill-only: `TBD` | — |
+| DEV-12 | Label SN equals `device_id` | WARNING | Which wins: `TBD` | — |
+
+## 3. `wellness_survey.csv` (fact)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| SUR-01 | `participant_id` exists in `participants` | QUARANTINE | — | — |
+| SUR-02 | `date` is a valid ISO date within the study window | QUARANTINE | — | `STUDY_START`, `STUDY_END` |
+| SUR-03 | `(participant_id, date)` unique | — | Drop exact duplicates; conflicting duplicates `TBD` | — |
+| SUR-04 | Scores are integers (not `3.5`, not strings) | `TBD` | Quarantine row vs null field: `TBD` | — |
+| SUR-05 | Each score within its scale (fatigue 1–5, stress 1–5, readiness 0–10, sleep quality 1–5) | `TBD` | Quarantine row vs null field: `TBD` | `SURVEY_SCORE_RANGES` |
+| SUR-06 | Surveys per participant vs expected days | WARNING (report) | — | `EXPECTED_STUDY_DAYS` |
+
+## 4. `sleep.json` (fact: sessions and stages)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| SLP-01 | Record `participant_id` equals the folder name | QUARANTINE | — | — |
+| SLP-02 | `participant_id` exists in `participants` | QUARANTINE | — | — |
+| SLP-03 | `date` (wake-up date) is valid and within the study window | QUARANTINE | — | `STUDY_START`, `STUDY_END` |
+| SLP-04 | `(participant_id, date)` unique | — | Drop exact duplicates; conflicting duplicates `TBD` | — |
+| SLP-05 | Sessions per participant vs expected nights | WARNING (report) | — | `EXPECTED_STUDY_DAYS` |
+| SLP-06 | Timestamps parseable and naive with `.000` (no `Z` / offset) | QUARANTINE if unparseable | `Z` / offset handling `TBD` | — |
+| SLP-07 | `sleep_onset < sleep_end` | QUARANTINE | — | — |
+| SLP-08 | Session duration in plausible range | WARNING | — | `SLEEP_DURATION_MIN_H`, `SLEEP_DURATION_MAX_H` |
+| SLP-09 | Date of `sleep_end` equals `date` | `TBD` | `TBD` | — |
+| SLP-10 | `efficiency_pct` in range | WARNING | `TBD` | `EFFICIENCY_PCT_MIN`, `EFFICIENCY_PCT_MAX` |
+| SLP-11 | `restlessness` in range | WARNING | `TBD` | `RESTLESSNESS_MIN`, `RESTLESSNESS_MAX` |
+| SLP-12 | `stages` non-empty with the expected number of stages | `TBD` | `TBD` | `EXPECTED_STAGE_COUNT` |
+| SLP-13 | Each `stage` in allowed values | QUARANTINE (session) | — | `STAGE_VALUES` |
+| SLP-14 | Stage order is `light → deep → rem → light → awake` | `TBD` | `TBD` | `EXPECTED_STAGE_ORDER` |
+| SLP-15 | `start_time < end_time` for every stage | QUARANTINE (session) | — | — |
+| SLP-16 | Stages are contiguous: `stages[n].end_time == stages[n+1].start_time` | `TBD` | `TBD` | — |
+| SLP-17 | `duration_min` is an integer ≥ 0 and equals `end_time − start_time` in whole minutes | `TBD` | Which value wins: `TBD` | — |
+| SLP-18 | `stages[0].start_time == sleep_onset` and `stages[-1].end_time == sleep_end` | `TBD` | `TBD` | — |
+| SLP-19 | Reported `efficiency_pct` matches the value recomputed from stages | WARNING | Flag (formula `TBD`) | `EFFICIENCY_TOLERANCE_PCT` |
+| SLP-20 | Sessions on consecutive nights do not overlap | WARNING | — | — |
+
+## 5. `steps.json` (fact: minute grain)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| STP-01 | Record `participant_id` equals the folder name | QUARANTINE | — | — |
+| STP-02 | `timestamp` parseable | QUARANTINE | — | — |
+| STP-03 | `timestamp` is naive local (count `Z` / offset records) | — | Convert to study-local time (UTC-05:00) | `STUDY_UTC_OFFSET` |
+| STP-04 | `timestamp` seconds == `00` | `TBD` | Round / floor / quarantine: `TBD` | — |
+| STP-05 | `timestamp` within the study window | QUARANTINE | — | `STUDY_START`, `STUDY_END` |
+| STP-06 | `(participant_id, timestamp)` unique | — | Drop exact duplicates; conflicting duplicates `TBD` | — |
+| STP-07 | `steps` integer and ≥ hard minimum | QUARANTINE | — | `STEPS_HARD_MIN` |
+| STP-08 | `steps` ≤ hard maximum (physically impossible) | QUARANTINE | — | `STEPS_HARD_MAX` |
+| STP-09 | `steps` > soft maximum (dictionary: bursts may exceed 30) | WARNING | Flag | `STEPS_SOFT_MAX` |
+| STP-10 | Coverage: minutes per participant-day and per participant | WARNING (report) | Minimum coverage for a valid day `TBD` | `MINUTES_PER_DAY`, `MIN_DAY_COVERAGE` |
+
+## 6. `heart_rate.json` (fact: minute grain)
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| HR-01 | Record `participant_id` equals the folder name | QUARANTINE | — | — |
+| HR-02 | `timestamp` parseable | QUARANTINE | — | — |
+| HR-03 | `timestamp` is naive local (count `Z` records) | — | Convert `Z` to study-local time (UTC-05:00) | `STUDY_UTC_OFFSET` |
+| HR-04 | After conversion, no collision with a naive record for the same minute | — | Tie-break `TBD` | — |
+| HR-05 | `timestamp` seconds == `00` | `TBD` | Round / floor / quarantine: `TBD` | — |
+| HR-06 | `timestamp` within the study window | QUARANTINE | — | `STUDY_START`, `STUDY_END` |
+| HR-07 | `(participant_id, timestamp)` unique | — | Drop exact duplicates; conflicting duplicates `TBD` | — |
+| HR-08 | `heart_rate_bpm` integer within hard range (physiologically impossible outside) | QUARANTINE | — | `HR_HARD_MIN`, `HR_HARD_MAX` |
+| HR-09 | `heart_rate_bpm` outside soft range (dictionary: 40–200) | WARNING | Flag | `HR_SOFT_MIN`, `HR_SOFT_MAX` |
+| HR-10 | `heart_rate_bpm` above the participant's `max_heart_rate` | WARNING | Flag | — |
+| HR-11 | Stuck sensor: run of identical values ≥ N minutes (must not fire on stable sleep HR) | `TBD` | `TBD` | `STUCK_SENSOR_MIN_RUN_MINUTES` |
+| HR-12 | Coverage: minutes per participant-day and per participant | WARNING (report) | — | `MINUTES_PER_DAY`, `MIN_DAY_COVERAGE` |
+
+## 7. Cross-source
+
+| ID | Rule | Severity | Cleaning action | Config key |
+|---|---|---|---|---|
+| XS-01 | Steps and HR minute grids match per participant | WARNING (report) | — | — |
+| XS-02 | Steps during sleep sessions are near zero | WARNING | Flag | `STEPS_DURING_SLEEP_MAX` |
+| XS-03 | Mean HR during sleep is lower than awake, per participant | WARNING (monitoring) | — | — |
+| XS-04 | Survey dates align with sleep wake-up dates | WARNING (report) | — | — |
+| XS-05 | Quarantine rate per source file ≤ threshold, else escalate | ERROR (D-002 rule 2) | — | `QUARANTINE_RATE_MAX` |
+
+## 8. Output invariants (silver and gold)
+
+These must hold after cleaning. Duplicates are handled as cleaning on the input;
+any duplicate that survives into the output is an ERROR.
+
+| ID | Rule | Severity | Config key |
+|---|---|---|---|
+| OUT-01 | Primary key unique in every silver and gold table | ERROR | — |
+| OUT-02 | Key columns not null | ERROR | — |
+| OUT-03 | Referential integrity: every fact `participant_id` exists in the participant dimension | ERROR | — |
+| OUT-04 | Reconciliation per source: raw rows = silver rows + quarantined rows + rows removed by cleaning | ERROR | — |
+| OUT-05 | Idempotency: two consecutive runs on the same input produce identical row counts and checksums | Test (CI) | — |
