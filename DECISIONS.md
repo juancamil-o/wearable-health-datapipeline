@@ -36,9 +36,9 @@ when to revisit.
 - **Constraints are not enforced by the engine** (PK uniqueness, referential
   integrity, not null): they are verified by tests and pipeline checks.
 - **No transactions or `MERGE` on plain Parquet:** idempotency is achieved by
-  overwriting whole partitions. The partition key is still pending.
-- Natural cloud mapping: Parquet on S3, queried with Athena/Glue. The detailed
-  local ↔ cloud mapping is pending (separate architecture decision).
+  overwriting whole partitions. Partition key and publish mechanism: D-006 (A-19, A-20).
+- Natural cloud mapping: Parquet on S3, queried with Athena/Glue. Detailed
+  local ↔ cloud mapping: D-007 (A-30).
 
 ### When to revisit
 Reference: 1 participant-year ≈ 525k minutes ≈ 1M rows with two signals.
@@ -103,12 +103,252 @@ Rules:
 
 ---
 
+## D-003 — Data quality rules (resolution of the `Checks.md` TBDs)
+
+**Date:** 2026-10-01
+**Status:** Accepted, except the items listed under "Pending" below.
+**Source:** decision form `1. Data Quality/Open_Decisions.md` (IDs below match the form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| P-01 | Input checks vs output invariants | Input checks detect and feed cleaning. Output invariants (PK unique, key not null, FK, reconciliation) are always ERROR. | Raw duplicates as ERROR (the run could never complete). |
+| P-02 | Non-TBD proposals in `Checks.md` | All accepted as proposed, including dropping exact duplicates. | Reviewing one by one. |
+| G-01 | Range bounds | Inclusive `[min, max]`. | Half-open; per-check. |
+| G-02 | String normalization | Trim whitespace and strip BOM; lowercase `gender`, `wear_site`, `stage`; uppercase `chronotype` and IDs. Each change is counted. | Trim only (case mismatch invalid); no normalization. |
+| G-03 | Conflicting duplicates (same key, different values) | **The last occurrence in source-file order wins**, for facts and dimensions. | Keep none (quarantine all copies); first occurrence wins; aggregate values. |
+| D-01 | Same `device_id` on several participants | Resolve with `device_metadata` when it confirms exactly one pair; otherwise null + flag on all affected participants. | Always null + flag; ERROR. |
+| D-02 | `(participant_id, device_id)` differs between `participants.csv` and `device_metadata.csv` | Tiebreak with the SN parsed from `device_label`; if it matches neither, `participants.csv` wins. | `participants.csv` always wins; `device_metadata.csv` always wins. |
+| D-03 | Label firmware vs `firmware_version` | The label always wins (overwrite, counted). | Fill only when blank; keep both columns. |
+| D-04 | Label SN vs `device_id` | Resolved by the D-02 rule. | `device_id` wins; label SN wins. |
+| S-01 | Survey score out of scale or not an integer | **Clamp out-of-scale values to the scale; round non-integer numeric values (half up).** Clamped / rounded scores get a WARNING flag. A non-numeric score is set to null + WARNING; the row stays (survey-only exception to FS-06). | Null the field; quarantine the row; half-even or half-down rounding; no flag; quarantining rows with a non-numeric score. |
+| SL-01 | Sleep timestamps with `Z` / offset | Convert to study-local time (UTC-05:00), counted. | Quarantine the session. |
+| SL-02 | Date of `sleep_end` ≠ `date` | Keep `date`; WARNING. | Recompute `date`; quarantine. |
+| SL-03 | `efficiency_pct` / `restlessness` out of range | Null the field + WARNING; keep the session. | Quarantine; clamp. |
+| SL-04 | Number of stages ≠ expected | **Any count ≠ expected (including empty) → QUARANTINE the session.** | Only empty → quarantine; WARNING for all. |
+| SL-05 | Stage order | Sort stages by `start_time`, then re-check; if still out of order → WARNING, keep. | WARNING without sorting; quarantine. |
+| SL-06 | Stage gaps / overlaps | **WARNING for both; keep the session.** | Overlap → quarantine; quarantine both. |
+| SL-07 | `duration_min` ≠ `end_time − start_time` | Timestamps win: recompute `duration_min`, rounded to the nearest whole minute (half up); counted. | `duration_min` wins; tolerance + quarantine; floor. |
+| SL-08 | First/last stage ≠ `sleep_onset` / `sleep_end` | **Recompute `sleep_onset` / `sleep_end` from the first stage start / last stage end;** counted. | Keep reported values + WARNING; quarantine. |
+| SL-09 | Sleep metric definitions | `sleep_efficiency_pct = total_sleep_min / sum(duration_min of all stages, incl. awake) × 100`. `deep_sleep_pct = deep_min / total_sleep_min × 100`. Publish the recomputed efficiency; keep the reported one as `reported_efficiency_pct`. | Time-in-bed denominators; using the reported `efficiency_pct`; dropping the reported value. |
+| M-01 | Minute timestamp with seconds ≠ `00` | Floor to the minute; counted. | Round to nearest; quarantine. |
+| M-02 | Collision after converting `Z` timestamps | Apply G-03 (identical → drop one; different → last occurrence wins). | Naive record wins; converted `Z` record wins. |
+| M-03 | Days with low minute coverage | Keep the day in daily tables with a `coverage_pct` column and a flag below `MIN_DAY_COVERAGE`; flagged days are excluded from cohort aggregates. | Drop the day from gold; report coverage only. |
+| M-04 | Stuck heart-rate sensor | Detect a run of identical `heart_rate_bpm` ≥ `STUCK_SENSOR_MIN_RUN_MINUTES` (value chosen after profiling). QUARANTINE the whole run, including its first value. | Require steps > 0 during the run; rolling variance; WARNING only; interpolation; keeping the first value. |
+| C-01 | Thresholds the dictionary does not give | Set after profiling: distributions are reported, the user picks each value. | Literature / physiological defaults now. |
+
+### Confirmed constants (from the data dictionary)
+`STUDY_START` = 2026-01-08, `STUDY_END` = 2026-02-04, `STUDY_UTC_OFFSET` = −05:00,
+`EXPECTED_PARTICIPANTS` = 50, `EXPECTED_STUDY_DAYS` = 28, `MINUTES_PER_DAY` = 1440,
+`PARTICIPANT_ID_PATTERN` = `^P\d{3}$`, `DEVICE_ID_PATTERN` = `^FBT-\d{4}-[0-9A-F]{8}$` (hex suffix),
+`FIRMWARE_PATTERN` = `^\d+\.\d+\.\d+$`, `GENDER_VALUES` = {male, female},
+`CHRONOTYPE_VALUES` = {A, B}, `WEAR_SITE_VALUES` = {wrist_dominant, wrist_nondominant},
+`SURVEY_SCORE_RANGES` = fatigue 1–5, stress 1–5, readiness 0–10, sleep quality 1–5,
+`STAGE_VALUES` = {light, deep, rem, awake},
+`EXPECTED_STAGE_ORDER` = light → deep → rem → light → awake, `EXPECTED_STAGE_COUNT` = 5,
+`RESTLESSNESS` range 0–1, `EFFICIENCY_PCT` range 0–100, `STEPS_SOFT_MAX` = 30,
+`HR_SOFT_MIN` / `HR_SOFT_MAX` = 40 / 200, `STEPS_HARD_MIN` = 0.
+
+### Consequences
+- **G-03:** ingestion must keep each record's position in its source file (JSON array
+  index / CSV line number) so "last occurrence" is deterministic. Superseded rows are
+  counted as removed by cleaning in the reconciliation (OUT-04).
+- **SL-06:** overlapping stages inflate `total_sleep_min` and `sleep_efficiency_pct`
+  for flagged sessions; consumers must rely on the flag.
+- **SL-08 + SL-02:** the `sleep_end` date check (SLP-09) runs after `sleep_onset` /
+  `sleep_end` are recomputed from the stages.
+- **Rounding differs by purpose:** minute timestamps are floored (M-01, "the minute it
+  occurred in"); stage durations and survey scores are rounded half up (SL-07, S-01).
+  Half up must be implemented explicitly and covered by a unit test: Python's `round()`
+  rounds half to even (2.5 → 2); DuckDB's `round()` is understood to round half away
+  from zero (equal to half up for these non-negative values), to be verified when
+  implementing.
+- **S-01:** clamped values no longer reflect what the participant reported; the
+  WARNING flag lets consumers exclude them.
+
+### Pending within D-003
+- **C-01:** threshold values, after profiling.
+
+---
+
+## D-004 — Layers and silver model
+
+**Date:** 2026-10-01
+**Status:** Accepted
+**Source:** decision form `2. Architecture/Open_Decisions.md` (D-004 to D-008 come from
+it; IDs match the form; IDs with a letter suffix, e.g. A-08a, were follow-up questions).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| A-01 | Layers | Medallion: bronze → silver → gold. | raw → staging → marts (dbt style); two layers (loses cleaning traceability). |
+| A-02 | Sleep in silver | Two tables: session (PK `participant_id, date`) and stage (PK `participant_id, date, stage_seq`). | One session table with pivoted stage minutes (loses stage detail). |
+| A-03 | Steps and HR | One cleaned table per source, plus a unified minute table derived from both. Quarantining HR minutes (e.g. a stuck-sensor run) does not remove the steps of those minutes. | One combined table from the start (mixes lineage and flags of two sources); two tables joined by each consumer. |
+| A-04 | Minute grid | Dense in the unified table: participant × every minute of the study window, null where data is missing (50 × 40,320 = 2,016,000 rows). | Sparse (gaps become invisible). |
+| A-05 | Time zone | `ts_local` (naive, study-local UTC-05:00) is the primary column; `ts_utc` is kept alongside. | Local only (ambiguous if the study spans time zones); UTC only (every query must convert). |
+| A-06 | Day used to join sources | Local calendar day for activity and HR; a sleep session belongs to its wake-up `date`; a survey belongs to its `date`. | Sleep on its start date (contradicts the dictionary, misaligns the survey); wake-to-wake physiological day. |
+| A-07 | Quarantine and flags | One common quarantine table: `source`, `source_file`, `source_position`, `check_id`, `reason`, `raw_record` (JSON), `run_id`. `dq_flags` is a list of check IDs (e.g. `['HR-09', 'STP-09']`). | One quarantine table per source; one boolean column per check; delimited string. |
+
+### Consequences
+- **A-06:** the row for day D reads "last night's sleep → this morning's survey → today's
+  activity". Analyses of activity → sleep need a one-day lag.
+- **A-06:** per the dictionary, minute data starts at 2026-01-08 00:00, so the first night
+  (onset 2026-01-07) has no minute data before midnight. To verify during profiling.
+- **A-07:** adding a check never changes the schema of the silver tables.
+
+---
+
+## D-005 — Consumers and gold
+
+**Date:** 2026-10-01
+**Status:** Accepted
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| A-08 | Serving clinical and biostatistics | Canonical silver + two gold marts: daily (clinical) and weekly (biostatistics). The weekly mart is materialized as an immutable snapshot per week. | Weekly as a view over daily (always latest, not reproducible); daily only (fails "different schema"). |
+| A-08a | Weekly snapshot timing and revisions | Week W is frozen once it has ended and `LOOKBACK_DAYS` have passed. If a later backfill changes W, a new version is published and previous versions are kept. | Freezing at week end (more versions); freezing once and never revising (biostatistics and clinical can diverge). |
+| A-09 | Clinical schema | One row per participant-day with all daily metrics: steps, HR, the sleep of the night ending that day, survey, `coverage_pct`, flags. | Minute detail refreshed daily; asking the recruiter first. |
+| A-10 | Biostatistics schema | One row per participant-week: aggregates (mean, standard deviation, n valid days) plus denormalized participant attributes (chronotype, age, gender). | Long format `(participant_id, week, metric, value)`; one row per participant with per-week columns; asking the recruiter first. |
+| A-11 | Week | Study week: days 1–7, 8–14, … from 2026-01-08 (a Thursday) → 4 full weeks. | ISO week (5 weeks, 2 of them partial). |
+| A-12 | Chronotype comparison | Average per participant first, then per cohort. Descriptive only: n participants, mean, median, standard deviation / IQR per cohort, and the between-cohort difference. | Pooling all nights / days; Mann-Whitney U + confidence intervals; regression adjustment. |
+| A-12a | WARNING-flagged values in gold aggregates | Included (WARNING = suspicious but plausible, D-002). Each gold row exposes how many flagged values it aggregates so consumers can filter. Exception already decided: low-coverage days are excluded from cohort aggregates (D-003 M-03). | Excluding every flagged value; deciding check by check. |
+| A-13 | Metrics in the deliverable query | All eight metrics defined below. | — |
+
+### Metric definitions (A-13)
+| Metric | Definition |
+|---|---|
+| `total_sleep_min` | D-003 SL-09. |
+| `sleep_efficiency_pct` | D-003 SL-09 (recomputed value). |
+| `deep_sleep_pct` | D-003 SL-09. |
+| Daily steps | Sum of `steps` over the day's minutes with data; no imputation. The day carries `coverage_pct`; days below `MIN_DAY_COVERAGE` are excluded from cohort aggregates (D-003 M-03). |
+| Active minutes per day | Count of the day's minutes with `steps > ACTIVE_MINUTE_STEPS_THRESHOLD`. |
+| Sleep midpoint | Midpoint between `sleep_onset` and `sleep_end` (after D-003 SL-08), expressed as minutes relative to 00:00 of the wake-up date (negative = before midnight). Averaged in minutes, displayed as HH:MM. Avoids the midnight wrap (23:30 and 00:30 average to 00:00, not 12:00). |
+| Resting HR | Mean `heart_rate_bpm` over the minutes of the sleep session (between `sleep_onset` and `sleep_end`), excluding quarantined minutes; assigned to the wake-up date (A-06). |
+| Survey scores | Mean `readiness_score` and mean `fatigue_score`. |
+
+Each metric is averaged per participant first, then per chronotype cohort (A-12).
+
+### Consequences
+- The exact columns of every silver and gold table are schemas: they are proposed and
+  approved before implementation (`CLAUDE.md`).
+- Participants with a null `chronotype` (D-003 / PAR-08) are excluded from the cohort
+  comparison.
+- **A-12a + D-003 SL-06:** nights with overlapping stages enter the aggregates with
+  inflated sleep totals; their flag count makes this visible.
+- Retention (D-006) must never delete a weekly snapshot version.
+- New config key: `ACTIVE_MINUTE_STEPS_THRESHOLD` (value after profiling).
+
+---
+
+## D-006 — Ingestion and execution
+
+**Date:** 2026-10-01
+**Status:** Accepted
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| A-15 | Source | Configurable: S3 URI or local path. Default is the local path `data/raw/`; reading from S3 is documented. DuckDB reads S3 through its `httpfs` extension. | S3 only; local only (no cloud read). |
+| A-15a | How the data reaches whoever runs the pipeline | The data is not committed (`data/` in `.gitignore`). `make fetch-data` downloads the public bucket into `data/raw/` without credentials (verified 2026-10-01: the bucket is publicly listable). Tests and CI use a small fixture dataset versioned in `tests/fixtures/`. | Git LFS; data only inside a zip delivery. |
+| A-16 | Raw / bronze | Exact copy of the source files (immutable, by ingestion date) + a bronze table holding values as text plus `source_file`, `source_position`, `ingested_at`, `run_id`. | Bronze table only (not reproducible if the source changes); file copy only (no per-record lineage). |
+| A-17 | Execution mode | Incremental by date: `--run-date D` reprocesses and overwrites partition D. Plus `--full-refresh`. | Always full refresh; full refresh now with the incremental only documented. |
+| A-18 | Late data and backfill | Each daily run reprocesses the last `LOOKBACK_DAYS` days; range backfill with `--start` / `--end`. | Manual backfill only. |
+| A-19 | Partition key | `study_date` for facts; dimensions unpartitioned. | By participant (bad for the daily incremental); by date and participant (~1,400 small files). |
+| A-20 | Atomic publish | Partition-level manifest. Every partition is written to an immutable path that includes its `run_id`. Publishing = atomically replacing one manifest file that maps every table partition to its current version, for all tables at once. Rollback = restoring the previous manifest. Cloud: the manifest in S3 (a single-object PUT is atomic) + Glue partition locations. | Re-materializing every table per run (rewrites everything, does not scale); staging + rename (not atomic on S3); a DuckDB file transaction (does not map to S3 / Athena); adopting Iceberg now (reopens D-001). |
+| A-21 | DQ report | JSON + Markdown per run, stored with the run, plus a cumulative `dq_results` table. | JSON only; HTML. |
+
+### Consequences
+- **A-17:** the source is not partitioned by date (one file per participant with all 28
+  days), so daily arrival is simulated by filtering on the run date.
+- **A-16 + A-17:** re-running with unchanged source files must not create new raw copies
+  (the brief: re-running "must not duplicate or corrupt data"). A raw copy is skipped
+  when the file's checksum matches the last ingested copy.
+- **A-18:** the sleep session of date D needs HR minutes from the evening of D−1; the
+  lookback covers it.
+- **A-20:** this is a minimal table format of our own. Iceberg does the same natively and
+  is the evolution path (D-001, "When to revisit").
+- **A-20:** readers (DuckDB views, Athena) read through the manifest / catalog, never by
+  listing directories.
+- **A-20:** partition versions no longer referenced by the current manifest are deleted
+  after a retention period (`RUN_RETENTION_DAYS`); weekly snapshot versions are never
+  deleted.
+- New config keys: `LOOKBACK_DAYS`, `RUN_RETENTION_DAYS`, default data source location.
+
+---
+
+## D-007 — Stack and engineering
+
+**Date:** 2026-10-01
+**Status:** Accepted
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| A-22 | Language and dependency manager | Python 3.12 + uv with a lockfile. | pip + pinned `requirements.txt`; Poetry. |
+| A-23 | Transformations | SQL in DuckDB; Python orchestrates. DuckDB covers nested JSON, regex and window functions (stuck-sensor runs). | dbt-duckdb; polars. |
+| A-24 | DQ framework | Custom checks (SQL + Python) in a catalog keyed by the `Checks.md` IDs. | Great Expectations; pandera / dbt tests (none model quarantine or rate escalation, D-002). |
+| A-25 | Repo structure | `src/pipeline/` (ingest, bronze, silver, gold, dq, publish, cli, `config.py`), `sql/` (SQL per layer), `tests/` (`unit/`, `integration/`, `fixtures/`), `docs/`, `Dockerfile`, `Makefile`, `README.md`, `DECISIONS.md`. `1. Data Quality/` and `2. Architecture/` move to `docs/` at the end. | Flat layout. |
+| A-26 | Containerization | One Dockerfile + Makefile (`make run`, `make test`). docker-compose only if another service is added. | docker-compose with MinIO; docker-compose with an orchestrator. |
+| A-27 | Orchestration | CLI + Makefile locally. Cloud: EventBridge Scheduler → ECS Fargate task, daily and weekly. | Dagster; Airflow / MWAA. |
+| A-28 | Testing and CI | pytest. A unit test + fixture per cleaning rule; an end-to-end integration test on the fixture dataset; an idempotency test (two runs → identical row counts and checksums); ruff as linter / formatter. GitHub Actions runs the tests and ruff. | unittest; no CI. |
+| A-29 | Logging and monitoring | Structured JSON logs (stdlib `logging`) with `run_id`. Cloud: CloudWatch Logs + SNS alarm on ERROR or escalation. | Plain-text logs. |
+| A-30 | Local ↔ cloud mapping | AWS serverless, as mapped below. | AWS Lambda / Batch (Lambda: 15 min / 10 GB limits); a warehouse (fixed cost). |
+
+### Local ↔ cloud mapping (A-30)
+| Local | Cloud (AWS) |
+|---|---|
+| `data/` on the local filesystem | S3 (one prefix per layer) |
+| Docker image | ECR |
+| `make run` / `docker run` | ECS Fargate task (same image) |
+| Manual / Makefile trigger | EventBridge Scheduler (daily and weekly) |
+| DuckDB queries | Glue Data Catalog + Athena |
+| Manifest file (D-006 A-20) | Manifest object in S3 + Glue partition locations |
+| JSON logs on stdout | CloudWatch Logs |
+| DQ report files | S3 + SNS alert on ERROR / escalation |
+| — | IAM, least privilege per layer |
+
+### Approved dependencies
+- `pytest` (dev) and `ruff` (dev), approved by the user on 2026-10-01.
+- `uv` (tool, not a runtime dependency).
+- DuckDB's `httpfs` extension (runtime; DuckDB downloads it on first use).
+- `duckdb` itself was approved in D-001.
+
+### Consequences
+- CI results are only visible to the evaluator if the repository is hosted on GitHub.
+- If `httpfs` is installed while building the Docker image, runs do not depend on
+  DuckDB's extension repository being reachable.
+
+---
+
+## D-008 — Delivery
+
+**Date:** 2026-10-01
+**Status:** Accepted
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| A-31 | Architecture diagram | Mermaid in the README. | Excalidraw / draw.io PNG; the Python `diagrams` library. |
+| A-32 | Health data security | README section: encryption at rest (SSE-KMS), least-privilege IAM per layer, each team reads only its own mart, IDs already pseudonymized. | Implementing column masking; omitting it. |
+| A-33 | Schema evolution | Explicit contract: a missing column → ERROR (FS-04); a new column → WARNING (FS-05), ignored until it is deliberately added to the contract. | New columns propagate automatically. |
+
+---
+
 ## Pending (not decided — do not assume)
-- How to serve clinical (daily) and biostatistics (weekly, different schema);
-  what data each team needs.
-- Week definition: study week vs ISO week.
-- Layers (medallion or other) and partition key.
-- DQ framework (custom checks vs a library — a library is a new dependency).
-- Value of the quarantine-rate escalation threshold (D-002).
-- Severity and cleaning action per check (proposals in `1. Data Quality/Checks.md`).
-- Orchestration and local ↔ cloud mapping.
+- Profiling contradicts or extends accepted decisions (`1. Data Quality/Profiling_Report.md`):
+  - SLP-18 / SL-08: `sleep_end` is the wake-up time, not the last stage end (F-04, F-05).
+  - SLP-19: reported `efficiency_pct` follows no formula; the tolerance check would flag
+    almost every session (F-07).
+  - No rule yet for steps reported per hour (F-08), for HR inflated by it (F-16), or for
+    recovering the mis-dated first day (F-09).
+- Threshold values not given by the dictionary, set after profiling (D-003 C-01),
+  including `QUARANTINE_RATE_MAX` (D-002) and `ACTIVE_MINUTE_STEPS_THRESHOLD` (D-005).
+- Operational config values: `LOOKBACK_DAYS` and `RUN_RETENTION_DAYS` (D-006).
+- Exact columns (schemas) of every silver and gold table — proposed and approved
+  before implementation.
+- Which minutes belong to a sleep session (boundary minutes at `sleep_onset` /
+  `sleep_end`). Used by resting HR (D-005), XS-02 and XS-03.
+- The decision forms are in Spanish and `CLAUDE.md` requires English documentation:
+  translate them or leave them out when they move to `docs/` (D-007 A-25).
+  `DECISIONS.md` already holds every decision in English.
