@@ -107,7 +107,7 @@ Rules:
 
 **Date:** 2026-10-01
 **Status:** Accepted, except the items listed under "Pending" below.
-**Source:** decision form `analysis/1_data_quality/Open_Decisions.md` (IDs below match the form).
+**Source:** decision record `analysis/1_data_quality/Decision_Record_Data_Quality.md` (IDs below match the form).
 
 ### Decisions
 | ID | Topic | Decision | Rejected |
@@ -175,7 +175,7 @@ Rules:
 
 **Date:** 2026-10-01
 **Status:** Accepted
-**Source:** decision form `analysis/2_architecture/Open_Decisions.md` (D-004 to D-008 come from
+**Source:** decision record `analysis/2_architecture/Decision_Record_Architecture.md` (D-004 to D-008 come from
 it; IDs match the form; IDs with a letter suffix, e.g. A-08a, were follow-up questions).
 
 ### Decisions
@@ -371,7 +371,7 @@ dots (`0. Profiling/`), awkward in Make, shells and Python.
 
 **Date:** 2026-10-03
 **Status:** Accepted
-**Source:** decision form `analysis/1_data_quality/Open_Decisions_Profiling.md` (IDs match the
+**Source:** decision record `analysis/1_data_quality/Decision_Record_Post_Profiling.md` (IDs match the
 form); evidence in `analysis/0_profiling/findings.md` ("finding X") and
 `analysis/1_data_quality/Profiling_Crosscheck.md`.
 **Amends:** D-003 SL-08 (superseded), M-01 (precedence added), SLP-19 handling, C-01 (values set);
@@ -438,7 +438,7 @@ D-005 A-12a (second exception). Resolves the profiling items of "Pending".
 
 **Date:** 2026-10-03
 **Status:** Accepted
-**Source:** decision form `analysis/2_architecture/Open_Decisions_Schemas.md` (IDs match the form;
+**Source:** decision record `analysis/2_architecture/Decision_Record_Schemas.md` (IDs match the form;
 SC-01a was a follow-up question). Resolves the "exact columns" item of "Pending".
 
 ### Design decisions
@@ -514,8 +514,8 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 ---
 
 ## Pending (not decided — do not assume)
-- The decision forms are in Spanish and `CLAUDE.md` requires English documentation:
-  translate them or leave them out when they move to `docs/` (D-007 A-25, D-009). This now
-  includes `analysis/1_data_quality/Open_Decisions_Profiling.md` and
-  `analysis/2_architecture/Open_Decisions_Schemas.md`. `DECISIONS.md` already holds
-  every decision in English.
+Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
+records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which
+closes the translation item: `analysis/1_data_quality/Decision_Record_Data_Quality.md`,
+`analysis/1_data_quality/Decision_Record_Post_Profiling.md`, `analysis/2_architecture/Decision_Record_Architecture.md`,
+`analysis/2_architecture/Decision_Record_Schemas.md`.

@@ -2,7 +2,7 @@
 
 Maps every open question raised by profiling (`analysis/0_profiling/findings.md`, Part 4)
 to the accepted rules in `DECISIONS.md` and the checks in `Checks.md`, and says what is still open.
-This document decides nothing; it prepared the decision form `Open_Decisions_Profiling.md`.
+This document decides nothing; it prepared the post-profiling decision form, now recorded in `Decision_Record_Post_Profiling.md`.
 
 **Resolved:** every open item and threshold below was decided in `DECISIONS.md` D-010 (2026-10-03).
 
