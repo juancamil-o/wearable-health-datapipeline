@@ -2,7 +2,9 @@
 
 Maps every open question raised by profiling (`analysis/0_profiling/findings.md`, Part 4)
 to the accepted rules in `DECISIONS.md` and the checks in `Checks.md`, and says what is still open.
-This document decides nothing; it prepares the next decision form.
+This document decides nothing; it prepared the decision form `Open_Decisions_Profiling.md`.
+
+**Resolved:** every open item and threshold below was decided in `DECISIONS.md` D-010 (2026-10-03).
 
 "Finding X" = profiling finding; "check X" = `Checks.md` ID; D-003 rule IDs (G-03, SL-08, …) are
 written as-is.

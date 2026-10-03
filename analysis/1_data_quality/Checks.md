@@ -7,7 +7,7 @@
 - Severities and actions are decided in D-003; the decision ID is shown in brackets.
 - **`TBD`** = still pending. Do not implement until it is decided and recorded.
 - **Config keys** are constants in `config.py`. Values not given by the data
-  dictionary are set after profiling (D-003 C-01).
+  dictionary were set after profiling: D-010 T-01 to T-14.
 - **Ranges** are inclusive `[min, max]` [G-01].
 - **Conflicting duplicates** (same key, different values): the last occurrence in
   source-file order wins [G-03]. Exact duplicates are dropped [P-02].
@@ -78,9 +78,9 @@
 
 ## 4. `sleep.json` (fact: sessions and stages)
 
-Application order (follows from SL-05, SL-07, SL-08): parse / convert timestamps →
-stage count → sort stages → recompute `duration_min` → recompute `sleep_onset` /
-`sleep_end` → remaining session checks.
+Application order (follows from SL-05, SL-07, D-010 PF-05/PF-06): parse / convert timestamps →
+stage count → sort stages → recompute `duration_min` → SLP-18 (with the `sleep_end` correction) →
+remaining session checks. Minutes inside a stage or session: `start ≤ T < end` [PF-03].
 
 | ID | Rule | Severity | Cleaning action | Config key |
 |---|---|---|---|---|
@@ -101,8 +101,8 @@ stage count → sort stages → recompute `duration_min` → recompute `sleep_on
 | SLP-15 | `start_time < end_time` for every stage | QUARANTINE (session) | — | — |
 | SLP-16 | Stages are contiguous: `stages[n].end_time == stages[n+1].start_time` | WARNING for gaps and overlaps; overlaps inflate `total_sleep_min` [SL-06] | — | — |
 | SLP-17 | `duration_min` equals `end_time − start_time` in whole minutes | — | Timestamps win: recompute `duration_min`, rounded to nearest minute (half up); counted [SL-07] | — |
-| SLP-18 | `stages[0].start_time == sleep_onset` and `stages[-1].end_time == sleep_end` | — | Recompute `sleep_onset` / `sleep_end` from the stages; counted [SL-08] | — |
-| SLP-19 | Reported `efficiency_pct` matches the recomputed value | WARNING | Publish recomputed `sleep_efficiency_pct`; keep reported as `reported_efficiency_pct` [SL-09] | `EFFICIENCY_TOLERANCE_PCT` |
+| SLP-18 | `stages[0].start_time == sleep_onset` and the last non-awake stage ends at `sleep_end` | WARNING | If `sleep_end` is later than the last non-awake stage end, replace it with that end; counted [PF-05, PF-06; SL-08 superseded] | — |
+| SLP-19 | Reported `efficiency_pct` vs the recomputed value | DQ-report metric (distribution of the difference; no per-row flag) [PF-07] | Publish recomputed `sleep_efficiency_pct`; keep reported as `reported_efficiency_pct` [SL-09] | — |
 | SLP-20 | Sessions on consecutive nights do not overlap | WARNING | — | — |
 
 Metric definitions [SL-09]:
@@ -112,18 +112,23 @@ Metric definitions [SL-09]:
 
 ## 5. `steps.json` (fact: minute grain)
 
+Application order [D-010]: parse → convert `Z` → STP-04 → STP-06 → STP-11 (÷ 60) → range checks
+(STP-07, STP-08, STP-09) → coverage.
+
 | ID | Rule | Severity | Cleaning action | Config key |
 |---|---|---|---|---|
 | STP-01 | Record `participant_id` equals the folder name | QUARANTINE | — | — |
 | STP-02 | `timestamp` parseable | QUARANTINE | — | — |
 | STP-03 | `timestamp` is naive local (count `Z` / offset records) | — | Convert to study-local time (UTC-05:00) | `STUDY_UTC_OFFSET` |
-| STP-04 | `timestamp` seconds == `00` | — | Floor to the minute; counted [M-01] | — |
+| STP-04 | `timestamp` seconds == `00` | — | If a whole-minute record exists for the same minute, drop this one; otherwise floor to the minute; counted [M-01, PF-09] | — |
 | STP-05 | `timestamp` within the study window | QUARANTINE | — | `STUDY_START`, `STUDY_END` |
 | STP-06 | `(participant_id, timestamp)` unique | — | Drop exact duplicates; conflicting → last occurrence wins [G-03] | — |
 | STP-07 | `steps` integer and ≥ hard minimum | QUARANTINE | — | `STEPS_HARD_MIN` |
 | STP-08 | `steps` ≤ hard maximum (physically impossible) | QUARANTINE | — | `STEPS_HARD_MAX` |
 | STP-09 | `steps` > soft maximum (dictionary: bursts may exceed 30) | WARNING | Flag | `STEPS_SOFT_MAX` |
 | STP-10 | Coverage: minutes per participant-day and per participant | WARNING (flag day) | `coverage_pct` column; days below threshold flagged and excluded from cohort aggregates [M-03] | `MINUTES_PER_DAY`, `MIN_DAY_COVERAGE` |
+| STP-11 | File carries `_unit = "steps_per_hour"` | WARNING (every record of the file) | Convert every record of the file to steps per minute (÷ 60, round half up); counted [PF-02] | — |
+| STP-12 | Repeated day block: a calendar day whose records appear in more than one contiguous block of the file (after `Z` conversion) | WARNING (report: participant, day, record ranges) | — (duplicates resolved by STP-06) [PF-08] | — |
 
 ## 6. `heart_rate.json` (fact: minute grain)
 
@@ -133,7 +138,7 @@ Metric definitions [SL-09]:
 | HR-02 | `timestamp` parseable | QUARANTINE | — | — |
 | HR-03 | `timestamp` is naive local (count `Z` records) | — | Convert `Z` to study-local time (UTC-05:00) | `STUDY_UTC_OFFSET` |
 | HR-04 | After conversion, no collision with a naive record for the same minute | — | Apply G-03: identical → drop one; different → last occurrence wins [M-02] | — |
-| HR-05 | `timestamp` seconds == `00` | — | Floor to the minute; counted [M-01] | — |
+| HR-05 | `timestamp` seconds == `00` | — | If a whole-minute record exists for the same minute, drop this one; otherwise floor to the minute; counted [M-01, PF-09] | — |
 | HR-06 | `timestamp` within the study window | QUARANTINE | — | `STUDY_START`, `STUDY_END` |
 | HR-07 | `(participant_id, timestamp)` unique | — | Drop exact duplicates; conflicting → last occurrence wins [G-03] | — |
 | HR-08 | `heart_rate_bpm` integer within hard range (physiologically impossible outside) | QUARANTINE | — | `HR_HARD_MIN`, `HR_HARD_MAX` |
@@ -141,16 +146,18 @@ Metric definitions [SL-09]:
 | HR-10 | `heart_rate_bpm` above the participant's `max_heart_rate` | WARNING | Flag | — |
 | HR-11 | Stuck sensor: run of identical values ≥ N minutes | QUARANTINE (whole run, including its first value) [M-04] | — | `STUCK_SENSOR_MIN_RUN_MINUTES` |
 | HR-12 | Coverage: minutes per participant-day and per participant | WARNING (flag day) | `coverage_pct` column; days below threshold flagged and excluded from cohort aggregates [M-03] | `MINUTES_PER_DAY`, `MIN_DAY_COVERAGE` |
+| HR-13 | Repeated day block (same rule as STP-12) | WARNING (report) | — (duplicates resolved by HR-07) [PF-08] | — |
 
 ## 7. Cross-source
 
 | ID | Rule | Severity | Cleaning action | Config key |
 |---|---|---|---|---|
 | XS-01 | Steps and HR minute grids match per participant | WARNING (report) | — | — |
-| XS-02 | Steps during sleep sessions are near zero | WARNING | Flag | `STEPS_DURING_SLEEP_MAX` |
+| XS-02 | Steps during sleep are near zero: mean steps per minute over the session's non-awake stage minutes ≤ max | WARNING (session) | Flag | `STEPS_DURING_SLEEP_MAX` [T-10] |
 | XS-03 | Mean HR during sleep is lower than awake, per participant | WARNING (monitoring) | — | — |
 | XS-04 | Survey dates align with sleep wake-up dates | WARNING (report) | — | — |
 | XS-05 | Quarantine rate per source file ≤ threshold, else escalate | ERROR (D-002 rule 2) | — | `QUARANTINE_RATE_MAX` |
+| XS-06 | Heart rate of a participant whose steps file carries `_unit = "steps_per_hour"` | WARNING (every HR record of the participant) | Values unchanged; participant excluded from HR cohort aggregates [PF-04] | — |
 
 ## 8. Output invariants (silver and gold)
 

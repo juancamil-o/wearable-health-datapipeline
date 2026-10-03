@@ -9,7 +9,7 @@ Design decisions are recorded in [`DECISIONS.md`](DECISIONS.md) and are binding.
 | # | Phase | Where | Status |
 |---|---|---|---|
 | 0 | Profiling | [`analysis/0_profiling/`](analysis/0_profiling/findings.md) | Done: 61 findings, 17 open decisions |
-| 1 | Data quality design | [`analysis/1_data_quality/`](analysis/1_data_quality/Checks.md) | Accepted (D-002, D-003); thresholds and profiling follow-ups pending |
+| 1 | Data quality design | [`analysis/1_data_quality/`](analysis/1_data_quality/Checks.md) | Accepted (D-002, D-003, D-010); only table schemas remain open |
 | 2 | Architecture | [`analysis/2_architecture/`](analysis/2_architecture/Open_Decisions.md) | Accepted (D-004 – D-008) |
 | 3 | Implementation | [`src/pipeline/`](src/pipeline/README.md), `sql/`, `tests/` | Placeholders |
 | 4 | Delivery | this README, `Dockerfile` | Placeholders (sections below) |

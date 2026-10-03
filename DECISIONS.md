@@ -129,13 +129,13 @@ Rules:
 | SL-05 | Stage order | Sort stages by `start_time`, then re-check; if still out of order → WARNING, keep. | WARNING without sorting; quarantine. |
 | SL-06 | Stage gaps / overlaps | **WARNING for both; keep the session.** | Overlap → quarantine; quarantine both. |
 | SL-07 | `duration_min` ≠ `end_time − start_time` | Timestamps win: recompute `duration_min`, rounded to the nearest whole minute (half up); counted. | `duration_min` wins; tolerance + quarantine; floor. |
-| SL-08 | First/last stage ≠ `sleep_onset` / `sleep_end` | **Recompute `sleep_onset` / `sleep_end` from the first stage start / last stage end;** counted. | Keep reported values + WARNING; quarantine. |
+| SL-08 | First/last stage ≠ `sleep_onset` / `sleep_end` | ~~Recompute `sleep_onset` / `sleep_end` from the first stage start / last stage end; counted.~~ **Superseded by D-010 PF-05 / PF-06.** | Keep reported values + WARNING; quarantine. |
 | SL-09 | Sleep metric definitions | `sleep_efficiency_pct = total_sleep_min / sum(duration_min of all stages, incl. awake) × 100`. `deep_sleep_pct = deep_min / total_sleep_min × 100`. Publish the recomputed efficiency; keep the reported one as `reported_efficiency_pct`. | Time-in-bed denominators; using the reported `efficiency_pct`; dropping the reported value. |
-| M-01 | Minute timestamp with seconds ≠ `00` | Floor to the minute; counted. | Round to nearest; quarantine. |
+| M-01 | Minute timestamp with seconds ≠ `00` | Floor to the minute; counted. *Amended by D-010 PF-09: a whole-minute record for the same minute takes precedence.* | Round to nearest; quarantine. |
 | M-02 | Collision after converting `Z` timestamps | Apply G-03 (identical → drop one; different → last occurrence wins). | Naive record wins; converted `Z` record wins. |
 | M-03 | Days with low minute coverage | Keep the day in daily tables with a `coverage_pct` column and a flag below `MIN_DAY_COVERAGE`; flagged days are excluded from cohort aggregates. | Drop the day from gold; report coverage only. |
 | M-04 | Stuck heart-rate sensor | Detect a run of identical `heart_rate_bpm` ≥ `STUCK_SENSOR_MIN_RUN_MINUTES` (value chosen after profiling). QUARANTINE the whole run, including its first value. | Require steps > 0 during the run; rolling variance; WARNING only; interpolation; keeping the first value. |
-| C-01 | Thresholds the dictionary does not give | Set after profiling: distributions are reported, the user picks each value. | Literature / physiological defaults now. |
+| C-01 | Thresholds the dictionary does not give | Set after profiling: distributions are reported, the user picks each value. *Values: D-010 T-01 to T-14.* | Literature / physiological defaults now. |
 
 ### Confirmed constants (from the data dictionary)
 `STUDY_START` = 2026-01-08, `STUDY_END` = 2026-02-04, `STUDY_UTC_OFFSET` = −05:00,
@@ -156,7 +156,7 @@ Rules:
 - **SL-06:** overlapping stages inflate `total_sleep_min` and `sleep_efficiency_pct`
   for flagged sessions; consumers must rely on the flag.
 - **SL-08 + SL-02:** the `sleep_end` date check (SLP-09) runs after `sleep_onset` /
-  `sleep_end` are recomputed from the stages.
+  `sleep_end` are recomputed from the stages. *With SL-08 superseded (D-010 PF-05), SLP-09 runs after the PF-06 correction of `sleep_end`.*
 - **Rounding differs by purpose:** minute timestamps are floored (M-01, "the minute it
   occurred in"); stage durations and survey scores are rounded half up (SL-07, S-01).
   Half up must be implemented explicitly and covered by a unit test: Python's `round()`
@@ -167,7 +167,7 @@ Rules:
   WARNING flag lets consumers exclude them.
 
 ### Pending within D-003
-- **C-01:** threshold values, after profiling.
+- **C-01:** resolved by D-010 (T-01 to T-14).
 
 ---
 
@@ -212,7 +212,7 @@ it; IDs match the form; IDs with a letter suffix, e.g. A-08a, were follow-up que
 | A-10 | Biostatistics schema | One row per participant-week: aggregates (mean, standard deviation, n valid days) plus denormalized participant attributes (chronotype, age, gender). | Long format `(participant_id, week, metric, value)`; one row per participant with per-week columns; asking the recruiter first. |
 | A-11 | Week | Study week: days 1–7, 8–14, … from 2026-01-08 (a Thursday) → 4 full weeks. | ISO week (5 weeks, 2 of them partial). |
 | A-12 | Chronotype comparison | Average per participant first, then per cohort. Descriptive only: n participants, mean, median, standard deviation / IQR per cohort, and the between-cohort difference. | Pooling all nights / days; Mann-Whitney U + confidence intervals; regression adjustment. |
-| A-12a | WARNING-flagged values in gold aggregates | Included (WARNING = suspicious but plausible, D-002). Each gold row exposes how many flagged values it aggregates so consumers can filter. Exception already decided: low-coverage days are excluded from cohort aggregates (D-003 M-03). | Excluding every flagged value; deciding check by check. |
+| A-12a | WARNING-flagged values in gold aggregates | Included (WARNING = suspicious but plausible, D-002). Each gold row exposes how many flagged values it aggregates so consumers can filter. Exception already decided: low-coverage days are excluded from cohort aggregates (D-003 M-03). | Excluding every flagged value; deciding check by check.  *Second exception: D-010 PF-04.* |
 | A-13 | Metrics in the deliverable query | All eight metrics defined below. | — |
 
 ### Metric definitions (A-13)
@@ -223,7 +223,7 @@ it; IDs match the form; IDs with a letter suffix, e.g. A-08a, were follow-up que
 | `deep_sleep_pct` | D-003 SL-09. |
 | Daily steps | Sum of `steps` over the day's minutes with data; no imputation. The day carries `coverage_pct`; days below `MIN_DAY_COVERAGE` are excluded from cohort aggregates (D-003 M-03). |
 | Active minutes per day | Count of the day's minutes with `steps > ACTIVE_MINUTE_STEPS_THRESHOLD`. |
-| Sleep midpoint | Midpoint between `sleep_onset` and `sleep_end` (after D-003 SL-08), expressed as minutes relative to 00:00 of the wake-up date (negative = before midnight). Averaged in minutes, displayed as HH:MM. Avoids the midnight wrap (23:30 and 00:30 average to 00:00, not 12:00). |
+| Sleep midpoint | Midpoint between `sleep_onset` and `sleep_end` (after D-010 PF-06; D-003 SL-08 is superseded), expressed as minutes relative to 00:00 of the wake-up date (negative = before midnight). Averaged in minutes, displayed as HH:MM. Avoids the midnight wrap (23:30 and 00:30 average to 00:00, not 12:00). |
 | Resting HR | Mean `heart_rate_bpm` over the minutes of the sleep session (between `sleep_onset` and `sleep_end`), excluding quarantined minutes; assigned to the wake-up date (A-06). |
 | Survey scores | Mean `readiness_score` and mean `fatigue_score`. |
 
@@ -367,24 +367,77 @@ dots (`0. Profiling/`), awkward in Make, shells and Python.
 
 ---
 
+## D-010 — Data-quality rules and thresholds after profiling
+
+**Date:** 2026-10-03
+**Status:** Accepted
+**Source:** decision form `analysis/1_data_quality/Open_Decisions_Profiling.md` (IDs match the
+form); evidence in `analysis/0_profiling/findings.md` ("finding X") and
+`analysis/1_data_quality/Profiling_Crosscheck.md`.
+**Amends:** D-003 SL-08 (superseded), M-01 (precedence added), SLP-19 handling, C-01 (values set);
+D-005 A-12a (second exception). Resolves the profiling items of "Pending".
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| PF-01 | `data/raw/data_dictionary.md` (finding INV-02) | Read and compared with `docs/data_dictionary.pdf` (2026-10-03): same content, no differences found. The PDF stays the reference. Ingest copies the file into raw storage like any source file; bronze does not load it. | Ignoring it unread; treating it as authoritative. |
+| PF-02 | `steps` tagged `_unit = "steps_per_hour"` (findings INV-07, STP-04) | Convert to steps per minute (÷ 60), counted, and flag each converted record WARNING. The tag applies per file: every record of a file that contains the tag is converted, including untagged records in it. A non-integer result is rounded half up (as in SL-07 / S-01). | Keep values + WARNING and exclude from step metrics; QUARANTINE (100 % rate → escalation, the run could never complete); no action; converting only tagged records; floor; decimal `steps`. |
+| PF-03 | Mapping second-precision sleep intervals to minutes (finding XF-10) | Minute `T` belongs to a stage (or session) when `start_time ≤ T < end_time`; no rounding. Applies to stage membership and to the session window `[sleep_onset, sleep_end)` used by resting HR (D-005), XS-02 and XS-03. | Flooring bounds; rounding bounds; majority-overlap assignment. |
+| PF-04 | Heart rate of the `steps_per_hour` participants (finding HR-06) | New check: WARNING on every heart-rate record of a participant whose steps file carries the tag (same file-level rule as PF-02); those participants are excluded from HR cohort aggregates in gold. Values are not changed. | WARNING only (would bias cohort HR means); QUARANTINE (100 % rate → escalation); no action. |
+| PF-05 | Sleep session window (finding SLP-02; check SLP-18) | Revert D-003 SL-08: keep the reported `sleep_onset` / `sleep_end` (`sleep_end` = wake-up). Check SLP-18 now verifies that the first stage starts at `sleep_onset` and the last non-awake stage ends at `sleep_end`; WARNING if not. The `awake` stage after `sleep_end` stays in the stage table and counts in SL-09's efficiency denominator. | Keeping SL-08 (session would absorb the awake stage); storing both `sleep_end` and an `in_bed_end` column. |
+| PF-06 | `sleep_end` far past the stages (finding SLP-03) | If `sleep_end` is later than the end of the last non-awake stage, replace it with that end; counted + WARNING. | WARNING only (resting HR would include hours awake); QUARANTINE. |
+| PF-07 | Reported `efficiency_pct` (finding SLP-05; check SLP-19) | Keep SL-09 (publish the recomputed `sleep_efficiency_pct`, keep the reported one as `reported_efficiency_pct`). SLP-19 becomes a DQ-report metric (distribution of the difference), without a per-row flag. `efficiency_pct = 50.0` is treated as a valid value. | SLP-19 with a tolerance of 20 (flags 3.9 %) or 5 (flags almost all); nulling 50.0 + WARNING. |
+| PF-08 | First-day block stamped 2026-01-10 (findings STP-01, XF-11) | Confirm the G-03 + P-02 outcome: the later block wins, the earlier block is removed (counted as superseded / exact duplicates), 2026-01-08 stays empty and is flagged by M-03. New report-level WARNING check "repeated day block": a calendar day whose records appear in more than one contiguous block of the source file (evaluated after `Z` conversion), reported with participant, day and record ranges. | Re-dating the first block to 2026-01-08 (no supporting evidence); quarantining both 2026-01-10 blocks; detecting via "superseded minutes > 0" (would also report P034's repeated minutes). |
+| PF-09 | Records with seconds ≠ `00` (findings STP-03, HR-02) | Before G-03: if a whole-minute record exists for the same participant and minute, drop the off-minute record (counted); otherwise floor it (M-01). | M-01 + G-03 as is (the injected value would win in 13 of 25 heart-rate minutes, by file order); quarantining every off-minute record. |
+
+### Threshold values (resolves D-003 C-01)
+| ID | Config key | Value | Check | Observed in profiling | Rejected |
+|---|---|---|---|---|---|
+| T-01 | `AGE_MIN` / `AGE_MAX` | 18 / 100 | PAR-05 | 25–59 | 18 / 90; 25 / 59 |
+| T-02 | `HEIGHT_CM_MIN` / `HEIGHT_CM_MAX` | 100 / 250 | PAR-06 | 163–195 | 140 / 220 |
+| T-03 | `MAX_HR_MIN` / `MAX_HR_MAX` | 120 / 230 | PAR-09 | 157–203 | 140 / 220 |
+| T-04 | `MAX_HR_OFFSET_TOLERANCE` | 40 | PAR-10 | offsets −28 to +37 | 20; 10 |
+| T-05 | `SLEEP_DURATION_MIN_H` / `SLEEP_DURATION_MAX_H` | 2 / 16 | SLP-08 | 2.8–11.7 h (3 outliers 18.6–22.1 h, corrected by PF-06) | 3 / 12; 4 / 11 |
+| T-06 | `STEPS_HARD_MAX` (per minute, after PF-02) | 300 | STP-08 | max 55 untagged; 41 after ÷ 60; sentinel 1,000,000 | 1,000; 10,000 |
+| T-07 | `HR_HARD_MIN` / `HR_HARD_MAX` | 25 / 250 | HR-08 | valid 42–136; sentinels −10, 999 | 30 / 220; 0 / 300 |
+| T-08 | `STUCK_SENSOR_MIN_RUN_MINUTES` | 30 | HR-11 | ordinary runs ≤ 8 min; stuck runs 180 min | 60; 120 |
+| T-09 | `MIN_DAY_COVERAGE` | 0.80 | STP-10, HR-12 | incomplete days at 0 % or 75 % | 0.70; 0.95 |
+| T-10 | `STEPS_DURING_SLEEP_MAX` | 2.0 (mean steps per minute over a session's non-awake stage minutes, PF-03) | XS-02 | per session: median 0.16, p99 1.81, max 4.35 | 1.0 mean; 1,000 total steps per session |
+| T-11 | `QUARANTINE_RATE_MAX` | 5 % | XS-05 | max ≈ 0.99 % (survey, P999) | 2 %; 10 % |
+| T-12 | `ACTIVE_MINUTE_STEPS_THRESHOLD` | 19 (active = ≥ 20 steps/min) | D-005 | 3.7 % of minutes, ≈ 54 min/day | 9; 30 |
+| T-13 | `LOOKBACK_DAYS` | 3 | D-006 A-18 | — | 7; 1 |
+| T-14 | `RUN_RETENTION_DAYS` | 30 | D-006 A-20 | — | 7; 90 |
+
+`EFFICIENCY_TOLERANCE_PCT` is no longer needed (PF-07).
+
+### Consequences
+- **Minute-data cleaning order:** parse → convert `Z` to UTC−05:00 → PF-09 (drop off-minute
+  records that have a whole-minute twin, floor the rest) → P-02 / G-03 duplicates → PF-02 (÷ 60 for
+  tagged files) → range checks (STP-07 / STP-08 / STP-09, HR-08 / HR-09 / HR-10) → stuck sensor → coverage.
+  `STEPS_HARD_MAX` therefore applies to per-minute values.
+- **Sleep application order:** parse / convert → stage count → sort stages → recompute `duration_min`
+  (SL-07) → SLP-18 with the PF-06 correction → remaining session checks; SLP-09 uses the corrected
+  `sleep_end`.
+- **Gold:** sleep midpoint and resting HR use the reported `sleep_onset` / `sleep_end` after PF-06,
+  with minutes selected by PF-03. Cohort aggregates exclude low-coverage days (M-03) and the HR of
+  `steps_per_hour` participants (PF-04); both exclusions are counted.
+- **Expected effects on the pinned snapshot** (usable as integration-test expectations; per source
+  where both apply): 120,960 step records converted (3 participants; after de-duplication) and the
+  same participants' heart rate flagged; 28 off-minute records dropped (PF-09) and 2 repeated
+  whole-minute records removed (P034, G-03); 5,760 records of the repeated 2026-01-10 block removed
+  and 4 repeated-day warnings; 7 participant-days below `MIN_DAY_COVERAGE` (4 at 0 %, 3 at 75 %);
+  4 steps and 4 heart-rate sentinel records quarantined; 2 stuck runs (360 heart-rate minutes)
+  quarantined; 14 survey rows quarantined (P999); 3 `sleep_end` corrected; 4 `duration_min`
+  recomputed; 15 firmware values filled from the label. Highest quarantine rate per file ≈ 0.99 %.
+- New checks for `Checks.md`: tagged-steps conversion, repeated day block (steps and heart rate),
+  HR of `steps_per_hour` participants.
+
+---
+
 ## Pending (not decided — do not assume)
-- Profiling contradicts or extends accepted decisions (`analysis/0_profiling/findings.md`;
-  "finding" = profiling finding, "check" = `Checks.md` ID):
-  - Check SLP-18 / SL-08: `sleep_end` is the wake-up time, not the last stage end
-    (findings SLP-02, SLP-03).
-  - Check SLP-19: reported `efficiency_pct` follows no formula; the tolerance check would flag
-    almost every session (finding SLP-05).
-  - No rule yet for steps reported per hour (findings INV-07, STP-04), for HR inflated by it
-    (finding HR-06), or for recovering the mis-dated first day (findings STP-01, XF-11).
-  - The full list of open questions raised by profiling is in `findings.md` Part 4; several are
-    already answered by D-003 and need only a cross-check.
-- Threshold values not given by the dictionary, set after profiling (D-003 C-01),
-  including `QUARANTINE_RATE_MAX` (D-002) and `ACTIVE_MINUTE_STEPS_THRESHOLD` (D-005).
-- Operational config values: `LOOKBACK_DAYS` and `RUN_RETENTION_DAYS` (D-006).
 - Exact columns (schemas) of every silver and gold table — proposed and approved
   before implementation.
-- Which minutes belong to a sleep session (boundary minutes at `sleep_onset` /
-  `sleep_end`). Used by resting HR (D-005), XS-02 and XS-03 (finding XF-10).
 - The decision forms are in Spanish and `CLAUDE.md` requires English documentation:
-  translate them or leave them out when they move to `docs/` (D-007 A-25).
-  `DECISIONS.md` already holds every decision in English.
+  translate them or leave them out when they move to `docs/` (D-007 A-25, D-009). This now
+  includes `analysis/1_data_quality/Open_Decisions_Profiling.md`. `DECISIONS.md` already holds
+  every decision in English.
