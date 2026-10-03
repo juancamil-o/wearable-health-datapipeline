@@ -434,10 +434,88 @@ D-005 A-12a (second exception). Resolves the profiling items of "Pending".
 
 ---
 
+## D-011 — Table schemas (bronze, silver, data quality, gold)
+
+**Date:** 2026-10-03
+**Status:** Accepted
+**Source:** decision form `analysis/2_architecture/Open_Decisions_Schemas.md` (IDs match the form;
+SC-01a was a follow-up question). Resolves the "exact columns" item of "Pending".
+
+### Design decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| SC-01 | Lineage in silver | Every silver row keeps `source_file`, `source_position` and `run_id`. | `run_id` only; no lineage. |
+| SC-01a | Lineage of `silver_minute` | Exempt: it is derived from two sources, so it keeps `run_id` only; each value is traced by joining on (`participant_id`, `ts_local`) to `silver_steps` / `silver_heart_rate`. | Four per-source lineage columns. |
+| SC-02 | Local / UTC pairs | Minute tables (`ts_local`, `ts_utc`) and sleep sessions (`sleep_onset_*`, `sleep_end_*`); stages in local time only. | Every time column; minute tables only. |
+| SC-03 | Per-night sleep metrics | Computed once, in `silver_sleep_session`. | Gold only (formula repeated in two marts). |
+| SC-04 | Flags in `silver_minute` | Two columns, `steps_dq_flags` and `hr_dq_flags`. | One merged list. |
+| SC-05 | Coverage in daily gold | `steps_coverage_pct` and `hr_coverage_pct`; each metric is excluded from cohort aggregates when its own source is below `MIN_DAY_COVERAGE`. | One combined `coverage_pct` excluding the whole day. |
+| SC-06 | Chronotype comparison scope | Whole study window, recomputed every run from daily gold. | Per study week; both. |
+| SC-07 | Participant attributes in daily gold | Not denormalized; join to `silver_participants`. | Denormalizing `chronotype`, `age`, `gender`. |
+| SC-08 | Stages in bronze | `bronze_sleep` keeps `stages` as raw JSON text; stages are split in silver. | A separate bronze stage table. |
+
+All table schemas below were approved as proposed.
+
+### Conventions
+- DuckDB / Parquet types; `VARCHAR[]` is a list. `dq_flags VARCHAR[]` lists the check IDs with a
+  WARNING on the row (A-07). Every table has `run_id VARCHAR`.
+- Silver lineage: `source_file VARCHAR`, `source_position INTEGER` (SC-01, SC-01a). A stage's
+  origin is its session's `source_position` plus `stage_seq`.
+- Partitions: facts by `study_date`; dimensions unpartitioned (A-19). `*_local` is primary, `*_utc`
+  alongside (A-05, SC-02).
+
+### Bronze (A-16)
+One table per source: every source column as `VARCHAR`, unchanged, plus `extra_fields VARCHAR`
+(JSON of undocumented keys, e.g. `_unit`), `source_file`, `source_position INTEGER`,
+`ingested_at TIMESTAMP`, `run_id`.
+
+| Table | Source columns |
+|---|---|
+| `bronze_participants` | `participant_id`, `device_id`, `age`, `height_cm`, `gender`, `chronotype`, `max_heart_rate` |
+| `bronze_device_metadata` | `participant_id`, `device_id`, `wear_site`, `calibration_date`, `firmware_version`, `device_label` |
+| `bronze_wellness_survey` | `participant_id`, `date`, `fatigue_score`, `stress_score`, `readiness_score`, `sleep_quality_score` |
+| `bronze_sleep` | `participant_id`, `date`, `sleep_onset`, `sleep_end`, `efficiency_pct`, `restlessness`, `stages` (JSON) |
+| `bronze_steps` | `participant_id`, `timestamp`, `steps` |
+| `bronze_heart_rate` | `participant_id`, `timestamp`, `heart_rate_bpm` |
+
+### Silver (D-004)
+Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
+
+| Table | Grain / PK / partition | Columns |
+|---|---|---|
+| `silver_participants` | participant; PK `participant_id` | `participant_id VARCHAR`, `device_id VARCHAR`, `age INTEGER`, `height_cm INTEGER`, `gender VARCHAR`, `chronotype VARCHAR`, `max_heart_rate INTEGER`, `steps_unit_per_hour BOOLEAN` (PF-02, PF-04) |
+| `silver_devices` | device; PK `device_id` | `device_id VARCHAR`, `participant_id VARCHAR`, `wear_site VARCHAR`, `calibration_date DATE`, `firmware_version VARCHAR` (from label, D-03), `device_model VARCHAR` (label text before the firmware), `device_label VARCHAR` |
+| `silver_wellness_survey` | participant-day; PK (`participant_id`, `date`); `study_date` = `date` | `participant_id VARCHAR`, `date DATE`, `fatigue_score`, `stress_score`, `readiness_score`, `sleep_quality_score` (all `SMALLINT`) |
+| `silver_sleep_session` | night; PK (`participant_id`, `date`); `study_date` = `date` | `participant_id VARCHAR`, `date DATE` (wake-up), `sleep_onset_local`, `sleep_onset_utc`, `sleep_end_local`, `sleep_end_utc` (`TIMESTAMP`; reported, PF-06 correction), `stage_count SMALLINT`, `total_sleep_min INTEGER`, `awake_min INTEGER`, `deep_sleep_pct DOUBLE`, `sleep_efficiency_pct DOUBLE` (recomputed), `reported_efficiency_pct DOUBLE`, `restlessness DOUBLE`, `sleep_midpoint_min INTEGER` |
+| `silver_sleep_stage` | stage; PK (`participant_id`, `date`, `stage_seq`); `study_date` = `date` | `participant_id VARCHAR`, `date DATE`, `stage_seq SMALLINT`, `stage VARCHAR`, `start_local TIMESTAMP`, `end_local TIMESTAMP`, `duration_min INTEGER` (recomputed, SL-07) |
+| `silver_steps` | minute with data (sparse); PK (`participant_id`, `ts_local`); `study_date` | `participant_id VARCHAR`, `ts_local TIMESTAMP`, `ts_utc TIMESTAMP`, `study_date DATE`, `steps INTEGER` (per minute, after PF-02) |
+| `silver_heart_rate` | minute with data (sparse); PK (`participant_id`, `ts_local`); `study_date` | `participant_id VARCHAR`, `ts_local TIMESTAMP`, `ts_utc TIMESTAMP`, `study_date DATE`, `heart_rate_bpm SMALLINT` |
+| `silver_minute` | every participant × minute (dense, 2,016,000 rows); PK (`participant_id`, `ts_local`); `study_date` | `participant_id VARCHAR`, `ts_local TIMESTAMP`, `ts_utc TIMESTAMP`, `study_date DATE`, `steps INTEGER` (null if missing or quarantined), `heart_rate_bpm SMALLINT` (null if missing or quarantined), `sleep_date DATE`, `sleep_stage VARCHAR` (PF-03), `in_sleep_session BOOLEAN` (PF-03, PF-05), `steps_dq_flags VARCHAR[]`, `hr_dq_flags VARCHAR[]` (SC-04); `run_id` only (SC-01a) |
+
+### Data quality (D-002, A-07, A-21)
+| Table | PK | Columns |
+|---|---|---|
+| `dq_quarantine` | (`run_id`, `source`, `source_file`, `source_position`, `check_id`) | `source VARCHAR`, `source_file VARCHAR`, `source_position INTEGER`, `check_id VARCHAR`, `reason VARCHAR`, `raw_record VARCHAR` (JSON), `run_id VARCHAR`, `quarantined_at TIMESTAMP` |
+| `dq_results` (cumulative) | (`run_id`, `check_id`, `source`) | `run_id VARCHAR`, `run_started_at TIMESTAMP`, `check_id VARCHAR`, `source VARCHAR`, `severity VARCHAR` (ERROR / QUARANTINE / WARNING), `report_only BOOLEAN`, `rows_checked BIGINT`, `violations BIGINT` (0 recorded too), `rows_changed BIGINT`, `rows_quarantined BIGINT`, `metric_value DOUBLE` (report metrics, e.g. SLP-19), `escalated BOOLEAN` (XS-05) |
+
+### Gold (D-005)
+| Table | Grain / PK | Columns |
+|---|---|---|
+| `gold_daily_participant` (clinical) | participant-day; PK (`participant_id`, `date`); `study_date` = `date` | `participant_id VARCHAR`, `date DATE`, `study_day SMALLINT`, `study_week SMALLINT`, `steps_total INTEGER`, `active_minutes SMALLINT`, `steps_coverage_pct DOUBLE`, `mean_hr DOUBLE`, `resting_hr DOUBLE`, `hr_coverage_pct DOUBLE`, `sleep_onset_local TIMESTAMP`, `sleep_end_local TIMESTAMP`, `total_sleep_min INTEGER`, `deep_sleep_pct DOUBLE`, `sleep_efficiency_pct DOUBLE`, `sleep_midpoint_min INTEGER`, `fatigue_score`, `stress_score`, `readiness_score`, `sleep_quality_score` (`SMALLINT`), `steps_low_coverage BOOLEAN`, `hr_low_coverage BOOLEAN`, `flagged_value_count INTEGER`, `dq_flags VARCHAR[]` |
+| `gold_weekly_participant` (biostatistics; immutable snapshot) | participant-week-version; PK (`participant_id`, `study_week`, `snapshot_version`) | `participant_id VARCHAR`, `study_week SMALLINT`, `week_start DATE`, `week_end DATE`, `chronotype VARCHAR`, `age INTEGER`, `gender VARCHAR`; for each metric in `steps_total`, `active_minutes`, `resting_hr`, `total_sleep_min`, `sleep_efficiency_pct`, `deep_sleep_pct`, `sleep_midpoint_min`, `readiness_score`, `fatigue_score`: `<metric>_mean DOUBLE`, `<metric>_sd DOUBLE`, `<metric>_n_days SMALLINT`; `flagged_value_count INTEGER`, `snapshot_version SMALLINT`, `frozen_at TIMESTAMP` |
+| `gold_chronotype_comparison` | metric; PK `metric` (scope SC-06) | `metric VARCHAR`, `n_a INTEGER`, `mean_a`, `median_a`, `sd_a`, `iqr_a` (`DOUBLE`), `n_b INTEGER`, `mean_b`, `median_b`, `sd_b`, `iqr_b` (`DOUBLE`), `diff_mean_b_minus_a DOUBLE`, `diff_median_b_minus_a DOUBLE`, `n_participants_excluded INTEGER` |
+
+### Consequences
+- Any column change after this point is a schema change and needs approval (`CLAUDE.md`, A-33).
+- `silver_participants.steps_unit_per_hour` is set from the steps files (STP-11) and drives the
+  HR exclusion in gold (PF-04, XS-06).
+- `gold_chronotype_comparison` has no partition and is fully rewritten each run (SC-06).
+
+---
+
 ## Pending (not decided — do not assume)
-- Exact columns (schemas) of every silver and gold table — proposed and approved
-  before implementation.
 - The decision forms are in Spanish and `CLAUDE.md` requires English documentation:
   translate them or leave them out when they move to `docs/` (D-007 A-25, D-009). This now
-  includes `analysis/1_data_quality/Open_Decisions_Profiling.md`. `DECISIONS.md` already holds
+  includes `analysis/1_data_quality/Open_Decisions_Profiling.md` and
+  `analysis/2_architecture/Open_Decisions_Schemas.md`. `DECISIONS.md` already holds
   every decision in English.
