@@ -99,7 +99,7 @@ Rules:
 ### Consequences
 - Publishing must be atomic (a failed run leaves the previous output intact).
 - A quarantine table and a `dq_flags` column are part of the silver design.
-- Each check in `1. Data Quality/Checks.md` needs a severity and a cleaning action.
+- Each check in `analysis/1_data_quality/Checks.md` needs a severity and a cleaning action.
 
 ---
 
@@ -107,7 +107,7 @@ Rules:
 
 **Date:** 2026-10-01
 **Status:** Accepted, except the items listed under "Pending" below.
-**Source:** decision form `1. Data Quality/Open_Decisions.md` (IDs below match the form).
+**Source:** decision form `analysis/1_data_quality/Open_Decisions.md` (IDs below match the form).
 
 ### Decisions
 | ID | Topic | Decision | Rejected |
@@ -175,7 +175,7 @@ Rules:
 
 **Date:** 2026-10-01
 **Status:** Accepted
-**Source:** decision form `2. Architecture/Open_Decisions.md` (D-004 to D-008 come from
+**Source:** decision form `analysis/2_architecture/Open_Decisions.md` (D-004 to D-008 come from
 it; IDs match the form; IDs with a letter suffix, e.g. A-08a, were follow-up questions).
 
 ### Decisions
@@ -335,20 +335,56 @@ Each metric is averaged per participant first, then per chronotype cohort (A-12)
 
 ---
 
+## D-009 — Repository layout and pipeline stage order
+
+**Date:** 2026-10-02
+**Status:** Accepted
+**Amends:** D-007 A-25 (adds `analysis/`, fixes the stage order; the product layout is unchanged)
+
+### Context
+Profiling produced code and documents that are not part of the pipeline. A-25 fixed the
+product layout but gave no home to this study work, whose folders were named with spaces and
+dots (`0. Profiling/`), awkward in Make, shells and Python.
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| R-01 | Pipeline vs study work | Two areas. The pipeline is `src/pipeline/`, `sql/`, `tests/` (A-25, unchanged). Study work that is not part of the pipeline goes in `analysis/`, numbered by phase: `0_profiling/`, `1_data_quality/`, `2_architecture/`. | `pipeline/` at the root with numbered stage folders (Python cannot import names that start with a digit; it would also supersede A-25 for no gain); everything under `docs/` now. |
+| R-02 | Folder naming | snake_case, no spaces or dots. | Keeping `0. Profiling` style. |
+| R-03 | Pipeline stage order | 1 `ingest` → 2 `bronze` → 3 `dq` (input checks, cleaning, quarantine) → 4 `silver` → 5 `gold` → `dq` output invariants (ERROR blocks publishing) → 6 `publish`. `cli.py` runs the stages in this order. The order is documented here and in `src/pipeline/README.md`, not encoded in module names. | Numbered module names. |
+| R-04 | Placeholders | Stages not built yet exist as empty packages whose docstrings state purpose, inputs, outputs and decisions. Pipeline `make` targets fail with "not implemented yet" until built. | Creating folders only when implemented. |
+| R-05 | Profiling after the reorganisation | Profiling stays runnable as `make profile` from `analysis/0_profiling/scripts/` and is never part of `make run`. | Deleting the profiling code after profiling. |
+
+### Consequences
+- A-25's "`1. Data Quality/` and `2. Architecture/` move to `docs/` at the end" now refers to
+  `analysis/1_data_quality/` and `analysis/2_architecture/`.
+- A-22 is now in place: `pyproject.toml` + `uv.lock` replace the profiling `requirements.txt`
+  (same `duckdb==1.5.6`; `pytest` and `ruff` as dev dependencies, already approved).
+- `data/raw_manifest.json` is versioned (`.gitignore` exception) so the snapshot hash cited in
+  `analysis/0_profiling/findings.md` can be verified. The data itself stays unversioned (A-15a).
+- Profiling finding IDs and `Checks.md` check IDs share prefixes (`PAR`, `DEV`, `SLP`, `STP`,
+  `HR`): references must say "finding" or "check".
+
+---
+
 ## Pending (not decided — do not assume)
-- Profiling contradicts or extends accepted decisions (`1. Data Quality/Profiling_Report.md`):
-  - SLP-18 / SL-08: `sleep_end` is the wake-up time, not the last stage end (F-04, F-05).
-  - SLP-19: reported `efficiency_pct` follows no formula; the tolerance check would flag
-    almost every session (F-07).
-  - No rule yet for steps reported per hour (F-08), for HR inflated by it (F-16), or for
-    recovering the mis-dated first day (F-09).
+- Profiling contradicts or extends accepted decisions (`analysis/0_profiling/findings.md`;
+  "finding" = profiling finding, "check" = `Checks.md` ID):
+  - Check SLP-18 / SL-08: `sleep_end` is the wake-up time, not the last stage end
+    (findings SLP-02, SLP-03).
+  - Check SLP-19: reported `efficiency_pct` follows no formula; the tolerance check would flag
+    almost every session (finding SLP-05).
+  - No rule yet for steps reported per hour (findings INV-07, STP-04), for HR inflated by it
+    (finding HR-06), or for recovering the mis-dated first day (findings STP-01, XF-11).
+  - The full list of open questions raised by profiling is in `findings.md` Part 4; several are
+    already answered by D-003 and need only a cross-check.
 - Threshold values not given by the dictionary, set after profiling (D-003 C-01),
   including `QUARANTINE_RATE_MAX` (D-002) and `ACTIVE_MINUTE_STEPS_THRESHOLD` (D-005).
 - Operational config values: `LOOKBACK_DAYS` and `RUN_RETENTION_DAYS` (D-006).
 - Exact columns (schemas) of every silver and gold table — proposed and approved
   before implementation.
 - Which minutes belong to a sleep session (boundary minutes at `sleep_onset` /
-  `sleep_end`). Used by resting HR (D-005), XS-02 and XS-03.
+  `sleep_end`). Used by resting HR (D-005), XS-02 and XS-03 (finding XF-10).
 - The decision forms are in Spanish and `CLAUDE.md` requires English documentation:
   translate them or leave them out when they move to `docs/` (D-007 A-25).
   `DECISIONS.md` already holds every decision in English.
