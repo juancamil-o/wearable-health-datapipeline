@@ -1,0 +1,18 @@
+[project]
+name = "wearable-health-pipeline"
+version = "0.1.0"
+description = "Wearable health data pipeline: raw study exports to analysis-ready tables (see README.md)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb==1.5.6",  # D-001
+]
+
+[dependency-groups]
+dev = [
+    "pytest",  # D-007 A-28
+    "ruff",    # D-007 A-28
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

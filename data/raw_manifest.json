@@ -1,0 +1,937 @@
+{
+  "source": "s3://example-wearable-raw-bucket/data/",
+  "generated_at_utc": "2026-10-02T03:18:08+00:00",
+  "object_count": 155,
+  "objects": [
+    {
+      "key": "data/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "last_modified": "2026-07-22T14:10:20+00:00"
+    },
+    {
+      "key": "data/data_dictionary.md",
+      "size": 6580,
+      "etag": "b96f6e731ef21ddb2e28f45cd3b192e9",
+      "last_modified": "2026-08-31T08:53:04+00:00"
+    },
+    {
+      "key": "data/health_summaries/device_metadata.csv",
+      "size": 5367,
+      "etag": "236ff6a925a1da74f257818a46e3122f",
+      "last_modified": "2026-07-22T14:16:56+00:00"
+    },
+    {
+      "key": "data/health_summaries/wellness_survey.csv",
+      "size": 34032,
+      "etag": "69f46c6ef84fda3d5f3241ca5cd46cf8",
+      "last_modified": "2026-07-22T14:16:57+00:00"
+    },
+    {
+      "key": "data/participants/participants.csv",
+      "size": 2146,
+      "etag": "eada47fcbd58dac07b0184ff03ba6fe8",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P001/heart_rate.json",
+      "size": 4193282,
+      "etag": "10891b63707267f17d2183586d702732",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P001/sleep.json",
+      "size": 29800,
+      "etag": "8db97c168140f20c464fdd97d44ed23c",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P001/steps.json",
+      "size": 3800387,
+      "etag": "286756ce89269cbabe4033429bb9f790",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P002/heart_rate.json",
+      "size": 4193282,
+      "etag": "5acf6890a5708647043e09c23091f900",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P002/sleep.json",
+      "size": 29786,
+      "etag": "bdde32f12e7e814c08fb0f7a158afe16",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P002/steps.json",
+      "size": 3795950,
+      "etag": "a52d7f2ab9d65a5842582c5b148adfea",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P003/heart_rate.json",
+      "size": 4193282,
+      "etag": "56d55d962208807a225c32f9a4d20ec0",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P003/sleep.json",
+      "size": 29780,
+      "etag": "d72070a5d1172e26e10ecb78023f63e2",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P003/steps.json",
+      "size": 3800179,
+      "etag": "bc2b2bb0edccd39ae426a952635c6242",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P004/heart_rate.json",
+      "size": 4193282,
+      "etag": "5a8e367f6d3d4f265765449ad77b7560",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P004/sleep.json",
+      "size": 29790,
+      "etag": "8f7a6c8bbb149bc968642d9e48a7be84",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P004/steps.json",
+      "size": 3804815,
+      "etag": "7851c7b207b8ad11f2ec77f158b82718",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P005/heart_rate.json",
+      "size": 4217528,
+      "etag": "37eb44b7c912012e0060e53fa7bebbba",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P005/sleep.json",
+      "size": 29784,
+      "etag": "77e00957f34f8833e17e93673622d26a",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P005/steps.json",
+      "size": 5083323,
+      "etag": "d6e3b44a5d954b23ad597af72b97f527",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P006/heart_rate.json",
+      "size": 4193282,
+      "etag": "9052a402d18ade6c948e0246367b7989",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P006/sleep.json",
+      "size": 29796,
+      "etag": "eae796690dc120084418e5feb9b95ee9",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P006/steps.json",
+      "size": 3809684,
+      "etag": "5014dbef080db7a5c68db70abe3f3b25",
+      "last_modified": "2026-07-22T14:16:56+00:00"
+    },
+    {
+      "key": "data/wearable_events/P007/heart_rate.json",
+      "size": 4193282,
+      "etag": "952f6a7b8cb08c10ccc8bced41e3ec55",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P007/sleep.json",
+      "size": 29785,
+      "etag": "bf196831a672b1b977ed43d5f74b6118",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P007/steps.json",
+      "size": 3796024,
+      "etag": "6632c52fdbf34f7f8e04ced34b1f395b",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P008/heart_rate.json",
+      "size": 4193282,
+      "etag": "987b9723380f9b8d8291fa1dcf01bf55",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P008/sleep.json",
+      "size": 29787,
+      "etag": "9c0a7f01abc42604b3ffce41593ea97c",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P008/steps.json",
+      "size": 3794973,
+      "etag": "16eec91c0575482f95e889ba750e68e7",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P009/heart_rate.json",
+      "size": 4193282,
+      "etag": "1a2b9cdf0e21865b88c8bf5e330df7fd",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P009/sleep.json",
+      "size": 29787,
+      "etag": "edcfe3f86dd48e0b1703c4d47511ae3d",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P009/steps.json",
+      "size": 3792555,
+      "etag": "1f56236b86c614a85423c8e947642308",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P010/heart_rate.json",
+      "size": 4193906,
+      "etag": "e59b1989d69a4a40819d4ada653c9188",
+      "last_modified": "2026-07-22T14:16:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P010/sleep.json",
+      "size": 29787,
+      "etag": "29c8099ee1b74ef2660cff3bd0fb0793",
+      "last_modified": "2026-07-22T14:17:00+00:00"
+    },
+    {
+      "key": "data/wearable_events/P010/steps.json",
+      "size": 3806807,
+      "etag": "eada3984fbb5c9b188437757f9e0343e",
+      "last_modified": "2026-07-22T14:17:00+00:00"
+    },
+    {
+      "key": "data/wearable_events/P011/heart_rate.json",
+      "size": 4193282,
+      "etag": "63c05142a4c2611c6498a741732eff99",
+      "last_modified": "2026-07-22T14:17:01+00:00"
+    },
+    {
+      "key": "data/wearable_events/P011/sleep.json",
+      "size": 29784,
+      "etag": "eb47aece3ad81f3f6a33ca57490c4f15",
+      "last_modified": "2026-07-22T14:17:04+00:00"
+    },
+    {
+      "key": "data/wearable_events/P011/steps.json",
+      "size": 3804623,
+      "etag": "18f1314b4878e5431e610c663e86b019",
+      "last_modified": "2026-07-22T14:17:04+00:00"
+    },
+    {
+      "key": "data/wearable_events/P012/heart_rate.json",
+      "size": 4193282,
+      "etag": "b8214f9f867bb2845acce7c55b521f49",
+      "last_modified": "2026-07-22T14:17:05+00:00"
+    },
+    {
+      "key": "data/wearable_events/P012/sleep.json",
+      "size": 29790,
+      "etag": "abb2fc1b5bb5b80a78cdb07b90910fa5",
+      "last_modified": "2026-07-22T14:17:07+00:00"
+    },
+    {
+      "key": "data/wearable_events/P012/steps.json",
+      "size": 3807886,
+      "etag": "b809c5b7c98069cdd6184d3ab18e3d2e",
+      "last_modified": "2026-07-22T14:17:08+00:00"
+    },
+    {
+      "key": "data/wearable_events/P013/heart_rate.json",
+      "size": 4193282,
+      "etag": "45aa754fa7b0a8a51314ee41aec32259",
+      "last_modified": "2026-07-22T14:17:09+00:00"
+    },
+    {
+      "key": "data/wearable_events/P013/sleep.json",
+      "size": 29788,
+      "etag": "6adc4095572457b123394be46054c08a",
+      "last_modified": "2026-07-22T14:17:10+00:00"
+    },
+    {
+      "key": "data/wearable_events/P013/steps.json",
+      "size": 3805838,
+      "etag": "44dc7353d764ad38aca58f67f40a6584",
+      "last_modified": "2026-07-22T14:17:10+00:00"
+    },
+    {
+      "key": "data/wearable_events/P014/heart_rate.json",
+      "size": 4193282,
+      "etag": "73c52ef084d1550be45cc3bd62ecf4b2",
+      "last_modified": "2026-07-22T14:17:10+00:00"
+    },
+    {
+      "key": "data/wearable_events/P014/sleep.json",
+      "size": 29798,
+      "etag": "50e037c064b879d38d81175684936dcf",
+      "last_modified": "2026-07-22T14:17:12+00:00"
+    },
+    {
+      "key": "data/wearable_events/P014/steps.json",
+      "size": 3801724,
+      "etag": "d637568662d0ec2eaa2e3053767b5345",
+      "last_modified": "2026-07-22T14:17:13+00:00"
+    },
+    {
+      "key": "data/wearable_events/P015/heart_rate.json",
+      "size": 4193282,
+      "etag": "467b4e8ddace3d010222fc5fa0172d55",
+      "last_modified": "2026-07-22T14:17:13+00:00"
+    },
+    {
+      "key": "data/wearable_events/P015/sleep.json",
+      "size": 29800,
+      "etag": "cde5bc49087e115ccf7c9ed57bfae419",
+      "last_modified": "2026-07-22T14:17:13+00:00"
+    },
+    {
+      "key": "data/wearable_events/P015/steps.json",
+      "size": 3802308,
+      "etag": "6eeb28a86395a177173dfedda444d62e",
+      "last_modified": "2026-07-22T14:17:14+00:00"
+    },
+    {
+      "key": "data/wearable_events/P016/heart_rate.json",
+      "size": 4193282,
+      "etag": "b0546e46882c5bc9d07cf03e3dbf53da",
+      "last_modified": "2026-07-22T14:17:17+00:00"
+    },
+    {
+      "key": "data/wearable_events/P016/sleep.json",
+      "size": 29794,
+      "etag": "69533c801753e0ad5b166bb0d7414df5",
+      "last_modified": "2026-07-22T14:17:18+00:00"
+    },
+    {
+      "key": "data/wearable_events/P016/steps.json",
+      "size": 3806271,
+      "etag": "cd3c046e7e822259b1dea8e0051aad7b",
+      "last_modified": "2026-07-22T14:17:18+00:00"
+    },
+    {
+      "key": "data/wearable_events/P017/heart_rate.json",
+      "size": 4193282,
+      "etag": "2d1b896ae1d67ff5d4c298012aa704cb",
+      "last_modified": "2026-07-22T14:17:18+00:00"
+    },
+    {
+      "key": "data/wearable_events/P017/sleep.json",
+      "size": 29779,
+      "etag": "560f738bdaa62860a06a98a86d3566ae",
+      "last_modified": "2026-07-22T14:17:18+00:00"
+    },
+    {
+      "key": "data/wearable_events/P017/steps.json",
+      "size": 3793423,
+      "etag": "4eb82618eaaea3005f60c4733d605fcf",
+      "last_modified": "2026-07-22T14:17:19+00:00"
+    },
+    {
+      "key": "data/wearable_events/P018/heart_rate.json",
+      "size": 4194722,
+      "etag": "99caf418d51eacbf295fba94a0cacfcb",
+      "last_modified": "2026-07-22T14:17:19+00:00"
+    },
+    {
+      "key": "data/wearable_events/P018/sleep.json",
+      "size": 29789,
+      "etag": "98186a72e92ad07ada16ae2db37ac548",
+      "last_modified": "2026-07-22T14:17:19+00:00"
+    },
+    {
+      "key": "data/wearable_events/P018/steps.json",
+      "size": 3799280,
+      "etag": "3ef1687743cbf3ef0ee33aea98c739b6",
+      "last_modified": "2026-07-22T14:17:19+00:00"
+    },
+    {
+      "key": "data/wearable_events/P019/heart_rate.json",
+      "size": 4193282,
+      "etag": "27a22de029e04c552c1d9d42bdf0bc41",
+      "last_modified": "2026-07-22T14:17:20+00:00"
+    },
+    {
+      "key": "data/wearable_events/P019/sleep.json",
+      "size": 29784,
+      "etag": "aa0be6b0570d90937af97835b5fa3fe5",
+      "last_modified": "2026-07-22T14:17:20+00:00"
+    },
+    {
+      "key": "data/wearable_events/P019/steps.json",
+      "size": 3802642,
+      "etag": "0681b9bd1f3584a11dfedab4cdcad485",
+      "last_modified": "2026-07-22T14:17:20+00:00"
+    },
+    {
+      "key": "data/wearable_events/P020/heart_rate.json",
+      "size": 4155842,
+      "etag": "418c9a726c587e8ba77f4a63d82cdd85",
+      "last_modified": "2026-07-22T14:17:20+00:00"
+    },
+    {
+      "key": "data/wearable_events/P020/sleep.json",
+      "size": 29783,
+      "etag": "f5fe9b1bd1536a8a9329e224a7431464",
+      "last_modified": "2026-07-22T14:17:21+00:00"
+    },
+    {
+      "key": "data/wearable_events/P020/steps.json",
+      "size": 3762034,
+      "etag": "c1614924d2da3b20ff83ac0b2953dd81",
+      "last_modified": "2026-07-22T14:17:22+00:00"
+    },
+    {
+      "key": "data/wearable_events/P021/heart_rate.json",
+      "size": 4193282,
+      "etag": "16121b2658423e9a682831730d2ad37b",
+      "last_modified": "2026-07-22T14:17:22+00:00"
+    },
+    {
+      "key": "data/wearable_events/P021/sleep.json",
+      "size": 29786,
+      "etag": "354a838f7c06c77a8fd6046d53398371",
+      "last_modified": "2026-07-22T14:17:22+00:00"
+    },
+    {
+      "key": "data/wearable_events/P021/steps.json",
+      "size": 3804939,
+      "etag": "4e754ad02a6148f4742a887b9b56ab28",
+      "last_modified": "2026-07-22T14:17:22+00:00"
+    },
+    {
+      "key": "data/wearable_events/P022/heart_rate.json",
+      "size": 4193282,
+      "etag": "f47ab61ad547e363624f6c79756424be",
+      "last_modified": "2026-07-22T14:17:23+00:00"
+    },
+    {
+      "key": "data/wearable_events/P022/sleep.json",
+      "size": 29800,
+      "etag": "5605b5cbac2f677de32e2d92cc935319",
+      "last_modified": "2026-07-22T14:17:24+00:00"
+    },
+    {
+      "key": "data/wearable_events/P022/steps.json",
+      "size": 3796824,
+      "etag": "d70a594e7557b844201feea21818431c",
+      "last_modified": "2026-07-22T14:17:24+00:00"
+    },
+    {
+      "key": "data/wearable_events/P023/heart_rate.json",
+      "size": 4193282,
+      "etag": "c9d04c94671e3e4a42d78dc74ab5cf93",
+      "last_modified": "2026-07-22T14:17:25+00:00"
+    },
+    {
+      "key": "data/wearable_events/P023/sleep.json",
+      "size": 29788,
+      "etag": "ed42a69993a747fa4c790801da15afea",
+      "last_modified": "2026-07-22T14:17:26+00:00"
+    },
+    {
+      "key": "data/wearable_events/P023/steps.json",
+      "size": 3804716,
+      "etag": "536dc150dd73657f637740661b1111a4",
+      "last_modified": "2026-07-22T14:17:26+00:00"
+    },
+    {
+      "key": "data/wearable_events/P024/heart_rate.json",
+      "size": 4193282,
+      "etag": "937e389c35711e12473932649081b65b",
+      "last_modified": "2026-07-22T14:17:26+00:00"
+    },
+    {
+      "key": "data/wearable_events/P024/sleep.json",
+      "size": 29800,
+      "etag": "4094b850b65c6ad7df86da5c24b78fec",
+      "last_modified": "2026-07-22T14:17:26+00:00"
+    },
+    {
+      "key": "data/wearable_events/P024/steps.json",
+      "size": 3800727,
+      "etag": "49f04548072bcd2bfb4c768f9eb57c57",
+      "last_modified": "2026-07-22T14:17:26+00:00"
+    },
+    {
+      "key": "data/wearable_events/P025/heart_rate.json",
+      "size": 4193282,
+      "etag": "d6bf10a75c93d8a631706c9aaf754477",
+      "last_modified": "2026-07-22T14:17:26+00:00"
+    },
+    {
+      "key": "data/wearable_events/P025/sleep.json",
+      "size": 29784,
+      "etag": "6e54dc28d26a05c672b828dbe5807c38",
+      "last_modified": "2026-07-22T14:17:29+00:00"
+    },
+    {
+      "key": "data/wearable_events/P025/steps.json",
+      "size": 3803211,
+      "etag": "9a76a160734fdd031a8798f31a836f2f",
+      "last_modified": "2026-07-22T14:17:29+00:00"
+    },
+    {
+      "key": "data/wearable_events/P026/heart_rate.json",
+      "size": 4193282,
+      "etag": "c03bd6209f49364efd7dfe976e4b7eda",
+      "last_modified": "2026-07-22T14:17:29+00:00"
+    },
+    {
+      "key": "data/wearable_events/P026/sleep.json",
+      "size": 29789,
+      "etag": "7ecb682097bdaac2568525b8ac5cb10e",
+      "last_modified": "2026-07-22T14:17:30+00:00"
+    },
+    {
+      "key": "data/wearable_events/P026/steps.json",
+      "size": 3791036,
+      "etag": "5a158ef0b5ae4c6f21fa3c4dee69516e",
+      "last_modified": "2026-07-22T14:17:30+00:00"
+    },
+    {
+      "key": "data/wearable_events/P027/heart_rate.json",
+      "size": 4193282,
+      "etag": "246937b05690fb2eb559a77121bf2d5f",
+      "last_modified": "2026-07-22T14:17:33+00:00"
+    },
+    {
+      "key": "data/wearable_events/P027/sleep.json",
+      "size": 29789,
+      "etag": "b06c0b91297e1056969709a1741ec0e2",
+      "last_modified": "2026-07-22T14:17:34+00:00"
+    },
+    {
+      "key": "data/wearable_events/P027/steps.json",
+      "size": 3793327,
+      "etag": "a6c759674792a4903ba7e2d2b82f38ad",
+      "last_modified": "2026-07-22T14:17:34+00:00"
+    },
+    {
+      "key": "data/wearable_events/P028/heart_rate.json",
+      "size": 4155842,
+      "etag": "7129b9ef79a13dd8060c5aeb1d1d3b28",
+      "last_modified": "2026-07-22T14:17:36+00:00"
+    },
+    {
+      "key": "data/wearable_events/P028/sleep.json",
+      "size": 29789,
+      "etag": "053b5f1690e4e7811aa14b8e52174901",
+      "last_modified": "2026-07-22T14:17:37+00:00"
+    },
+    {
+      "key": "data/wearable_events/P028/steps.json",
+      "size": 3774093,
+      "etag": "4b2ee078fc2a89c905a386e00ea81737",
+      "last_modified": "2026-07-22T14:17:37+00:00"
+    },
+    {
+      "key": "data/wearable_events/P029/heart_rate.json",
+      "size": 4193284,
+      "etag": "f3399d7ff94c07c634cb48b393a488df",
+      "last_modified": "2026-07-22T14:17:37+00:00"
+    },
+    {
+      "key": "data/wearable_events/P029/sleep.json",
+      "size": 29783,
+      "etag": "a2597be37bd1ef2c7b33a0dfc33d270d",
+      "last_modified": "2026-07-22T14:17:38+00:00"
+    },
+    {
+      "key": "data/wearable_events/P029/steps.json",
+      "size": 3801049,
+      "etag": "a51863254701e917e4ea2a8cc455cf7e",
+      "last_modified": "2026-07-22T14:17:38+00:00"
+    },
+    {
+      "key": "data/wearable_events/P030/heart_rate.json",
+      "size": 4193282,
+      "etag": "9a91493856ad9d79f0b7e6f621447e92",
+      "last_modified": "2026-07-22T14:17:39+00:00"
+    },
+    {
+      "key": "data/wearable_events/P030/sleep.json",
+      "size": 29781,
+      "etag": "759e3199c2f8109997f5ffaa62a0ae3a",
+      "last_modified": "2026-07-22T14:17:40+00:00"
+    },
+    {
+      "key": "data/wearable_events/P030/steps.json",
+      "size": 3799097,
+      "etag": "fa703dde209a7766d89d563399fff53e",
+      "last_modified": "2026-07-22T14:17:40+00:00"
+    },
+    {
+      "key": "data/wearable_events/P031/heart_rate.json",
+      "size": 4193282,
+      "etag": "61a6a203ecfba0fd2ca15c6e6560eddf",
+      "last_modified": "2026-07-22T14:17:40+00:00"
+    },
+    {
+      "key": "data/wearable_events/P031/sleep.json",
+      "size": 29785,
+      "etag": "f26c8b8c55d1246e96d7434d0b42d66e",
+      "last_modified": "2026-07-22T14:17:41+00:00"
+    },
+    {
+      "key": "data/wearable_events/P031/steps.json",
+      "size": 3806406,
+      "etag": "baa015304ce098b215af16d9b56aed36",
+      "last_modified": "2026-07-22T14:17:42+00:00"
+    },
+    {
+      "key": "data/wearable_events/P032/heart_rate.json",
+      "size": 4193282,
+      "etag": "8802c9a1c271c892843cf579dfecb301",
+      "last_modified": "2026-07-22T14:17:42+00:00"
+    },
+    {
+      "key": "data/wearable_events/P032/sleep.json",
+      "size": 29784,
+      "etag": "1dadd50234554d9513315fca72ac4d77",
+      "last_modified": "2026-07-22T14:17:42+00:00"
+    },
+    {
+      "key": "data/wearable_events/P032/steps.json",
+      "size": 3805103,
+      "etag": "31b8334958f485ab9f9534aefad9be8c",
+      "last_modified": "2026-07-22T14:17:43+00:00"
+    },
+    {
+      "key": "data/wearable_events/P033/heart_rate.json",
+      "size": 4219299,
+      "etag": "ee45a079a2606af4263e1ab3de331271",
+      "last_modified": "2026-07-22T14:17:43+00:00"
+    },
+    {
+      "key": "data/wearable_events/P033/sleep.json",
+      "size": 29793,
+      "etag": "6b5748be64792cd8bc733a2d3bb82a52",
+      "last_modified": "2026-07-22T14:17:45+00:00"
+    },
+    {
+      "key": "data/wearable_events/P033/steps.json",
+      "size": 5093015,
+      "etag": "da4112634822fef6a301dfcaa7d29746",
+      "last_modified": "2026-07-22T14:17:45+00:00"
+    },
+    {
+      "key": "data/wearable_events/P034/heart_rate.json",
+      "size": 4193906,
+      "etag": "b4a8fc682bcfd559c7fd54fb4734e209",
+      "last_modified": "2026-07-22T14:17:45+00:00"
+    },
+    {
+      "key": "data/wearable_events/P034/sleep.json",
+      "size": 29783,
+      "etag": "ed6e7fe9a5851aa4348050f5030f19ce",
+      "last_modified": "2026-07-22T14:17:46+00:00"
+    },
+    {
+      "key": "data/wearable_events/P034/steps.json",
+      "size": 3795324,
+      "etag": "829c23ab24c621d95b7d753f712019f3",
+      "last_modified": "2026-07-22T14:17:46+00:00"
+    },
+    {
+      "key": "data/wearable_events/P035/heart_rate.json",
+      "size": 4193282,
+      "etag": "bf8a3a74085c5230806413d3b5f5f2ed",
+      "last_modified": "2026-07-22T14:17:47+00:00"
+    },
+    {
+      "key": "data/wearable_events/P035/sleep.json",
+      "size": 29784,
+      "etag": "6fa394accd9c0c8e40f1260b55ecc6bd",
+      "last_modified": "2026-07-22T14:17:48+00:00"
+    },
+    {
+      "key": "data/wearable_events/P035/steps.json",
+      "size": 3810534,
+      "etag": "64efc02e5ccdbf8e8ef0be8bf488df2a",
+      "last_modified": "2026-07-22T14:17:48+00:00"
+    },
+    {
+      "key": "data/wearable_events/P036/heart_rate.json",
+      "size": 4193282,
+      "etag": "723c470fb03175540ab55ac93ff9564f",
+      "last_modified": "2026-07-22T14:17:48+00:00"
+    },
+    {
+      "key": "data/wearable_events/P036/sleep.json",
+      "size": 29786,
+      "etag": "006abc15f486c968a4a2b89a070ea512",
+      "last_modified": "2026-07-22T14:17:49+00:00"
+    },
+    {
+      "key": "data/wearable_events/P036/steps.json",
+      "size": 3804729,
+      "etag": "c3fb5034aa85fe027e95ff582955716e",
+      "last_modified": "2026-07-22T14:17:49+00:00"
+    },
+    {
+      "key": "data/wearable_events/P037/heart_rate.json",
+      "size": 4193284,
+      "etag": "a11555e7cb734003a755080e31271f18",
+      "last_modified": "2026-07-22T14:17:49+00:00"
+    },
+    {
+      "key": "data/wearable_events/P037/sleep.json",
+      "size": 29794,
+      "etag": "a4091d80c4fb8753238f45f2a9a333a3",
+      "last_modified": "2026-07-22T14:17:50+00:00"
+    },
+    {
+      "key": "data/wearable_events/P037/steps.json",
+      "size": 3790939,
+      "etag": "bb3a3f1cf169bfcb8f9a626cd9eb19b3",
+      "last_modified": "2026-07-22T14:17:50+00:00"
+    },
+    {
+      "key": "data/wearable_events/P038/heart_rate.json",
+      "size": 4219683,
+      "etag": "a92f8fbd7805f40f768905e6f648cd2e",
+      "last_modified": "2026-07-22T14:17:50+00:00"
+    },
+    {
+      "key": "data/wearable_events/P038/sleep.json",
+      "size": 29788,
+      "etag": "0738154ad78fcf064943bbc8b0aaa468",
+      "last_modified": "2026-07-22T14:17:51+00:00"
+    },
+    {
+      "key": "data/wearable_events/P038/steps.json",
+      "size": 5096026,
+      "etag": "62f44cac2be8b08f048e8cc599ef1960",
+      "last_modified": "2026-07-22T14:17:52+00:00"
+    },
+    {
+      "key": "data/wearable_events/P039/heart_rate.json",
+      "size": 4193282,
+      "etag": "312bd4aae38bf87bf2b352b597bfca4b",
+      "last_modified": "2026-07-22T14:17:53+00:00"
+    },
+    {
+      "key": "data/wearable_events/P039/sleep.json",
+      "size": 29797,
+      "etag": "f088511113099577c37be79aad98b266",
+      "last_modified": "2026-07-22T14:17:53+00:00"
+    },
+    {
+      "key": "data/wearable_events/P039/steps.json",
+      "size": 3805261,
+      "etag": "3b789b17d637522d2dae0b11aa12c47c",
+      "last_modified": "2026-07-22T14:17:54+00:00"
+    },
+    {
+      "key": "data/wearable_events/P040/heart_rate.json",
+      "size": 4193906,
+      "etag": "2f59131aebab89870758fc3b8d4d4483",
+      "last_modified": "2026-07-22T14:17:56+00:00"
+    },
+    {
+      "key": "data/wearable_events/P040/sleep.json",
+      "size": 29799,
+      "etag": "10407c22f294402029078a8be4197c3c",
+      "last_modified": "2026-07-22T14:17:56+00:00"
+    },
+    {
+      "key": "data/wearable_events/P040/steps.json",
+      "size": 3806030,
+      "etag": "37ccb9e96629fac580b7c642e4e93287",
+      "last_modified": "2026-07-22T14:17:56+00:00"
+    },
+    {
+      "key": "data/wearable_events/P041/heart_rate.json",
+      "size": 4155842,
+      "etag": "0a8176e44880e1f573c36c7f471d26d9",
+      "last_modified": "2026-07-22T14:17:56+00:00"
+    },
+    {
+      "key": "data/wearable_events/P041/sleep.json",
+      "size": 29784,
+      "etag": "0558abe06117f485a45f3aff84d17a5b",
+      "last_modified": "2026-07-22T14:17:57+00:00"
+    },
+    {
+      "key": "data/wearable_events/P041/steps.json",
+      "size": 3762386,
+      "etag": "c4259e530582cefdc1c40789647c4e3c",
+      "last_modified": "2026-07-22T14:17:57+00:00"
+    },
+    {
+      "key": "data/wearable_events/P042/heart_rate.json",
+      "size": 4193282,
+      "etag": "5bd1bdc6991c3caa9717ea6ea1b84b6a",
+      "last_modified": "2026-07-22T14:17:57+00:00"
+    },
+    {
+      "key": "data/wearable_events/P042/sleep.json",
+      "size": 29775,
+      "etag": "cdf9becb5437895a6f1cf29b1ed84b59",
+      "last_modified": "2026-07-22T14:17:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P042/steps.json",
+      "size": 3808749,
+      "etag": "31b64d735e2b441613eda75d9b00c27e",
+      "last_modified": "2026-07-22T14:17:58+00:00"
+    },
+    {
+      "key": "data/wearable_events/P043/heart_rate.json",
+      "size": 4193282,
+      "etag": "e17bd1cb5c5e02e98aa70ba26adb6cc7",
+      "last_modified": "2026-07-22T14:17:59+00:00"
+    },
+    {
+      "key": "data/wearable_events/P043/sleep.json",
+      "size": 29784,
+      "etag": "db254adbe9e87cacb0f4ee43f5640218",
+      "last_modified": "2026-07-22T14:18:01+00:00"
+    },
+    {
+      "key": "data/wearable_events/P043/steps.json",
+      "size": 3794034,
+      "etag": "f96aa9b5fd511787fd4a398d7d676d21",
+      "last_modified": "2026-07-22T14:18:01+00:00"
+    },
+    {
+      "key": "data/wearable_events/P044/heart_rate.json",
+      "size": 4194722,
+      "etag": "2e7190b3dfea899d28817ee273f66a29",
+      "last_modified": "2026-07-22T14:18:02+00:00"
+    },
+    {
+      "key": "data/wearable_events/P044/sleep.json",
+      "size": 29788,
+      "etag": "1028065a4846df4873a180ab09dbb23d",
+      "last_modified": "2026-07-22T14:18:03+00:00"
+    },
+    {
+      "key": "data/wearable_events/P044/steps.json",
+      "size": 3807565,
+      "etag": "96ea1092d583c31e46cbace78363a6d7",
+      "last_modified": "2026-07-22T14:18:03+00:00"
+    },
+    {
+      "key": "data/wearable_events/P045/heart_rate.json",
+      "size": 4193282,
+      "etag": "2e16e6824697fb65dbc9a13b2aab6aff",
+      "last_modified": "2026-07-22T14:18:03+00:00"
+    },
+    {
+      "key": "data/wearable_events/P045/sleep.json",
+      "size": 29795,
+      "etag": "f501df1c31833a9f18ea1d7b4108f47c",
+      "last_modified": "2026-07-22T14:18:04+00:00"
+    },
+    {
+      "key": "data/wearable_events/P045/steps.json",
+      "size": 3801764,
+      "etag": "7e821a8e71c83199de6eef860307d8b1",
+      "last_modified": "2026-07-22T14:18:06+00:00"
+    },
+    {
+      "key": "data/wearable_events/P046/heart_rate.json",
+      "size": 4193282,
+      "etag": "891e5eb02609787c1846ac606b0496b1",
+      "last_modified": "2026-07-22T14:18:06+00:00"
+    },
+    {
+      "key": "data/wearable_events/P046/sleep.json",
+      "size": 29783,
+      "etag": "80fe72cda6fe6c3831fd399c058c8a8a",
+      "last_modified": "2026-07-22T14:18:08+00:00"
+    },
+    {
+      "key": "data/wearable_events/P046/steps.json",
+      "size": 3809711,
+      "etag": "87b911be164c99cb1c363e8419dbb6e4",
+      "last_modified": "2026-07-22T14:18:08+00:00"
+    },
+    {
+      "key": "data/wearable_events/P047/heart_rate.json",
+      "size": 4193282,
+      "etag": "bf87fa5b7febfe0083d204925b462623",
+      "last_modified": "2026-07-22T14:18:08+00:00"
+    },
+    {
+      "key": "data/wearable_events/P047/sleep.json",
+      "size": 29782,
+      "etag": "b45177f495ee3f2de2ac5fe3b003e706",
+      "last_modified": "2026-07-22T14:18:09+00:00"
+    },
+    {
+      "key": "data/wearable_events/P047/steps.json",
+      "size": 3796562,
+      "etag": "ad940688caed465656d83692bd1cabe8",
+      "last_modified": "2026-07-22T14:18:10+00:00"
+    },
+    {
+      "key": "data/wearable_events/P048/heart_rate.json",
+      "size": 4193282,
+      "etag": "8c0039f4bb98a371651c65bda5a99e6a",
+      "last_modified": "2026-07-22T14:18:10+00:00"
+    },
+    {
+      "key": "data/wearable_events/P048/sleep.json",
+      "size": 29782,
+      "etag": "67f1d619334108b3260375afe431815d",
+      "last_modified": "2026-07-22T14:18:10+00:00"
+    },
+    {
+      "key": "data/wearable_events/P048/steps.json",
+      "size": 3804805,
+      "etag": "ae10406bf697b9e0318297f28e257986",
+      "last_modified": "2026-07-22T14:18:11+00:00"
+    },
+    {
+      "key": "data/wearable_events/P049/heart_rate.json",
+      "size": 4193282,
+      "etag": "3c5bafea6b4a12439c520163372c764a",
+      "last_modified": "2026-07-22T14:18:11+00:00"
+    },
+    {
+      "key": "data/wearable_events/P049/sleep.json",
+      "size": 29787,
+      "etag": "d28ea9576446f694820838329608b885",
+      "last_modified": "2026-07-22T14:18:11+00:00"
+    },
+    {
+      "key": "data/wearable_events/P049/steps.json",
+      "size": 3805564,
+      "etag": "62449105df0f02705431612aa2dbe2b1",
+      "last_modified": "2026-07-22T14:18:12+00:00"
+    },
+    {
+      "key": "data/wearable_events/P050/heart_rate.json",
+      "size": 4193906,
+      "etag": "a99cad8f2a20ee5716845b3148f3da6e",
+      "last_modified": "2026-07-22T14:18:12+00:00"
+    },
+    {
+      "key": "data/wearable_events/P050/sleep.json",
+      "size": 29781,
+      "etag": "40833a3dd123f2cb52808bdbda9f1883",
+      "last_modified": "2026-07-22T14:18:13+00:00"
+    },
+    {
+      "key": "data/wearable_events/P050/steps.json",
+      "size": 3797615,
+      "etag": "9dc09b19c66b975bee71c1e04da33371",
+      "last_modified": "2026-07-22T14:18:13+00:00"
+    }
+  ]
+}

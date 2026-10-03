@@ -1,0 +1,164 @@
+{
+  "csv_wrong_field_count:participants": [],
+  "csv_wrong_field_count:device_metadata": [],
+  "format_mismatch:device_metadata/row.calibration_date": [],
+  "csv_wrong_field_count:wellness_survey": [],
+  "format_mismatch:wellness_survey/row.date": [],
+  "format_mismatch:sleep/record.date": [],
+  "format_mismatch:sleep/record.sleep_onset": [],
+  "format_mismatch:sleep/record.sleep_end": [],
+  "format_mismatch:sleep/stages[].start_time": [],
+  "format_mismatch:sleep/stages[].end_time": [],
+  "participant_id_mismatch:sleep": [],
+  "json_type:steps/record.steps=BIGINT": [
+    {
+      "file": "data/raw/wearable_events/P029/steps.json",
+      "location": "record 38910",
+      "value": "-1"
+    },
+    {
+      "file": "data/raw/wearable_events/P037/steps.json",
+      "location": "record 11562",
+      "value": "-1"
+    }
+  ],
+  "unexpected_key_values:steps/record._unit": [
+    {
+      "value": "\"steps_per_hour\"",
+      "records": 120963
+    }
+  ],
+  "unexpected_key_absent_in_files_with_key:steps/record._unit": [
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 03715"
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 09163"
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 22363"
+    }
+  ],
+  "unexpected_key_records:steps/record._unit": [
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00000",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00001",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00002",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00003",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00004",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00005",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00006",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00007",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00008",
+      "value": "\"steps_per_hour\""
+    },
+    {
+      "file": "data/raw/wearable_events/P005/steps.json",
+      "location": "record 00009",
+      "value": "\"steps_per_hour\""
+    }
+  ],
+  "format_mismatch:steps/record.timestamp": [],
+  "participant_id_mismatch:steps": [],
+  "json_type:heart_rate/record.heart_rate_bpm=BIGINT": [
+    {
+      "file": "data/raw/wearable_events/P029/heart_rate.json",
+      "location": "record 12647",
+      "value": "-10"
+    },
+    {
+      "file": "data/raw/wearable_events/P037/heart_rate.json",
+      "location": "record 14182",
+      "value": "-10"
+    }
+  ],
+  "format_mismatch:heart_rate/record.timestamp": [
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24480",
+      "value": "2026-01-25T05:00:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24481",
+      "value": "2026-01-25T05:01:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24482",
+      "value": "2026-01-25T05:02:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24483",
+      "value": "2026-01-25T05:03:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24484",
+      "value": "2026-01-25T05:04:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24485",
+      "value": "2026-01-25T05:05:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24486",
+      "value": "2026-01-25T05:06:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24487",
+      "value": "2026-01-25T05:07:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24488",
+      "value": "2026-01-25T05:08:00Z"
+    },
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "location": "record 24489",
+      "value": "2026-01-25T05:09:00Z"
+    }
+  ],
+  "participant_id_mismatch:heart_rate": []
+}

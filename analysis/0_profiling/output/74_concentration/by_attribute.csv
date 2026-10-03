@@ -1,0 +1,12 @@
+attribute,value,participants,steps_unit_tagged,z_timestamps,firmware_blank,displaced_first_day,missing_minutes,duplicated_minutes,off_minute_records,sentinel_values,long_identical_runs,sleep_end_beyond_stages,stage_duration_mismatch,efficiency_50
+firmware,2.1.8,15,0,0,15,1,2,1,2,0,0,1,0,5
+firmware,2.2.0,23,2,1,0,3,4,3,1,2,2,2,3,7
+firmware,2.2.1,12,1,1,0,0,1,1,2,0,0,0,1,1
+wear_site,wrist_dominant,30,3,0,10,2,4,2,3,2,2,1,1,7
+wear_site,wrist_nondominant,20,0,2,5,2,3,3,2,0,0,2,3,6
+calibration_month,2025-12,39,1,2,15,3,5,4,4,1,0,3,4,11
+calibration_month,2026-01,11,2,0,0,1,2,1,1,1,2,0,0,2
+gender,female,12,1,1,3,0,2,1,2,0,0,1,1,3
+gender,male,38,2,1,12,4,5,4,3,2,2,2,3,10
+chronotype,A,28,3,1,9,3,5,4,3,1,0,2,3,6
+chronotype,B,22,0,1,6,1,2,1,2,1,2,1,1,7

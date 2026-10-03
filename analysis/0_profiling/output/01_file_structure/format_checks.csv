@@ -1,0 +1,10 @@
+source,level,field,documented_format,string_values,not_matching,files_not_matching,matching_but_invalid_calendar
+device_metadata,row,calibration_date,date,50,0,0,0
+wellness_survey,row,date,date,1414,0,0,0
+sleep,record,date,date,1400,0,0,0
+sleep,record,sleep_onset,timestamp_ms,1400,0,0,0
+sleep,record,sleep_end,timestamp_ms,1400,0,0,0
+sleep,stages[],start_time,timestamp_ms,7000,0,0,0
+sleep,stages[],end_time,timestamp_ms,7000,0,0,0
+steps,record,timestamp,timestamp_no_ms,2014950,0,0,0
+heart_rate,record,timestamp,timestamp_no_ms,2014950,2880,2,0

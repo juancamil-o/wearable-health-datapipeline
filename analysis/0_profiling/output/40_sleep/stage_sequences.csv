@@ -1,0 +1,2 @@
+sequence,documented,sessions,participants,examples
+light>deep>rem>light>awake,True,1400,50,"['data/raw/wearable_events/P001/sleep.json#0', 'data/raw/wearable_events/P001/sleep.json#1', 'data/raw/wearable_events/P001/sleep.json#2', 'data/raw/wearable_events/P001/sleep.json#3', 'data/raw/wearable_events/P001/sleep.json#4']"

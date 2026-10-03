@@ -1,0 +1,4 @@
+source,level,key,file,records_with_key,records_in_file
+steps,record,_unit,data/raw/wearable_events/P005/steps.json,40323,40326
+steps,record,_unit,data/raw/wearable_events/P033/steps.json,40320,40320
+steps,record,_unit,data/raw/wearable_events/P038/steps.json,40320,40320

@@ -1,0 +1,225 @@
+{
+  "grid_by_position": {
+    "positions": 2014950,
+    "same_raw_timestamp": 2012070,
+    "different_raw_timestamp": 2880,
+    "different_raw_same_after_converting_z": 2880,
+    "different_after_converting_z": 0
+  },
+  "minute_sets_stripped": {
+    "steps_only": 600,
+    "hr_only": 0
+  },
+  "minute_sets_converted": {
+    "steps_only": 0,
+    "hr_only": 0
+  },
+  "evidence_minutes": 2003390,
+  "hr_by_steps_bucket_untagged_files": [
+    {
+      "steps_bucket": "0:0",
+      "minutes": 662294,
+      "mean_hr": 65.74,
+      "p50_hr": 66.0,
+      "p95_hr": 74.0
+    },
+    {
+      "steps_bucket": "1:1-9",
+      "minutes": 688740,
+      "mean_hr": 67.69,
+      "p50_hr": 69.0,
+      "p95_hr": 76.0
+    },
+    {
+      "steps_bucket": "2:10-19",
+      "minutes": 460994,
+      "mean_hr": 70.58,
+      "p50_hr": 71.0,
+      "p95_hr": 79.0
+    },
+    {
+      "steps_bucket": "3:20-30",
+      "minutes": 50659,
+      "mean_hr": 74.34,
+      "p50_hr": 75.0,
+      "p95_hr": 82.0
+    },
+    {
+      "steps_bucket": "4:31+",
+      "minutes": 19743,
+      "mean_hr": 79.09,
+      "p50_hr": 79.0,
+      "p95_hr": 87.0
+    }
+  ],
+  "minutes_in_more_than_one_stage": 0,
+  "hr_by_sleep_stage": [
+    {
+      "stage": "deep",
+      "minutes": 103271,
+      "mean_hr": 65.85,
+      "p50_hr": 66.0,
+      "share_zero_steps": 0.9312
+    },
+    {
+      "stage": "rem",
+      "minutes": 115631,
+      "mean_hr": 65.95,
+      "p50_hr": 66.0,
+      "share_zero_steps": 0.9317
+    },
+    {
+      "stage": "light",
+      "minutes": 350832,
+      "mean_hr": 66.29,
+      "p50_hr": 67.0,
+      "share_zero_steps": 0.8788
+    },
+    {
+      "stage": "awake",
+      "minutes": 85589,
+      "mean_hr": 68.57,
+      "p50_hr": 68.0,
+      "share_zero_steps": 0.5163
+    },
+    {
+      "stage": "outside sleep",
+      "minutes": 1348067,
+      "mean_hr": 71.6,
+      "p50_hr": 70.0,
+      "share_zero_steps": 0.1119
+    }
+  ],
+  "per_participant": {
+    "corr_steps_hr_min_max": [
+      0.347,
+      0.8001
+    ],
+    "participants_corr_le_0": [],
+    "participants_deep_lt_light": 44,
+    "participants_rem_lt_light": 45,
+    "participants_deep_lt_outside": 50,
+    "participants_deep_not_lt_light": [
+      "P003",
+      "P007",
+      "P026",
+      "P037",
+      "P041",
+      "P050"
+    ],
+    "zero_steps_share_asleep_min": 0.8496,
+    "lowest_zero_steps_share_asleep": [
+      [
+        "P006",
+        0.8496
+      ],
+      [
+        "P035",
+        0.854
+      ],
+      [
+        "P015",
+        0.8643
+      ],
+      [
+        "P021",
+        0.866
+      ],
+      [
+        "P028",
+        0.8674
+      ]
+    ]
+  },
+  "survey_vs_sleep": {
+    "survey_rows": 1414,
+    "with_sleep_same_date": 1400,
+    "without_sleep_same_date": [
+      [
+        "P999",
+        "2026-01-09"
+      ],
+      [
+        "P999",
+        "2026-01-10"
+      ],
+      [
+        "P999",
+        "2026-01-14"
+      ],
+      [
+        "P999",
+        "2026-01-16"
+      ],
+      [
+        "P999",
+        "2026-01-18"
+      ],
+      [
+        "P999",
+        "2026-01-20"
+      ],
+      [
+        "P999",
+        "2026-01-21"
+      ],
+      [
+        "P999",
+        "2026-01-24"
+      ],
+      [
+        "P999",
+        "2026-01-26"
+      ],
+      [
+        "P999",
+        "2026-01-27"
+      ],
+      [
+        "P999",
+        "2026-01-29"
+      ],
+      [
+        "P999",
+        "2026-01-30"
+      ],
+      [
+        "P999",
+        "2026-02-01"
+      ],
+      [
+        "P999",
+        "2026-02-02"
+      ]
+    ],
+    "sleep_sessions_without_survey": 0,
+    "corr_by_night_offset": {
+      "columns": [
+        "corr(sleep_quality, total_sleep_min)",
+        "corr(sleep_quality, efficiency_pct)",
+        "corr(fatigue, total_sleep_min)",
+        "pairs"
+      ],
+      "offset_days(sleep.date = survey.date + offset)": {
+        "-1": [
+          0.019,
+          -0.0534,
+          0.0098,
+          1350
+        ],
+        "0": [
+          0.0018,
+          -0.0005,
+          0.0416,
+          1400
+        ],
+        "1": [
+          0.026,
+          -0.0407,
+          -0.0249,
+          1350
+        ]
+      }
+    }
+  }
+}

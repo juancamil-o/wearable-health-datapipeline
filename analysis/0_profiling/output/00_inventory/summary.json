@@ -1,0 +1,25 @@
+{
+  "manifest_path": "data/raw_manifest.json",
+  "manifest_sha256": "ac2bb1b7cd4431248da3bcaa00e922980f5a24ce6b788ffa6487df644b914c44",
+  "manifest_source": "s3://example-wearable-raw-bucket/data/",
+  "manifest_generated_at_utc": "2026-10-02T03:18:08+00:00",
+  "manifest_objects": 155,
+  "manifest_folder_markers": [
+    "data/"
+  ],
+  "manifest_files": 154,
+  "disk_files": 154,
+  "expected_files": 153,
+  "in_manifest_not_on_disk": [],
+  "on_disk_not_in_manifest": [],
+  "size_mismatch": [],
+  "md5_mismatch": [],
+  "expected_missing": [],
+  "unexpected_present": [
+    "data_dictionary.md"
+  ],
+  "participant_folders_found": 50,
+  "participant_folders_missing": [],
+  "participant_folders_unexpected": [],
+  "bytes_on_disk": 405013210
+}

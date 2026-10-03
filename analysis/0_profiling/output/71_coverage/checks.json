@@ -1,0 +1,312 @@
+{
+  "cells_enrolled": 1400,
+  "per_source": {
+    "survey": {
+      "complete_cells": 1400,
+      "incomplete_cells": 0,
+      "participants_affected": 0,
+      "incomplete": []
+    },
+    "sleep": {
+      "complete_cells": 1400,
+      "incomplete_cells": 0,
+      "participants_affected": 0,
+      "incomplete": []
+    },
+    "steps": {
+      "complete_cells": 1388,
+      "incomplete_cells": 12,
+      "participants_affected": 8,
+      "incomplete": [
+        [
+          "P010",
+          "2026-01-08"
+        ],
+        [
+          "P010",
+          "2026-01-10"
+        ],
+        [
+          "P019",
+          "2026-01-08"
+        ],
+        [
+          "P019",
+          "2026-01-10"
+        ],
+        [
+          "P020",
+          "2026-01-27"
+        ],
+        [
+          "P022",
+          "2026-01-08"
+        ],
+        [
+          "P022",
+          "2026-01-10"
+        ],
+        [
+          "P025",
+          "2026-01-08"
+        ],
+        [
+          "P025",
+          "2026-01-10"
+        ],
+        [
+          "P028",
+          "2026-01-15"
+        ],
+        [
+          "P034",
+          "2026-02-02"
+        ],
+        [
+          "P041",
+          "2026-01-29"
+        ]
+      ]
+    },
+    "heart_rate": {
+      "complete_cells": 1388,
+      "incomplete_cells": 12,
+      "participants_affected": 8,
+      "incomplete": [
+        [
+          "P010",
+          "2026-01-08"
+        ],
+        [
+          "P010",
+          "2026-01-10"
+        ],
+        [
+          "P019",
+          "2026-01-08"
+        ],
+        [
+          "P019",
+          "2026-01-10"
+        ],
+        [
+          "P020",
+          "2026-01-27"
+        ],
+        [
+          "P022",
+          "2026-01-08"
+        ],
+        [
+          "P022",
+          "2026-01-10"
+        ],
+        [
+          "P025",
+          "2026-01-08"
+        ],
+        [
+          "P025",
+          "2026-01-10"
+        ],
+        [
+          "P028",
+          "2026-01-15"
+        ],
+        [
+          "P034",
+          "2026-02-02"
+        ],
+        [
+          "P041",
+          "2026-01-29"
+        ]
+      ]
+    }
+  },
+  "heart_rate_incomplete_cells_stripped_reading": {
+    "cells": 16,
+    "list": [
+      [
+        "P010",
+        "2026-01-08"
+      ],
+      [
+        "P010",
+        "2026-01-10"
+      ],
+      [
+        "P018",
+        "2026-01-25"
+      ],
+      [
+        "P018",
+        "2026-01-26"
+      ],
+      [
+        "P019",
+        "2026-01-08"
+      ],
+      [
+        "P019",
+        "2026-01-10"
+      ],
+      [
+        "P020",
+        "2026-01-27"
+      ],
+      [
+        "P022",
+        "2026-01-08"
+      ],
+      [
+        "P022",
+        "2026-01-10"
+      ],
+      [
+        "P025",
+        "2026-01-08"
+      ],
+      [
+        "P025",
+        "2026-01-10"
+      ],
+      [
+        "P028",
+        "2026-01-15"
+      ],
+      [
+        "P034",
+        "2026-02-02"
+      ],
+      [
+        "P041",
+        "2026-01-29"
+      ],
+      [
+        "P044",
+        "2026-01-17"
+      ],
+      [
+        "P044",
+        "2026-01-18"
+      ]
+    ]
+  },
+  "cells_all_sources_complete": 1388,
+  "participants_all_days_all_sources_complete": 42,
+  "non_enrolled_rows": [
+    {
+      "participant_id": "P999",
+      "day": "2026-01-09",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-10",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-14",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-16",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-18",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-20",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-21",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-24",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-26",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-27",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-29",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-01-30",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-02-01",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    },
+    {
+      "participant_id": "P999",
+      "day": "2026-02-02",
+      "survey_rows": 1,
+      "sleep_sessions": 0,
+      "steps_records": 0,
+      "hr_records_converted": 0
+    }
+  ]
+}

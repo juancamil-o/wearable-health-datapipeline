@@ -1,0 +1,1467 @@
+{
+  "records": 2014950,
+  "timestamps": {
+    "format_shapes": [
+      [
+        "9999-99-99T99:99:99",
+        2014950,
+        50
+      ]
+    ],
+    "unparsed": 0,
+    "seconds_not_zero": 28,
+    "seconds_not_zero_examples": [
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 3715,
+        "ts_raw": "2026-01-10T13:55:22"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 3716,
+        "ts_raw": "2026-01-10T13:55:22"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 9163,
+        "ts_raw": "2026-01-14T08:41:20"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 9165,
+        "ts_raw": "2026-01-14T08:42:20"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 22363,
+        "ts_raw": "2026-01-23T12:38:46"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 22366,
+        "ts_raw": "2026-01-23T12:40:46"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/steps.json",
+        "idx": 6662,
+        "ts_raw": "2026-01-12T15:01:34"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/steps.json",
+        "idx": 6663,
+        "ts_raw": "2026-01-12T15:01:34"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/steps.json",
+        "idx": 25469,
+        "ts_raw": "2026-01-25T16:27:29"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/steps.json",
+        "idx": 25471,
+        "ts_raw": "2026-01-25T16:28:29"
+      }
+    ],
+    "seconds_not_zero_per_file": [
+      [
+        "data/raw/wearable_events/P005/steps.json",
+        6,
+        5
+      ],
+      [
+        "data/raw/wearable_events/P010/steps.json",
+        6,
+        5
+      ],
+      [
+        "data/raw/wearable_events/P034/steps.json",
+        4,
+        3
+      ],
+      [
+        "data/raw/wearable_events/P040/steps.json",
+        6,
+        5
+      ],
+      [
+        "data/raw/wearable_events/P050/steps.json",
+        6,
+        5
+      ]
+    ],
+    "outside_window_stripped": [
+      0,
+      0
+    ],
+    "outside_window_stripped_examples": [],
+    "outside_window_converted": [
+      0,
+      0
+    ],
+    "outside_window_converted_examples": [],
+    "min_max_stripped": [
+      "2026-01-08 00:00:00",
+      "2026-02-04 23:59:00"
+    ]
+  },
+  "values": {
+    "summary": {
+      "count": 2014950,
+      "nulls": 0,
+      "min": -1,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p50": 5.0,
+      "p95": 28.0,
+      "p99": 660.0,
+      "max": 1000000,
+      "mean": 24.8898
+    },
+    "null_or_non_integer": 0,
+    "negative": [
+      2,
+      2
+    ],
+    "negative_examples": [
+      {
+        "file": "data/raw/wearable_events/P029/steps.json",
+        "idx": 38910,
+        "ts_raw": "2026-02-04T00:30:00",
+        "v": -1
+      },
+      {
+        "file": "data/raw/wearable_events/P037/steps.json",
+        "idx": 11562,
+        "ts_raw": "2026-01-16T00:42:00",
+        "v": -1
+      }
+    ],
+    "sentinel_candidates": {
+      "-999": 0,
+      "-99": 0,
+      "-10": 0,
+      "-9": 0,
+      "-1": 2,
+      "0": 711253,
+      "99": 0,
+      "999": 0,
+      "9999": 0
+    },
+    "documented_range": [
+      0,
+      30
+    ],
+    "below_range": [
+      2,
+      2
+    ],
+    "above_range": [
+      95902,
+      35
+    ],
+    "above_range_value_summary": {
+      "count": 95902,
+      "nulls": 0,
+      "min": 31,
+      "p1": 31.0,
+      "p5": 33.0,
+      "p50": 300.0,
+      "p95": 1020.0,
+      "p99": 1740.0,
+      "max": 1000000,
+      "mean": 406.376
+    },
+    "below_range_value_counts": [
+      [
+        -1,
+        2
+      ]
+    ],
+    "top_values": [
+      [
+        0,
+        711253
+      ],
+      [
+        7,
+        97714
+      ],
+      [
+        8,
+        96282
+      ],
+      [
+        6,
+        94396
+      ],
+      [
+        9,
+        91274
+      ],
+      [
+        5,
+        86540
+      ],
+      [
+        10,
+        83805
+      ],
+      [
+        11,
+        75402
+      ],
+      [
+        4,
+        73095
+      ],
+      [
+        3,
+        70274
+      ],
+      [
+        12,
+        66131
+      ],
+      [
+        13,
+        57426
+      ],
+      [
+        2,
+        50449
+      ],
+      [
+        14,
+        48307
+      ],
+      [
+        15,
+        39661
+      ]
+    ],
+    "highest_examples": [
+      {
+        "file": "data/raw/wearable_events/P029/steps.json",
+        "idx": 39197,
+        "ts_raw": "2026-02-04T05:17:00",
+        "v": 1000000
+      },
+      {
+        "file": "data/raw/wearable_events/P037/steps.json",
+        "idx": 38765,
+        "ts_raw": "2026-02-03T22:05:00",
+        "v": 1000000
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 550,
+        "ts_raw": "2026-01-08T09:10:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 560,
+        "ts_raw": "2026-01-08T09:20:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 564,
+        "ts_raw": "2026-01-08T09:24:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 2076,
+        "ts_raw": "2026-01-09T10:36:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 3544,
+        "ts_raw": "2026-01-10T11:04:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 4910,
+        "ts_raw": "2026-01-11T09:50:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 6375,
+        "ts_raw": "2026-01-12T10:15:00",
+        "v": 2460
+      },
+      {
+        "file": "data/raw/wearable_events/P038/steps.json",
+        "idx": 6403,
+        "ts_raw": "2026-01-12T10:43:00",
+        "v": 2460
+      }
+    ]
+  },
+  "duplicates": {
+    "exact_duplicate_records": 2181,
+    "key_stripped": {
+      "groups": 5767,
+      "extra_rows": 5767,
+      "groups_values_differ": 3585,
+      "groups_raw_timestamp_strings_differ": 0,
+      "extra_rows_per_file": {
+        "data/raw/wearable_events/P005/steps.json": 1,
+        "data/raw/wearable_events/P010/steps.json": 1441,
+        "data/raw/wearable_events/P019/steps.json": 1440,
+        "data/raw/wearable_events/P022/steps.json": 1440,
+        "data/raw/wearable_events/P025/steps.json": 1440,
+        "data/raw/wearable_events/P034/steps.json": 3,
+        "data/raw/wearable_events/P040/steps.json": 1,
+        "data/raw/wearable_events/P050/steps.json": 1
+      },
+      "index_distance_between_copies": [
+        [
+          2880,
+          5760
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "examples": [
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "timestamp": "2026-01-10 13:55:22",
+          "record_indices": [
+            3715,
+            3716
+          ],
+          "values": [
+            240,
+            240
+          ],
+          "raw_timestamps": [
+            "2026-01-10T13:55:22",
+            "2026-01-10T13:55:22"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:00:00",
+          "record_indices": [
+            0,
+            2880
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:00:00",
+            "2026-01-10T00:00:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:01:00",
+          "record_indices": [
+            1,
+            2881
+          ],
+          "values": [
+            0,
+            1
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:01:00",
+            "2026-01-10T00:01:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:02:00",
+          "record_indices": [
+            2,
+            2882
+          ],
+          "values": [
+            3,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:02:00",
+            "2026-01-10T00:02:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:03:00",
+          "record_indices": [
+            3,
+            2883
+          ],
+          "values": [
+            3,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:03:00",
+            "2026-01-10T00:03:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:04:00",
+          "record_indices": [
+            4,
+            2884
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:04:00",
+            "2026-01-10T00:04:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:05:00",
+          "record_indices": [
+            5,
+            2885
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:05:00",
+            "2026-01-10T00:05:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:06:00",
+          "record_indices": [
+            6,
+            2886
+          ],
+          "values": [
+            1,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:06:00",
+            "2026-01-10T00:06:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:07:00",
+          "record_indices": [
+            7,
+            2887
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:07:00",
+            "2026-01-10T00:07:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:08:00",
+          "record_indices": [
+            8,
+            2888
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:08:00",
+            "2026-01-10T00:08:00"
+          ],
+          "values_differ": false
+        }
+      ]
+    },
+    "key_converted": {
+      "groups": 5767,
+      "extra_rows": 5767,
+      "groups_values_differ": 3585,
+      "groups_raw_timestamp_strings_differ": 0,
+      "extra_rows_per_file": {
+        "data/raw/wearable_events/P005/steps.json": 1,
+        "data/raw/wearable_events/P010/steps.json": 1441,
+        "data/raw/wearable_events/P019/steps.json": 1440,
+        "data/raw/wearable_events/P022/steps.json": 1440,
+        "data/raw/wearable_events/P025/steps.json": 1440,
+        "data/raw/wearable_events/P034/steps.json": 3,
+        "data/raw/wearable_events/P040/steps.json": 1,
+        "data/raw/wearable_events/P050/steps.json": 1
+      },
+      "index_distance_between_copies": [
+        [
+          2880,
+          5760
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "examples": [
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "timestamp": "2026-01-10 13:55:22",
+          "record_indices": [
+            3715,
+            3716
+          ],
+          "values": [
+            240,
+            240
+          ],
+          "raw_timestamps": [
+            "2026-01-10T13:55:22",
+            "2026-01-10T13:55:22"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:00:00",
+          "record_indices": [
+            0,
+            2880
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:00:00",
+            "2026-01-10T00:00:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:01:00",
+          "record_indices": [
+            1,
+            2881
+          ],
+          "values": [
+            0,
+            1
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:01:00",
+            "2026-01-10T00:01:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:02:00",
+          "record_indices": [
+            2,
+            2882
+          ],
+          "values": [
+            3,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:02:00",
+            "2026-01-10T00:02:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:03:00",
+          "record_indices": [
+            3,
+            2883
+          ],
+          "values": [
+            3,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:03:00",
+            "2026-01-10T00:03:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:04:00",
+          "record_indices": [
+            4,
+            2884
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:04:00",
+            "2026-01-10T00:04:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:05:00",
+          "record_indices": [
+            5,
+            2885
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:05:00",
+            "2026-01-10T00:05:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:06:00",
+          "record_indices": [
+            6,
+            2886
+          ],
+          "values": [
+            1,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:06:00",
+            "2026-01-10T00:06:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:07:00",
+          "record_indices": [
+            7,
+            2887
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:07:00",
+            "2026-01-10T00:07:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "timestamp": "2026-01-10 00:08:00",
+          "record_indices": [
+            8,
+            2888
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:08:00",
+            "2026-01-10T00:08:00"
+          ],
+          "values_differ": false
+        }
+      ]
+    }
+  },
+  "grid": {
+    "expected_minutes_per_participant": 40320,
+    "stripped": {
+      "missing_minutes": 6840,
+      "participants_with_gaps": 7,
+      "gap_blocks": 7,
+      "gap_length_counts": [
+        [
+          1440,
+          4
+        ],
+        [
+          360,
+          3
+        ]
+      ],
+      "gaps": [
+        {
+          "participant_id": "P010",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P019",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P020",
+          "gap_start": "2026-01-27 10:00:00",
+          "gap_end": "2026-01-27 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P022",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P025",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P028",
+          "gap_start": "2026-01-15 10:00:00",
+          "gap_end": "2026-01-15 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P041",
+          "gap_start": "2026-01-29 10:00:00",
+          "gap_end": "2026-01-29 15:59:00",
+          "minutes": 360
+        }
+      ],
+      "records_off_grid": 28
+    },
+    "converted": {
+      "missing_minutes": 6840,
+      "participants_with_gaps": 7,
+      "gap_blocks": 7,
+      "gap_length_counts": [
+        [
+          1440,
+          4
+        ],
+        [
+          360,
+          3
+        ]
+      ],
+      "gaps": [
+        {
+          "participant_id": "P010",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P019",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P020",
+          "gap_start": "2026-01-27 10:00:00",
+          "gap_end": "2026-01-27 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P022",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P025",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P028",
+          "gap_start": "2026-01-15 10:00:00",
+          "gap_end": "2026-01-15 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P041",
+          "gap_start": "2026-01-29 10:00:00",
+          "gap_end": "2026-01-29 15:59:00",
+          "minutes": 360
+        }
+      ],
+      "records_off_grid": 28
+    }
+  },
+  "order": {
+    "stripped": {
+      "lower_than_previous": [
+        14,
+        7
+      ],
+      "equal_to_previous": [
+        7,
+        5
+      ],
+      "step_from_previous_minutes": [
+        [
+          1,
+          2014863
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          -2879,
+          4
+        ],
+        [
+          361,
+          3
+        ]
+      ],
+      "lower_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 3717,
+          "ts_raw": "2026-01-10T13:55:00",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 9164,
+          "ts_raw": "2026-01-14T08:41:00",
+          "prev_raw": "2026-01-14T08:41:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 9166,
+          "ts_raw": "2026-01-14T08:42:00",
+          "prev_raw": "2026-01-14T08:42:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 25470,
+          "ts_raw": "2026-01-25T16:27:00",
+          "prev_raw": "2026-01-25T16:27:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 25472,
+          "ts_raw": "2026-01-25T16:28:00",
+          "prev_raw": "2026-01-25T16:28:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P019/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P022/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P025/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/steps.json",
+          "idx": 1769,
+          "ts_raw": "2026-01-09T05:27:00",
+          "prev_raw": "2026-01-09T05:27:26"
+        }
+      ],
+      "equal_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 3716,
+          "ts_raw": "2026-01-10T13:55:22",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 6663,
+          "ts_raw": "2026-01-12T15:01:34",
+          "prev_raw": "2026-01-12T15:01:34"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/steps.json",
+          "idx": 27335,
+          "ts_raw": "2026-01-26T23:33:52",
+          "prev_raw": "2026-01-26T23:33:52"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/steps.json",
+          "idx": 36012,
+          "ts_raw": "2026-02-02T00:07:00",
+          "prev_raw": "2026-02-02T00:07:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/steps.json",
+          "idx": 36015,
+          "ts_raw": "2026-02-02T00:09:00",
+          "prev_raw": "2026-02-02T00:09:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/steps.json",
+          "idx": 1768,
+          "ts_raw": "2026-01-09T05:27:26",
+          "prev_raw": "2026-01-09T05:27:26"
+        },
+        {
+          "file": "data/raw/wearable_events/P050/steps.json",
+          "idx": 13139,
+          "ts_raw": "2026-01-17T02:57:34",
+          "prev_raw": "2026-01-17T02:57:34"
+        }
+      ]
+    },
+    "converted": {
+      "lower_than_previous": [
+        14,
+        7
+      ],
+      "equal_to_previous": [
+        7,
+        5
+      ],
+      "step_from_previous_minutes": [
+        [
+          1,
+          2014863
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          -2879,
+          4
+        ],
+        [
+          361,
+          3
+        ]
+      ],
+      "lower_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 3717,
+          "ts_raw": "2026-01-10T13:55:00",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 9164,
+          "ts_raw": "2026-01-14T08:41:00",
+          "prev_raw": "2026-01-14T08:41:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 9166,
+          "ts_raw": "2026-01-14T08:42:00",
+          "prev_raw": "2026-01-14T08:42:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 25470,
+          "ts_raw": "2026-01-25T16:27:00",
+          "prev_raw": "2026-01-25T16:27:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 25472,
+          "ts_raw": "2026-01-25T16:28:00",
+          "prev_raw": "2026-01-25T16:28:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P019/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P022/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P025/steps.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/steps.json",
+          "idx": 1769,
+          "ts_raw": "2026-01-09T05:27:00",
+          "prev_raw": "2026-01-09T05:27:26"
+        }
+      ],
+      "equal_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/steps.json",
+          "idx": 3716,
+          "ts_raw": "2026-01-10T13:55:22",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/steps.json",
+          "idx": 6663,
+          "ts_raw": "2026-01-12T15:01:34",
+          "prev_raw": "2026-01-12T15:01:34"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/steps.json",
+          "idx": 27335,
+          "ts_raw": "2026-01-26T23:33:52",
+          "prev_raw": "2026-01-26T23:33:52"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/steps.json",
+          "idx": 36012,
+          "ts_raw": "2026-02-02T00:07:00",
+          "prev_raw": "2026-02-02T00:07:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/steps.json",
+          "idx": 36015,
+          "ts_raw": "2026-02-02T00:09:00",
+          "prev_raw": "2026-02-02T00:09:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/steps.json",
+          "idx": 1768,
+          "ts_raw": "2026-01-09T05:27:26",
+          "prev_raw": "2026-01-09T05:27:26"
+        },
+        {
+          "file": "data/raw/wearable_events/P050/steps.json",
+          "idx": 13139,
+          "ts_raw": "2026-01-17T02:57:34",
+          "prev_raw": "2026-01-17T02:57:34"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "distribution": [
+      {
+        "bucket": "00001",
+        "runs_value_0": 9149,
+        "records_value_0": 9149,
+        "runs_value_nonzero": 1066685,
+        "records_value_nonzero": 1066685,
+        "participants_nonzero": 50
+      },
+      {
+        "bucket": "00002-4",
+        "runs_value_0": 9750,
+        "records_value_0": 28408,
+        "runs_value_nonzero": 110532,
+        "records_value_nonzero": 235680,
+        "participants_nonzero": 50
+      },
+      {
+        "bucket": "00005-9",
+        "runs_value_0": 11242,
+        "records_value_0": 76716,
+        "runs_value_nonzero": 256,
+        "records_value_nonzero": 1332,
+        "participants_nonzero": 43
+      },
+      {
+        "bucket": "00010-29",
+        "runs_value_0": 18515,
+        "records_value_0": 315526,
+        "runs_value_nonzero": 0,
+        "records_value_nonzero": null,
+        "participants_nonzero": 0
+      },
+      {
+        "bucket": "00030-59",
+        "runs_value_0": 4961,
+        "records_value_0": 197432,
+        "runs_value_nonzero": 0,
+        "records_value_nonzero": null,
+        "participants_nonzero": 0
+      },
+      {
+        "bucket": "00060-119",
+        "runs_value_0": 952,
+        "records_value_0": 71963,
+        "runs_value_nonzero": 0,
+        "records_value_nonzero": null,
+        "participants_nonzero": 0
+      },
+      {
+        "bucket": "00120-239",
+        "runs_value_0": 79,
+        "records_value_0": 11568,
+        "runs_value_nonzero": 0,
+        "records_value_nonzero": null,
+        "participants_nonzero": 0
+      },
+      {
+        "bucket": "00240-479",
+        "runs_value_0": 2,
+        "records_value_0": 491,
+        "runs_value_nonzero": 0,
+        "records_value_nonzero": null,
+        "participants_nonzero": 0
+      }
+    ],
+    "longest_nonzero_runs": [
+      {
+        "file": "data/raw/wearable_events/P017/steps.json",
+        "v": 2,
+        "len": 8,
+        "first_idx": 11988,
+        "last_idx": 11995,
+        "first_ts": "2026-01-16T07:48:00",
+        "last_ts": "2026-01-16T07:55:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 5,
+        "len": 8,
+        "first_idx": 8252,
+        "last_idx": 8259,
+        "first_ts": "2026-01-13T17:32:00",
+        "last_ts": "2026-01-13T17:39:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P001/steps.json",
+        "v": 9,
+        "len": 7,
+        "first_idx": 18437,
+        "last_idx": 18443,
+        "first_ts": "2026-01-20T19:17:00",
+        "last_ts": "2026-01-20T19:23:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P002/steps.json",
+        "v": 3,
+        "len": 7,
+        "first_idx": 23497,
+        "last_idx": 23503,
+        "first_ts": "2026-01-24T07:37:00",
+        "last_ts": "2026-01-24T07:43:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 4,
+        "len": 7,
+        "first_idx": 34393,
+        "last_idx": 34399,
+        "first_ts": "2026-01-31T21:13:00",
+        "last_ts": "2026-01-31T21:19:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P034/steps.json",
+        "v": 5,
+        "len": 7,
+        "first_idx": 4102,
+        "last_idx": 4108,
+        "first_ts": "2026-01-10T20:22:00",
+        "last_ts": "2026-01-10T20:28:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P041/steps.json",
+        "v": 4,
+        "len": 7,
+        "first_idx": 1895,
+        "last_idx": 1901,
+        "first_ts": "2026-01-09T07:35:00",
+        "last_ts": "2026-01-09T07:41:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P043/steps.json",
+        "v": 3,
+        "len": 7,
+        "first_idx": 35026,
+        "last_idx": 35032,
+        "first_ts": "2026-02-01T07:46:00",
+        "last_ts": "2026-02-01T07:52:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P002/steps.json",
+        "v": 5,
+        "len": 6,
+        "first_idx": 19870,
+        "last_idx": 19875,
+        "first_ts": "2026-01-21T19:10:00",
+        "last_ts": "2026-01-21T19:15:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P003/steps.json",
+        "v": 11,
+        "len": 6,
+        "first_idx": 25244,
+        "last_idx": 25249,
+        "first_ts": "2026-01-25T12:44:00",
+        "last_ts": "2026-01-25T12:49:00"
+      }
+    ],
+    "longest_zero_runs": [
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 0,
+        "len": 246,
+        "first_idx": 8779,
+        "last_idx": 9024,
+        "first_ts": "2026-01-14T02:19:00",
+        "last_ts": "2026-01-14T06:24:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 0,
+        "len": 245,
+        "first_idx": 10183,
+        "last_idx": 10427,
+        "first_ts": "2026-01-15T01:43:00",
+        "last_ts": "2026-01-15T05:47:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 0,
+        "len": 229,
+        "first_idx": 38898,
+        "last_idx": 39126,
+        "first_ts": "2026-02-04T00:18:00",
+        "last_ts": "2026-02-04T04:06:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P037/steps.json",
+        "v": 0,
+        "len": 217,
+        "first_idx": 31883,
+        "last_idx": 32099,
+        "first_ts": "2026-01-30T03:23:00",
+        "last_ts": "2026-01-30T06:59:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 0,
+        "len": 215,
+        "first_idx": 27462,
+        "last_idx": 27676,
+        "first_ts": "2026-01-27T01:42:00",
+        "last_ts": "2026-01-27T05:16:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "v": 0,
+        "len": 213,
+        "first_idx": 13079,
+        "last_idx": 13291,
+        "first_ts": "2026-01-17T01:55:00",
+        "last_ts": "2026-01-17T05:27:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "v": 0,
+        "len": 208,
+        "first_idx": 5726,
+        "last_idx": 5933,
+        "first_ts": "2026-01-11T23:24:00",
+        "last_ts": "2026-01-12T02:51:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P037/steps.json",
+        "v": 0,
+        "len": 201,
+        "first_idx": 2760,
+        "last_idx": 2960,
+        "first_ts": "2026-01-09T22:00:00",
+        "last_ts": "2026-01-10T01:20:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P026/steps.json",
+        "v": 0,
+        "len": 193,
+        "first_idx": 17223,
+        "last_idx": 17415,
+        "first_ts": "2026-01-19T23:03:00",
+        "last_ts": "2026-01-20T02:15:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P037/steps.json",
+        "v": 0,
+        "len": 191,
+        "first_idx": 28944,
+        "last_idx": 29134,
+        "first_ts": "2026-01-28T02:24:00",
+        "last_ts": "2026-01-28T05:34:00"
+      }
+    ]
+  },
+  "assumed_key": [
+    "participant_id",
+    "timestamp"
+  ],
+  "unit_tag": {
+    "tagged_records": {
+      "count": 120963,
+      "nulls": 0,
+      "min": 0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p50": 180.0,
+      "p95": 960.0,
+      "p99": 1620.0,
+      "max": 2460,
+      "mean": 299.5625
+    },
+    "untagged_records_in_tagged_files": [
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 3715,
+        "ts_raw": "2026-01-10T13:55:22",
+        "v": 240
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 9163,
+        "ts_raw": "2026-01-14T08:41:20",
+        "v": 180
+      },
+      {
+        "file": "data/raw/wearable_events/P005/steps.json",
+        "idx": 22363,
+        "ts_raw": "2026-01-23T12:38:46",
+        "v": 120
+      }
+    ],
+    "records_in_untagged_files": {
+      "count": 1893984,
+      "nulls": 0,
+      "min": -1,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p50": 5.0,
+      "p95": 18.0,
+      "p99": 31.0,
+      "max": 1000000,
+      "mean": 7.347
+    },
+    "nonzero_tagged": {
+      "count": 76045,
+      "nulls": 0,
+      "min": 60,
+      "p1": 60.0,
+      "p5": 60.0,
+      "p50": 420.0,
+      "p95": 1080.0,
+      "p99": 1860.0,
+      "max": 2460,
+      "mean": 476.5071
+    },
+    "nonzero_untagged_files": {
+      "count": 1227647,
+      "nulls": 0,
+      "min": 1,
+      "p1": 1.0,
+      "p5": 2.0,
+      "p50": 9.0,
+      "p95": 20.0,
+      "p99": 35.0,
+      "max": 1000000,
+      "mean": 11.3348
+    },
+    "tagged_nonzero_multiple_of_60": [
+      76045,
+      76045
+    ],
+    "untagged_files_above_30": [
+      19854,
+      32
+    ],
+    "untagged_files_above_30_excluding_1e6": {
+      "count": 19852,
+      "nulls": 0,
+      "min": 31,
+      "p1": 31.0,
+      "p5": 31.0,
+      "p50": 36.0,
+      "p95": 47.0,
+      "p99": 52.0,
+      "max": 55,
+      "mean": 37.0617
+    },
+    "daily_total_tagged": {
+      "count": 84,
+      "nulls": 0,
+      "min": 158280,
+      "p1": 158379.6,
+      "p5": 161088.0,
+      "p50": 481860.0,
+      "p95": 655575.0,
+      "p99": 664383.6,
+      "max": 665280,
+      "mean": 431387.1429
+    },
+    "daily_total_untagged_files": {
+      "count": 1312,
+      "nulls": 0,
+      "min": 3160,
+      "p1": 3342.22,
+      "p5": 4916.3,
+      "p50": 9265.5,
+      "p95": 13369.0,
+      "p99": 14502.46,
+      "max": 1008876,
+      "mean": 10606.0846
+    }
+  }
+}

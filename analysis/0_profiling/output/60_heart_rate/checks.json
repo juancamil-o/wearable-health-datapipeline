@@ -1,0 +1,1403 @@
+{
+  "records": 2014950,
+  "timestamps": {
+    "format_shapes": [
+      [
+        "9999-99-99T99:99:99",
+        2012070,
+        50
+      ],
+      [
+        "9999-99-99T99:99:99Z",
+        2880,
+        2
+      ]
+    ],
+    "unparsed": 0,
+    "seconds_not_zero": 28,
+    "seconds_not_zero_examples": [
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 3715,
+        "ts_raw": "2026-01-10T13:55:22"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 3716,
+        "ts_raw": "2026-01-10T13:55:22"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 9163,
+        "ts_raw": "2026-01-14T08:41:20"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 9165,
+        "ts_raw": "2026-01-14T08:42:20"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 22363,
+        "ts_raw": "2026-01-23T12:38:46"
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 22366,
+        "ts_raw": "2026-01-23T12:40:46"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/heart_rate.json",
+        "idx": 6662,
+        "ts_raw": "2026-01-12T15:01:34"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/heart_rate.json",
+        "idx": 6663,
+        "ts_raw": "2026-01-12T15:01:34"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/heart_rate.json",
+        "idx": 25469,
+        "ts_raw": "2026-01-25T16:27:29"
+      },
+      {
+        "file": "data/raw/wearable_events/P010/heart_rate.json",
+        "idx": 25471,
+        "ts_raw": "2026-01-25T16:28:29"
+      }
+    ],
+    "seconds_not_zero_per_file": [
+      [
+        "data/raw/wearable_events/P005/heart_rate.json",
+        6,
+        5
+      ],
+      [
+        "data/raw/wearable_events/P010/heart_rate.json",
+        6,
+        5
+      ],
+      [
+        "data/raw/wearable_events/P034/heart_rate.json",
+        4,
+        3
+      ],
+      [
+        "data/raw/wearable_events/P040/heart_rate.json",
+        6,
+        5
+      ],
+      [
+        "data/raw/wearable_events/P050/heart_rate.json",
+        6,
+        5
+      ]
+    ],
+    "outside_window_stripped": [
+      0,
+      0
+    ],
+    "outside_window_stripped_examples": [],
+    "outside_window_converted": [
+      0,
+      0
+    ],
+    "outside_window_converted_examples": [],
+    "min_max_stripped": [
+      "2026-01-08 00:00:00",
+      "2026-02-04 23:59:00"
+    ]
+  },
+  "values": {
+    "summary": {
+      "count": 2014950,
+      "nulls": 0,
+      "min": -10,
+      "p1": 53.0,
+      "p5": 57.0,
+      "p50": 69.0,
+      "p95": 80.0,
+      "p99": 125.0,
+      "max": 999,
+      "mean": 69.922
+    },
+    "null_or_non_integer": 0,
+    "negative": [
+      2,
+      2
+    ],
+    "negative_examples": [
+      {
+        "file": "data/raw/wearable_events/P029/heart_rate.json",
+        "idx": 12647,
+        "ts_raw": "2026-01-16T18:47:00",
+        "v": -10
+      },
+      {
+        "file": "data/raw/wearable_events/P037/heart_rate.json",
+        "idx": 14182,
+        "ts_raw": "2026-01-17T20:22:00",
+        "v": -10
+      }
+    ],
+    "sentinel_candidates": {
+      "-999": 0,
+      "-99": 0,
+      "-10": 2,
+      "-9": 0,
+      "-1": 0,
+      "0": 0,
+      "99": 3,
+      "999": 2,
+      "9999": 0
+    },
+    "documented_range": [
+      40,
+      200
+    ],
+    "below_range": [
+      2,
+      2
+    ],
+    "above_range": [
+      2,
+      2
+    ],
+    "above_range_value_summary": {
+      "count": 2,
+      "nulls": 0,
+      "min": 999,
+      "p1": 999.0,
+      "p5": 999.0,
+      "p50": 999.0,
+      "p95": 999.0,
+      "p99": 999.0,
+      "max": 999,
+      "mean": 999.0
+    },
+    "below_range_value_counts": [
+      [
+        -10,
+        2
+      ]
+    ],
+    "top_values": [
+      [
+        70,
+        129350
+      ],
+      [
+        69,
+        126618
+      ],
+      [
+        71,
+        126599
+      ],
+      [
+        68,
+        121742
+      ],
+      [
+        72,
+        119918
+      ],
+      [
+        67,
+        112983
+      ],
+      [
+        73,
+        108461
+      ],
+      [
+        66,
+        104095
+      ],
+      [
+        65,
+        93814
+      ],
+      [
+        74,
+        92902
+      ],
+      [
+        64,
+        83678
+      ],
+      [
+        75,
+        77464
+      ],
+      [
+        63,
+        74042
+      ],
+      [
+        62,
+        63358
+      ],
+      [
+        76,
+        59996
+      ]
+    ],
+    "highest_examples": [
+      {
+        "file": "data/raw/wearable_events/P029/heart_rate.json",
+        "idx": 22913,
+        "ts_raw": "2026-01-23T21:53:00",
+        "v": 999
+      },
+      {
+        "file": "data/raw/wearable_events/P037/heart_rate.json",
+        "idx": 18850,
+        "ts_raw": "2026-01-21T02:10:00",
+        "v": 999
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 3691,
+        "ts_raw": "2026-01-10T13:31:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 8465,
+        "ts_raw": "2026-01-13T21:03:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 14850,
+        "ts_raw": "2026-01-18T07:26:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 15049,
+        "ts_raw": "2026-01-18T10:45:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 34127,
+        "ts_raw": "2026-01-31T16:41:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 37234,
+        "ts_raw": "2026-02-02T20:28:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 39317,
+        "ts_raw": "2026-02-04T07:11:00",
+        "v": 136
+      },
+      {
+        "file": "data/raw/wearable_events/P005/heart_rate.json",
+        "idx": 810,
+        "ts_raw": "2026-01-08T13:30:00",
+        "v": 135
+      }
+    ]
+  },
+  "duplicates": {
+    "exact_duplicate_records": 589,
+    "key_stripped": {
+      "groups": 6367,
+      "extra_rows": 6367,
+      "groups_values_differ": 5713,
+      "groups_raw_timestamp_strings_differ": 600,
+      "extra_rows_per_file": {
+        "data/raw/wearable_events/P005/heart_rate.json": 1,
+        "data/raw/wearable_events/P010/heart_rate.json": 1441,
+        "data/raw/wearable_events/P018/heart_rate.json": 300,
+        "data/raw/wearable_events/P019/heart_rate.json": 1440,
+        "data/raw/wearable_events/P022/heart_rate.json": 1440,
+        "data/raw/wearable_events/P025/heart_rate.json": 1440,
+        "data/raw/wearable_events/P034/heart_rate.json": 3,
+        "data/raw/wearable_events/P040/heart_rate.json": 1,
+        "data/raw/wearable_events/P044/heart_rate.json": 300,
+        "data/raw/wearable_events/P050/heart_rate.json": 1
+      },
+      "index_distance_between_copies": [
+        [
+          2880,
+          5760
+        ],
+        [
+          300,
+          600
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "examples": [
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "timestamp": "2026-01-10 13:55:22",
+          "record_indices": [
+            3715,
+            3716
+          ],
+          "values": [
+            127,
+            123
+          ],
+          "raw_timestamps": [
+            "2026-01-10T13:55:22",
+            "2026-01-10T13:55:22"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:00:00",
+          "record_indices": [
+            0,
+            2880
+          ],
+          "values": [
+            67,
+            66
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:00:00",
+            "2026-01-10T00:00:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:01:00",
+          "record_indices": [
+            1,
+            2881
+          ],
+          "values": [
+            66,
+            66
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:01:00",
+            "2026-01-10T00:01:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:02:00",
+          "record_indices": [
+            2,
+            2882
+          ],
+          "values": [
+            62,
+            65
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:02:00",
+            "2026-01-10T00:02:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:03:00",
+          "record_indices": [
+            3,
+            2883
+          ],
+          "values": [
+            64,
+            68
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:03:00",
+            "2026-01-10T00:03:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:04:00",
+          "record_indices": [
+            4,
+            2884
+          ],
+          "values": [
+            67,
+            59
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:04:00",
+            "2026-01-10T00:04:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:05:00",
+          "record_indices": [
+            5,
+            2885
+          ],
+          "values": [
+            63,
+            64
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:05:00",
+            "2026-01-10T00:05:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:06:00",
+          "record_indices": [
+            6,
+            2886
+          ],
+          "values": [
+            69,
+            63
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:06:00",
+            "2026-01-10T00:06:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:07:00",
+          "record_indices": [
+            7,
+            2887
+          ],
+          "values": [
+            65,
+            66
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:07:00",
+            "2026-01-10T00:07:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:08:00",
+          "record_indices": [
+            8,
+            2888
+          ],
+          "values": [
+            67,
+            64
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:08:00",
+            "2026-01-10T00:08:00"
+          ],
+          "values_differ": true
+        }
+      ]
+    },
+    "key_converted": {
+      "groups": 5767,
+      "extra_rows": 5767,
+      "groups_values_differ": 5178,
+      "groups_raw_timestamp_strings_differ": 0,
+      "extra_rows_per_file": {
+        "data/raw/wearable_events/P005/heart_rate.json": 1,
+        "data/raw/wearable_events/P010/heart_rate.json": 1441,
+        "data/raw/wearable_events/P019/heart_rate.json": 1440,
+        "data/raw/wearable_events/P022/heart_rate.json": 1440,
+        "data/raw/wearable_events/P025/heart_rate.json": 1440,
+        "data/raw/wearable_events/P034/heart_rate.json": 3,
+        "data/raw/wearable_events/P040/heart_rate.json": 1,
+        "data/raw/wearable_events/P050/heart_rate.json": 1
+      },
+      "index_distance_between_copies": [
+        [
+          2880,
+          5760
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "examples": [
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "timestamp": "2026-01-10 13:55:22",
+          "record_indices": [
+            3715,
+            3716
+          ],
+          "values": [
+            127,
+            123
+          ],
+          "raw_timestamps": [
+            "2026-01-10T13:55:22",
+            "2026-01-10T13:55:22"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:00:00",
+          "record_indices": [
+            0,
+            2880
+          ],
+          "values": [
+            67,
+            66
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:00:00",
+            "2026-01-10T00:00:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:01:00",
+          "record_indices": [
+            1,
+            2881
+          ],
+          "values": [
+            66,
+            66
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:01:00",
+            "2026-01-10T00:01:00"
+          ],
+          "values_differ": false
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:02:00",
+          "record_indices": [
+            2,
+            2882
+          ],
+          "values": [
+            62,
+            65
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:02:00",
+            "2026-01-10T00:02:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:03:00",
+          "record_indices": [
+            3,
+            2883
+          ],
+          "values": [
+            64,
+            68
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:03:00",
+            "2026-01-10T00:03:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:04:00",
+          "record_indices": [
+            4,
+            2884
+          ],
+          "values": [
+            67,
+            59
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:04:00",
+            "2026-01-10T00:04:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:05:00",
+          "record_indices": [
+            5,
+            2885
+          ],
+          "values": [
+            63,
+            64
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:05:00",
+            "2026-01-10T00:05:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:06:00",
+          "record_indices": [
+            6,
+            2886
+          ],
+          "values": [
+            69,
+            63
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:06:00",
+            "2026-01-10T00:06:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:07:00",
+          "record_indices": [
+            7,
+            2887
+          ],
+          "values": [
+            65,
+            66
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:07:00",
+            "2026-01-10T00:07:00"
+          ],
+          "values_differ": true
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "timestamp": "2026-01-10 00:08:00",
+          "record_indices": [
+            8,
+            2888
+          ],
+          "values": [
+            67,
+            64
+          ],
+          "raw_timestamps": [
+            "2026-01-10T00:08:00",
+            "2026-01-10T00:08:00"
+          ],
+          "values_differ": true
+        }
+      ]
+    }
+  },
+  "grid": {
+    "expected_minutes_per_participant": 40320,
+    "stripped": {
+      "missing_minutes": 7440,
+      "participants_with_gaps": 9,
+      "gap_blocks": 9,
+      "gap_length_counts": [
+        [
+          1440,
+          4
+        ],
+        [
+          360,
+          3
+        ],
+        [
+          300,
+          2
+        ]
+      ],
+      "gaps": [
+        {
+          "participant_id": "P010",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P018",
+          "gap_start": "2026-01-25 00:00:00",
+          "gap_end": "2026-01-25 04:59:00",
+          "minutes": 300
+        },
+        {
+          "participant_id": "P019",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P020",
+          "gap_start": "2026-01-27 10:00:00",
+          "gap_end": "2026-01-27 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P022",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P025",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P028",
+          "gap_start": "2026-01-15 10:00:00",
+          "gap_end": "2026-01-15 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P041",
+          "gap_start": "2026-01-29 10:00:00",
+          "gap_end": "2026-01-29 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P044",
+          "gap_start": "2026-01-17 00:00:00",
+          "gap_end": "2026-01-17 04:59:00",
+          "minutes": 300
+        }
+      ],
+      "records_off_grid": 28
+    },
+    "converted": {
+      "missing_minutes": 6840,
+      "participants_with_gaps": 7,
+      "gap_blocks": 7,
+      "gap_length_counts": [
+        [
+          1440,
+          4
+        ],
+        [
+          360,
+          3
+        ]
+      ],
+      "gaps": [
+        {
+          "participant_id": "P010",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P019",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P020",
+          "gap_start": "2026-01-27 10:00:00",
+          "gap_end": "2026-01-27 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P022",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P025",
+          "gap_start": "2026-01-08 00:00:00",
+          "gap_end": "2026-01-08 23:59:00",
+          "minutes": 1440
+        },
+        {
+          "participant_id": "P028",
+          "gap_start": "2026-01-15 10:00:00",
+          "gap_end": "2026-01-15 15:59:00",
+          "minutes": 360
+        },
+        {
+          "participant_id": "P041",
+          "gap_start": "2026-01-29 10:00:00",
+          "gap_end": "2026-01-29 15:59:00",
+          "minutes": 360
+        }
+      ],
+      "records_off_grid": 28
+    }
+  },
+  "order": {
+    "stripped": {
+      "lower_than_previous": [
+        16,
+        9
+      ],
+      "equal_to_previous": [
+        7,
+        5
+      ],
+      "step_from_previous_minutes": [
+        [
+          1,
+          2014859
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          -2879,
+          4
+        ],
+        [
+          361,
+          3
+        ],
+        [
+          -299,
+          2
+        ],
+        [
+          301,
+          2
+        ]
+      ],
+      "lower_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 3717,
+          "ts_raw": "2026-01-10T13:55:00",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 9164,
+          "ts_raw": "2026-01-14T08:41:00",
+          "prev_raw": "2026-01-14T08:41:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 9166,
+          "ts_raw": "2026-01-14T08:42:00",
+          "prev_raw": "2026-01-14T08:42:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 25470,
+          "ts_raw": "2026-01-25T16:27:00",
+          "prev_raw": "2026-01-25T16:27:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 25472,
+          "ts_raw": "2026-01-25T16:28:00",
+          "prev_raw": "2026-01-25T16:28:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P018/heart_rate.json",
+          "idx": 25920,
+          "ts_raw": "2026-01-26T00:00:00",
+          "prev_raw": "2026-01-26T04:59:00Z"
+        },
+        {
+          "file": "data/raw/wearable_events/P019/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P022/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P025/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        }
+      ],
+      "equal_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 3716,
+          "ts_raw": "2026-01-10T13:55:22",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 6663,
+          "ts_raw": "2026-01-12T15:01:34",
+          "prev_raw": "2026-01-12T15:01:34"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/heart_rate.json",
+          "idx": 27335,
+          "ts_raw": "2026-01-26T23:33:52",
+          "prev_raw": "2026-01-26T23:33:52"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/heart_rate.json",
+          "idx": 36012,
+          "ts_raw": "2026-02-02T00:07:00",
+          "prev_raw": "2026-02-02T00:07:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/heart_rate.json",
+          "idx": 36015,
+          "ts_raw": "2026-02-02T00:09:00",
+          "prev_raw": "2026-02-02T00:09:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/heart_rate.json",
+          "idx": 1768,
+          "ts_raw": "2026-01-09T05:27:26",
+          "prev_raw": "2026-01-09T05:27:26"
+        },
+        {
+          "file": "data/raw/wearable_events/P050/heart_rate.json",
+          "idx": 13139,
+          "ts_raw": "2026-01-17T02:57:34",
+          "prev_raw": "2026-01-17T02:57:34"
+        }
+      ]
+    },
+    "converted": {
+      "lower_than_previous": [
+        14,
+        7
+      ],
+      "equal_to_previous": [
+        7,
+        5
+      ],
+      "step_from_previous_minutes": [
+        [
+          1,
+          2014863
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          -2879,
+          4
+        ],
+        [
+          361,
+          3
+        ]
+      ],
+      "lower_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 3717,
+          "ts_raw": "2026-01-10T13:55:00",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 9164,
+          "ts_raw": "2026-01-14T08:41:00",
+          "prev_raw": "2026-01-14T08:41:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 9166,
+          "ts_raw": "2026-01-14T08:42:00",
+          "prev_raw": "2026-01-14T08:42:20"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 25470,
+          "ts_raw": "2026-01-25T16:27:00",
+          "prev_raw": "2026-01-25T16:27:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 25472,
+          "ts_raw": "2026-01-25T16:28:00",
+          "prev_raw": "2026-01-25T16:28:29"
+        },
+        {
+          "file": "data/raw/wearable_events/P019/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P022/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P025/heart_rate.json",
+          "idx": 1440,
+          "ts_raw": "2026-01-09T00:00:00",
+          "prev_raw": "2026-01-10T23:59:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/heart_rate.json",
+          "idx": 1769,
+          "ts_raw": "2026-01-09T05:27:00",
+          "prev_raw": "2026-01-09T05:27:26"
+        }
+      ],
+      "equal_examples": [
+        {
+          "file": "data/raw/wearable_events/P005/heart_rate.json",
+          "idx": 3716,
+          "ts_raw": "2026-01-10T13:55:22",
+          "prev_raw": "2026-01-10T13:55:22"
+        },
+        {
+          "file": "data/raw/wearable_events/P010/heart_rate.json",
+          "idx": 6663,
+          "ts_raw": "2026-01-12T15:01:34",
+          "prev_raw": "2026-01-12T15:01:34"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/heart_rate.json",
+          "idx": 27335,
+          "ts_raw": "2026-01-26T23:33:52",
+          "prev_raw": "2026-01-26T23:33:52"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/heart_rate.json",
+          "idx": 36012,
+          "ts_raw": "2026-02-02T00:07:00",
+          "prev_raw": "2026-02-02T00:07:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P034/heart_rate.json",
+          "idx": 36015,
+          "ts_raw": "2026-02-02T00:09:00",
+          "prev_raw": "2026-02-02T00:09:00"
+        },
+        {
+          "file": "data/raw/wearable_events/P040/heart_rate.json",
+          "idx": 1768,
+          "ts_raw": "2026-01-09T05:27:26",
+          "prev_raw": "2026-01-09T05:27:26"
+        },
+        {
+          "file": "data/raw/wearable_events/P050/heart_rate.json",
+          "idx": 13139,
+          "ts_raw": "2026-01-17T02:57:34",
+          "prev_raw": "2026-01-17T02:57:34"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "distribution": [
+      {
+        "bucket": "00001",
+        "runs_value_0": 0,
+        "records_value_0": null,
+        "runs_value_nonzero": 1614667,
+        "records_value_nonzero": 1614667,
+        "participants_nonzero": 50
+      },
+      {
+        "bucket": "00002-4",
+        "runs_value_0": 0,
+        "records_value_0": null,
+        "runs_value_nonzero": 186581,
+        "records_value_nonzero": 397946,
+        "participants_nonzero": 50
+      },
+      {
+        "bucket": "00005-9",
+        "runs_value_0": 0,
+        "records_value_0": null,
+        "runs_value_nonzero": 381,
+        "records_value_nonzero": 1977,
+        "participants_nonzero": 50
+      },
+      {
+        "bucket": "00120-239",
+        "runs_value_0": 0,
+        "records_value_0": null,
+        "runs_value_nonzero": 2,
+        "records_value_nonzero": 360,
+        "participants_nonzero": 2
+      }
+    ],
+    "longest_nonzero_runs": [
+      {
+        "file": "data/raw/wearable_events/P003/heart_rate.json",
+        "v": 60,
+        "len": 180,
+        "first_idx": 1724,
+        "last_idx": 1903,
+        "first_ts": "2026-01-09T04:44:00",
+        "last_ts": "2026-01-09T07:43:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P042/heart_rate.json",
+        "v": 73,
+        "len": 180,
+        "first_idx": 23596,
+        "last_idx": 23775,
+        "first_ts": "2026-01-24T09:16:00",
+        "last_ts": "2026-01-24T12:15:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P001/heart_rate.json",
+        "v": 42,
+        "len": 8,
+        "first_idx": 1594,
+        "last_idx": 1601,
+        "first_ts": "2026-01-09T02:34:00",
+        "last_ts": "2026-01-09T02:41:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P011/heart_rate.json",
+        "v": 65,
+        "len": 8,
+        "first_idx": 33268,
+        "last_idx": 33275,
+        "first_ts": "2026-01-31T02:28:00",
+        "last_ts": "2026-01-31T02:35:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P019/heart_rate.json",
+        "v": 70,
+        "len": 8,
+        "first_idx": 8485,
+        "last_idx": 8492,
+        "first_ts": "2026-01-13T21:25:00",
+        "last_ts": "2026-01-13T21:32:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P009/heart_rate.json",
+        "v": 71,
+        "len": 7,
+        "first_idx": 26177,
+        "last_idx": 26183,
+        "first_ts": "2026-01-26T04:17:00",
+        "last_ts": "2026-01-26T04:23:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P016/heart_rate.json",
+        "v": 61,
+        "len": 7,
+        "first_idx": 4992,
+        "last_idx": 4998,
+        "first_ts": "2026-01-11T11:12:00",
+        "last_ts": "2026-01-11T11:18:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P019/heart_rate.json",
+        "v": 64,
+        "len": 7,
+        "first_idx": 27563,
+        "last_idx": 27569,
+        "first_ts": "2026-01-27T03:23:00",
+        "last_ts": "2026-01-27T03:29:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P019/heart_rate.json",
+        "v": 68,
+        "len": 7,
+        "first_idx": 29887,
+        "last_idx": 29893,
+        "first_ts": "2026-01-28T18:07:00",
+        "last_ts": "2026-01-28T18:13:00"
+      },
+      {
+        "file": "data/raw/wearable_events/P023/heart_rate.json",
+        "v": 78,
+        "len": 7,
+        "first_idx": 26736,
+        "last_idx": 26742,
+        "first_ts": "2026-01-26T13:36:00",
+        "last_ts": "2026-01-26T13:42:00"
+      }
+    ],
+    "longest_zero_runs": []
+  },
+  "assumed_key": [
+    "participant_id",
+    "timestamp"
+  ],
+  "vs_max_heart_rate": {
+    "above_200": 2,
+    "above_200_participants": 2,
+    "above_max_hr": 2,
+    "above_max_hr_participants": 2,
+    "above_max_hr_but_le_200": 0,
+    "above_200_but_le_max_hr": 0,
+    "above_either": 2,
+    "above_both": 2,
+    "examples_above_max_hr": [
+      {
+        "file": "data/raw/wearable_events/P029/heart_rate.json",
+        "idx": 22913,
+        "ts_raw": "2026-01-23T21:53:00",
+        "v": 999,
+        "mhr": 166
+      },
+      {
+        "file": "data/raw/wearable_events/P037/heart_rate.json",
+        "idx": 18850,
+        "ts_raw": "2026-01-21T02:10:00",
+        "v": 999,
+        "mhr": 157
+      }
+    ],
+    "above_max_hr_value_counts": [
+      [
+        999,
+        2
+      ]
+    ]
+  },
+  "hourly_median_spread": {
+    "largest": [
+      [
+        "P005",
+        72.0,
+        127.0,
+        55.0
+      ],
+      [
+        "P033",
+        60.0,
+        115.0,
+        55.0
+      ],
+      [
+        "P038",
+        64.0,
+        119.0,
+        55.0
+      ],
+      [
+        "P035",
+        65.0,
+        73.0,
+        8.0
+      ],
+      [
+        "P004",
+        65.0,
+        72.0,
+        7.0
+      ],
+      [
+        "P006",
+        62.0,
+        69.0,
+        7.0
+      ],
+      [
+        "P012",
+        70.0,
+        77.0,
+        7.0
+      ],
+      [
+        "P013",
+        69.0,
+        76.0,
+        7.0
+      ]
+    ],
+    "distribution_of_spread": [
+      [
+        2.0,
+        2
+      ],
+      [
+        3.0,
+        4
+      ],
+      [
+        4.0,
+        6
+      ],
+      [
+        5.0,
+        15
+      ],
+      [
+        6.0,
+        12
+      ],
+      [
+        7.0,
+        7
+      ],
+      [
+        8.0,
+        1
+      ],
+      [
+        55.0,
+        3
+      ]
+    ]
+  },
+  "z_blocks": [
+    {
+      "file": "data/raw/wearable_events/P018/heart_rate.json",
+      "first_z_idx": 24480,
+      "last_z_idx": 25919,
+      "before_raw": "2026-01-24T23:59:00",
+      "first_z_raw": "2026-01-25T05:00:00Z",
+      "last_z_raw": "2026-01-26T04:59:00Z",
+      "after_raw": "2026-01-26T00:00:00"
+    },
+    {
+      "file": "data/raw/wearable_events/P044/heart_rate.json",
+      "first_z_idx": 12960,
+      "last_z_idx": 14399,
+      "before_raw": "2026-01-16T23:59:00",
+      "first_z_raw": "2026-01-17T05:00:00Z",
+      "last_z_raw": "2026-01-18T04:59:00Z",
+      "after_raw": "2026-01-18T00:00:00"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+column,documented_type,rows,empty,whitespace_padded,distinct_raw,distinct_trim_lower,non_empty_not_parsing_as_documented
+participant_id,string,50,0,0,50,50,0
+device_id,string,50,0,0,50,50,0
+age,integer,50,0,0,22,22,0
+height_cm,integer,50,0,0,23,23,0
+gender,string,50,0,0,2,2,0
+chronotype,string,50,0,0,2,2,0
+max_heart_rate,integer,50,0,0,28,28,0

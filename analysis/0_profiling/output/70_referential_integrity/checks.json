@@ -1,0 +1,70 @@
+{
+  "enrolled_participants": 50,
+  "sources": {
+    "device_metadata.csv": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "heart_rate.json folders": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "heart_rate.json records": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "participants.csv": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "sleep.json folders": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "sleep.json records": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "steps.json folders": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "steps.json records": {
+      "distinct_ids": 50,
+      "ids_not_in_participants_csv": [],
+      "rows_with_ids_not_in_participants_csv": 0,
+      "enrolled_ids_absent": []
+    },
+    "wellness_survey.csv": {
+      "distinct_ids": 51,
+      "ids_not_in_participants_csv": [
+        "P999"
+      ],
+      "rows_with_ids_not_in_participants_csv": 14,
+      "enrolled_ids_absent": []
+    }
+  },
+  "device_id": {
+    "participants_with_both_files": 50,
+    "participants_eq_metadata": 50,
+    "participants_eq_label_serial": 50,
+    "mismatch_examples": [],
+    "in_participants_not_in_metadata": [],
+    "in_metadata_not_in_participants": [],
+    "devices_with_more_than_one_participant": 0
+  }
+}

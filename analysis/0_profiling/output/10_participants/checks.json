@@ -1,0 +1,374 @@
+{
+  "file": "data/raw/participants/participants.csv",
+  "participant_id": {
+    "pattern": "^P\\d{3}$",
+    "not_matching_pattern": 0,
+    "expected_ids_missing": [],
+    "ids_outside_expected_range": [],
+    "case_or_space_collisions": 0,
+    "file_order_is_sorted": true
+  },
+  "device_id": {
+    "pattern": "^FBT-\\d{4}-[A-Z0-9]{8}$",
+    "not_matching_pattern": 0,
+    "suffix_is_uppercase_hex": 50,
+    "nnnn_equals_participant_number": 50,
+    "not_matching_examples": [],
+    "case_or_space_collisions": 0
+  },
+  "numeric_extremes": {
+    "age": {
+      "lowest": [
+        {
+          "line": 8,
+          "participant_id": "P007",
+          "value": "25"
+        },
+        {
+          "line": 10,
+          "participant_id": "P009",
+          "value": "25"
+        },
+        {
+          "line": 17,
+          "participant_id": "P016",
+          "value": "25"
+        },
+        {
+          "line": 21,
+          "participant_id": "P020",
+          "value": "25"
+        },
+        {
+          "line": 24,
+          "participant_id": "P023",
+          "value": "25"
+        }
+      ],
+      "highest": [
+        {
+          "line": 14,
+          "participant_id": "P013",
+          "value": "59"
+        },
+        {
+          "line": 42,
+          "participant_id": "P041",
+          "value": "56"
+        },
+        {
+          "line": 22,
+          "participant_id": "P021",
+          "value": "55"
+        },
+        {
+          "line": 28,
+          "participant_id": "P027",
+          "value": "52"
+        },
+        {
+          "line": 4,
+          "participant_id": "P003",
+          "value": "51"
+        }
+      ]
+    },
+    "height_cm": {
+      "lowest": [
+        {
+          "line": 27,
+          "participant_id": "P026",
+          "value": "163"
+        },
+        {
+          "line": 24,
+          "participant_id": "P023",
+          "value": "168"
+        },
+        {
+          "line": 8,
+          "participant_id": "P007",
+          "value": "169"
+        },
+        {
+          "line": 14,
+          "participant_id": "P013",
+          "value": "169"
+        },
+        {
+          "line": 9,
+          "participant_id": "P008",
+          "value": "170"
+        }
+      ],
+      "highest": [
+        {
+          "line": 49,
+          "participant_id": "P048",
+          "value": "195"
+        },
+        {
+          "line": 32,
+          "participant_id": "P031",
+          "value": "191"
+        },
+        {
+          "line": 38,
+          "participant_id": "P037",
+          "value": "191"
+        },
+        {
+          "line": 10,
+          "participant_id": "P009",
+          "value": "190"
+        },
+        {
+          "line": 41,
+          "participant_id": "P040",
+          "value": "190"
+        }
+      ]
+    },
+    "max_heart_rate": {
+      "lowest": [
+        {
+          "line": 38,
+          "participant_id": "P037",
+          "value": "157"
+        },
+        {
+          "line": 42,
+          "participant_id": "P041",
+          "value": "157"
+        },
+        {
+          "line": 49,
+          "participant_id": "P048",
+          "value": "157"
+        },
+        {
+          "line": 18,
+          "participant_id": "P017",
+          "value": "162"
+        },
+        {
+          "line": 34,
+          "participant_id": "P033",
+          "value": "163"
+        }
+      ],
+      "highest": [
+        {
+          "line": 21,
+          "participant_id": "P020",
+          "value": "203"
+        },
+        {
+          "line": 24,
+          "participant_id": "P023",
+          "value": "203"
+        },
+        {
+          "line": 27,
+          "participant_id": "P026",
+          "value": "203"
+        },
+        {
+          "line": 45,
+          "participant_id": "P044",
+          "value": "203"
+        },
+        {
+          "line": 16,
+          "participant_id": "P015",
+          "value": "202"
+        }
+      ]
+    }
+  },
+  "max_hr_offset": {
+    "rows_evaluated": 50,
+    "min": -28,
+    "max": 37,
+    "mean": 0.8,
+    "p1": -28,
+    "p5": -24,
+    "p50": -1,
+    "p95": 26,
+    "p99": 37,
+    "offset_zero": 1,
+    "most_negative": [
+      {
+        "line": 30,
+        "participant_id": "P029",
+        "age": 26,
+        "max_heart_rate": 166,
+        "offset": -28
+      },
+      {
+        "line": 17,
+        "participant_id": "P016",
+        "age": 25,
+        "max_heart_rate": 168,
+        "offset": -27
+      },
+      {
+        "line": 38,
+        "participant_id": "P037",
+        "age": 39,
+        "max_heart_rate": 157,
+        "offset": -24
+      },
+      {
+        "line": 18,
+        "participant_id": "P017",
+        "age": 37,
+        "max_heart_rate": 162,
+        "offset": -21
+      },
+      {
+        "line": 34,
+        "participant_id": "P033",
+        "age": 37,
+        "max_heart_rate": 163,
+        "offset": -20
+      }
+    ],
+    "most_positive": [
+      {
+        "line": 22,
+        "participant_id": "P021",
+        "age": 55,
+        "max_heart_rate": 202,
+        "offset": 37
+      },
+      {
+        "line": 25,
+        "participant_id": "P024",
+        "age": 51,
+        "max_heart_rate": 199,
+        "offset": 30
+      },
+      {
+        "line": 14,
+        "participant_id": "P013",
+        "age": 59,
+        "max_heart_rate": 187,
+        "offset": 26
+      },
+      {
+        "line": 29,
+        "participant_id": "P028",
+        "age": 44,
+        "max_heart_rate": 200,
+        "offset": 24
+      },
+      {
+        "line": 44,
+        "participant_id": "P043",
+        "age": 39,
+        "max_heart_rate": 202,
+        "offset": 21
+      }
+    ]
+  },
+  "max_heart_rate_vs_hr_expected_range": {
+    "expected_range": [
+      40,
+      200
+    ],
+    "above": [
+      {
+        "line": 16,
+        "participant_id": "P015",
+        "max_heart_rate": 202
+      },
+      {
+        "line": 21,
+        "participant_id": "P020",
+        "max_heart_rate": 203
+      },
+      {
+        "line": 22,
+        "participant_id": "P021",
+        "max_heart_rate": 202
+      },
+      {
+        "line": 23,
+        "participant_id": "P022",
+        "max_heart_rate": 201
+      },
+      {
+        "line": 24,
+        "participant_id": "P023",
+        "max_heart_rate": 203
+      },
+      {
+        "line": 27,
+        "participant_id": "P026",
+        "max_heart_rate": 203
+      },
+      {
+        "line": 33,
+        "participant_id": "P032",
+        "max_heart_rate": 202
+      },
+      {
+        "line": 35,
+        "participant_id": "P034",
+        "max_heart_rate": 202
+      },
+      {
+        "line": 44,
+        "participant_id": "P043",
+        "max_heart_rate": 202
+      },
+      {
+        "line": 45,
+        "participant_id": "P044",
+        "max_heart_rate": 203
+      },
+      {
+        "line": 51,
+        "participant_id": "P050",
+        "max_heart_rate": 201
+      }
+    ],
+    "below": []
+  },
+  "duplicates": {
+    "exact_rows": {
+      "key": [
+        "participant_id",
+        "device_id",
+        "age",
+        "height_cm",
+        "gender",
+        "chronotype",
+        "max_heart_rate"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    },
+    "participant_id": {
+      "key": [
+        "participant_id"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    },
+    "device_id": {
+      "key": [
+        "device_id"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    }
+  }
+}

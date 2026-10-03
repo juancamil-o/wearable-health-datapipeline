@@ -1,0 +1,7 @@
+column,documented_type,rows,empty,whitespace_padded,distinct_raw,distinct_trim_lower,non_empty_not_parsing_as_documented
+participant_id,string,50,0,0,50,50,0
+device_id,string,50,0,0,50,50,0
+wear_site,string,50,0,0,2,2,0
+calibration_date,date,50,0,0,29,29,0
+firmware_version,string,50,15,0,3,3,0
+device_label,string,50,0,0,50,50,0

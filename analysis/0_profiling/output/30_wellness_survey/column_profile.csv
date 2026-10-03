@@ -1,0 +1,7 @@
+column,documented_type,rows,empty,whitespace_padded,distinct_raw,distinct_trim_lower,non_empty_not_parsing_as_documented
+participant_id,string,1414,0,0,51,51,0
+date,date,1414,0,0,28,28,0
+fatigue_score,integer,1414,0,0,5,5,0
+stress_score,integer,1414,0,0,5,5,0
+readiness_score,integer,1414,0,0,11,11,0
+sleep_quality_score,integer,1414,0,0,4,4,0

@@ -1,0 +1,50 @@
+column,kind,value,rows,documented,example_locations
+wear_site,value,'wrist_dominant',30,True,"[3, 4, 6, 7, 9, 10, 12, 15, 16, 17]"
+wear_site,value,'wrist_nondominant',20,True,"[2, 5, 8, 11, 13, 14, 19, 21, 22, 23]"
+firmware_version,value,'2.2.0',23,,"[2, 3, 4, 11, 12, 20, 24, 25, 26, 27]"
+firmware_version,value,'',15,,"[7, 9, 16, 17, 22, 23, 28, 32, 33, 40]"
+firmware_version,value,'2.2.1',12,,"[5, 6, 8, 10, 13, 14, 15, 18, 19, 21]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99999999',3,,"[10, 28, 49]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99999A99',2,,"[25, 30]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9999A99A',2,,"[4, 29]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9A99999A',2,,"[2, 23]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9A9A9AAA',2,,"[7, 35]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9AA99A9A',2,,"[12, 32]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A9999A9A',2,,"[6, 37]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A99AA9AA',2,,"[3, 47]"
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-999999A9',1,,[43]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99999AA9',1,,[15]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-999A9A99',1,,[9]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-999A9A9A',1,,[27]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-999AA99A',1,,[34]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-999AA9AA',1,,[46]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99A99999',1,,[24]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99A99A99',1,,[36]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99A99A9A',1,,[8]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99A99AA9',1,,[16]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99A9A999',1,,[51]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99AA99A9',1,,[26]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99AAA999',1,,[31]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-99AAAAA9',1,,[38]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9A9999A9',1,,[50]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9A9999AA',1,,[45]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9A9AA9A9',1,,[44]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9A9AAAA9',1,,[39]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9AA999A9',1,,[21]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9AA99AAA',1,,[20]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-9AAAAA99',1,,[11]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A999999A',1,,[17]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A99A9A99',1,,[48]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A99AAA9A',1,,[14]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A9A9999A',1,,[40]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A9A99A99',1,,[33]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A9A99A9A',1,,[13]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A9A9AA99',1,,[42]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-A9AAAA99',1,,[18]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-AA999999',1,,[41]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-AA99A999',1,,[5]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-AA9A9999',1,,[19]
+device_label,shape,'Aaaaaa Aaaaaa 9 · aa9.9.9 · AA:AAA-9999-AA9AAA99',1,,[22]
+device_label,text_without_serial,'Fitbit Charge 5 · fw2.2.0 · SN:<serial>',23,,"[2, 3, 4, 11, 12, 20, 24, 25, 26, 27]"
+device_label,text_without_serial,'Fitbit Charge 5 · fw2.1.8 · SN:<serial>',15,,"[7, 9, 16, 17, 22, 23, 28, 32, 33, 40]"
+device_label,text_without_serial,'Fitbit Charge 5 · fw2.2.1 · SN:<serial>',12,,"[5, 6, 8, 10, 13, 14, 15, 18, 19, 21]"

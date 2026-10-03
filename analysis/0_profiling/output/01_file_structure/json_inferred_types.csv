@@ -1,0 +1,18 @@
+source,column,documented_type,duckdb_inferred_type,conforms,files,example_files
+sleep,date,date,DATE,True,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+sleep,efficiency_pct,float,DOUBLE,True,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+sleep,participant_id,string,VARCHAR,True,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+sleep,restlessness,float,DOUBLE,True,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+sleep,sleep_end,timestamp,VARCHAR,False,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+sleep,sleep_onset,timestamp,VARCHAR,False,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+sleep,stages,array,"STRUCT(stage VARCHAR, start_time VARCHAR, end_time VARCHAR, duration_min BIGINT)[]",,50,data/raw/wearable_events/P001/sleep.json|data/raw/wearable_events/P002/sleep.json|data/raw/wearable_events/P003/sleep.json
+steps,_unit,(not documented),VARCHAR,,3,data/raw/wearable_events/P005/steps.json|data/raw/wearable_events/P033/steps.json|data/raw/wearable_events/P038/steps.json
+steps,participant_id,string,VARCHAR,True,50,data/raw/wearable_events/P001/steps.json|data/raw/wearable_events/P002/steps.json|data/raw/wearable_events/P003/steps.json
+steps,steps,integer,BIGINT,True,48,data/raw/wearable_events/P001/steps.json|data/raw/wearable_events/P002/steps.json|data/raw/wearable_events/P003/steps.json
+steps,steps,integer,HUGEINT,True,2,data/raw/wearable_events/P029/steps.json|data/raw/wearable_events/P037/steps.json
+steps,timestamp,timestamp,TIMESTAMP,True,50,data/raw/wearable_events/P001/steps.json|data/raw/wearable_events/P002/steps.json|data/raw/wearable_events/P003/steps.json
+heart_rate,heart_rate_bpm,integer,BIGINT,True,48,data/raw/wearable_events/P001/heart_rate.json|data/raw/wearable_events/P002/heart_rate.json|data/raw/wearable_events/P003/heart_rate.json
+heart_rate,heart_rate_bpm,integer,HUGEINT,True,2,data/raw/wearable_events/P029/heart_rate.json|data/raw/wearable_events/P037/heart_rate.json
+heart_rate,participant_id,string,VARCHAR,True,50,data/raw/wearable_events/P001/heart_rate.json|data/raw/wearable_events/P002/heart_rate.json|data/raw/wearable_events/P003/heart_rate.json
+heart_rate,timestamp,timestamp,TIMESTAMP,True,48,data/raw/wearable_events/P001/heart_rate.json|data/raw/wearable_events/P002/heart_rate.json|data/raw/wearable_events/P003/heart_rate.json
+heart_rate,timestamp,timestamp,VARCHAR,False,2,data/raw/wearable_events/P018/heart_rate.json|data/raw/wearable_events/P044/heart_rate.json

@@ -1,0 +1,236 @@
+{
+  "file": "data/raw/health_summaries/device_metadata.csv",
+  "participant_id": {
+    "not_matching_pattern": 0,
+    "expected_ids_missing": [],
+    "ids_outside_expected_range": [],
+    "file_order_is_sorted": true,
+    "case_or_space_collisions": 0
+  },
+  "device_id": {
+    "not_matching_pattern": 0,
+    "nnnn_equals_participant_number": 50,
+    "case_or_space_collisions": 0
+  },
+  "calibration_date": {
+    "valid_dates": 50,
+    "min": "2025-12-04",
+    "max": "2026-01-07",
+    "median": "2025-12-21",
+    "on_or_after_study_start": 0,
+    "days_before_study_start_min": 1,
+    "days_before_study_start_max": 35,
+    "latest": [
+      {
+        "line": 14,
+        "participant_id": "P013",
+        "date": "2026-01-07"
+      },
+      {
+        "line": 39,
+        "participant_id": "P038",
+        "date": "2026-01-07"
+      },
+      {
+        "line": 30,
+        "participant_id": "P029",
+        "date": "2026-01-06"
+      },
+      {
+        "line": 44,
+        "participant_id": "P043",
+        "date": "2026-01-06"
+      },
+      {
+        "line": 6,
+        "participant_id": "P005",
+        "date": "2026-01-05"
+      }
+    ]
+  },
+  "device_label": {
+    "firmware_regex": "fw(\\d+\\.\\d+\\.\\d+)",
+    "serial_regex": "SN:(\\S+)",
+    "firmware_extraction_failed": 0,
+    "serial_extraction_failed": 0,
+    "multiple_firmware_matches": 0,
+    "multiple_serial_matches": 0,
+    "firmware_vs_column": {
+      "match": 35,
+      "firmware_version_blank": 15
+    },
+    "serial_vs_device_id": {
+      "match": 50
+    },
+    "label_firmware_distribution": {
+      "2.2.0": 23,
+      "2.2.1": 12,
+      "2.1.8": 15
+    },
+    "label_firmware_when_column_blank": {
+      "2.1.8": 15
+    },
+    "firmware_differ_examples": [],
+    "serial_differ_examples": [],
+    "blank_firmware_examples": [
+      {
+        "line": 7,
+        "participant_id": "P006",
+        "device_id": "FBT-0006-6D2D9CBD",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0006-6D2D9CBD",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 9,
+        "participant_id": "P008",
+        "device_id": "FBT-0008-829F2A97",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0008-829F2A97",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 16,
+        "participant_id": "P015",
+        "device_id": "FBT-0015-89D38AB3",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0015-89D38AB3",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 17,
+        "participant_id": "P016",
+        "device_id": "FBT-0016-F648656B",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0016-F648656B",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 22,
+        "participant_id": "P021",
+        "device_id": "FBT-0021-BD2BDF28",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0021-BD2BDF28",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 23,
+        "participant_id": "P022",
+        "device_id": "FBT-0022-7A43306C",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0022-7A43306C",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 28,
+        "participant_id": "P027",
+        "device_id": "FBT-0027-11314261",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0027-11314261",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 32,
+        "participant_id": "P031",
+        "device_id": "FBT-0031-7FF51F0B",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0031-7FF51F0B",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 33,
+        "participant_id": "P032",
+        "device_id": "FBT-0032-D0B39C75",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0032-D0B39C75",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      },
+      {
+        "line": 40,
+        "participant_id": "P039",
+        "device_id": "FBT-0039-C1D2945C",
+        "firmware_version": "",
+        "label_firmware": "2.1.8",
+        "label_serial": "FBT-0039-C1D2945C",
+        "label_fw_matches": 1,
+        "label_sn_matches": 1,
+        "fw_vs_column": "firmware_version_blank",
+        "sn_vs_device_id": "match"
+      }
+    ]
+  },
+  "firmware_version": {
+    "pattern": "^\\d+\\.\\d+\\.\\d+$",
+    "non_blank_not_matching_pattern": 0
+  },
+  "duplicates": {
+    "exact_rows": {
+      "key": [
+        "participant_id",
+        "device_id",
+        "wear_site",
+        "calibration_date",
+        "firmware_version",
+        "device_label"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    },
+    "participant_id": {
+      "key": [
+        "participant_id"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    },
+    "device_id": {
+      "key": [
+        "device_id"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    }
+  }
+}

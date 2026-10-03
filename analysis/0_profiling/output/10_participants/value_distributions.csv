@@ -1,0 +1,47 @@
+column,kind,value,rows,documented,example_lines
+gender,value,'male',38,True,"[2, 3, 4, 5, 7, 8, 9, 10, 11, 12]"
+gender,value,'female',12,True,"[6, 16, 21, 22, 24, 25, 27, 29, 33, 35]"
+chronotype,value,'A',28,True,"[3, 5, 6, 10, 11, 12, 16, 17, 22, 23]"
+chronotype,value,'B',22,True,"[2, 4, 7, 8, 9, 13, 14, 15, 18, 19]"
+participant_id,shape,'A999',50,,"[2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+device_id,shape,'AAA-9999-99999999',3,,"[10, 28, 49]"
+device_id,shape,'AAA-9999-99999A99',2,,"[25, 30]"
+device_id,shape,'AAA-9999-9999A99A',2,,"[4, 29]"
+device_id,shape,'AAA-9999-9A99999A',2,,"[2, 23]"
+device_id,shape,'AAA-9999-9A9A9AAA',2,,"[7, 35]"
+device_id,shape,'AAA-9999-9AA99A9A',2,,"[12, 32]"
+device_id,shape,'AAA-9999-A9999A9A',2,,"[6, 37]"
+device_id,shape,'AAA-9999-A99AA9AA',2,,"[3, 47]"
+device_id,shape,'AAA-9999-999999A9',1,,[43]
+device_id,shape,'AAA-9999-99999AA9',1,,[15]
+device_id,shape,'AAA-9999-999A9A99',1,,[9]
+device_id,shape,'AAA-9999-999A9A9A',1,,[27]
+device_id,shape,'AAA-9999-999AA99A',1,,[34]
+device_id,shape,'AAA-9999-999AA9AA',1,,[46]
+device_id,shape,'AAA-9999-99A99999',1,,[24]
+device_id,shape,'AAA-9999-99A99A99',1,,[36]
+device_id,shape,'AAA-9999-99A99A9A',1,,[8]
+device_id,shape,'AAA-9999-99A99AA9',1,,[16]
+device_id,shape,'AAA-9999-99A9A999',1,,[51]
+device_id,shape,'AAA-9999-99AA99A9',1,,[26]
+device_id,shape,'AAA-9999-99AAA999',1,,[31]
+device_id,shape,'AAA-9999-99AAAAA9',1,,[38]
+device_id,shape,'AAA-9999-9A9999A9',1,,[50]
+device_id,shape,'AAA-9999-9A9999AA',1,,[45]
+device_id,shape,'AAA-9999-9A9AA9A9',1,,[44]
+device_id,shape,'AAA-9999-9A9AAAA9',1,,[39]
+device_id,shape,'AAA-9999-9AA999A9',1,,[21]
+device_id,shape,'AAA-9999-9AA99AAA',1,,[20]
+device_id,shape,'AAA-9999-9AAAAA99',1,,[11]
+device_id,shape,'AAA-9999-A999999A',1,,[17]
+device_id,shape,'AAA-9999-A99A9A99',1,,[48]
+device_id,shape,'AAA-9999-A99AAA9A',1,,[14]
+device_id,shape,'AAA-9999-A9A9999A',1,,[40]
+device_id,shape,'AAA-9999-A9A99A99',1,,[33]
+device_id,shape,'AAA-9999-A9A99A9A',1,,[13]
+device_id,shape,'AAA-9999-A9A9AA99',1,,[42]
+device_id,shape,'AAA-9999-A9AAAA99',1,,[18]
+device_id,shape,'AAA-9999-AA999999',1,,[41]
+device_id,shape,'AAA-9999-AA99A999',1,,[5]
+device_id,shape,'AAA-9999-AA9A9999',1,,[19]
+device_id,shape,'AAA-9999-AA9AAA99',1,,[22]

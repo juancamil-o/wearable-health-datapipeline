@@ -1,0 +1,245 @@
+{
+  "file": "data/raw/health_summaries/wellness_survey.csv",
+  "assumed_key": [
+    "participant_id",
+    "date"
+  ],
+  "participant_id": {
+    "not_matching_pattern": 0,
+    "expected_ids_missing": [],
+    "ids_outside_expected_range": [
+      "P999"
+    ],
+    "rows_per_participant_distribution": {
+      "14": 1,
+      "28": 50
+    },
+    "unknown_ids": {
+      "P999": {
+        "rows": 14,
+        "first_line": 1402,
+        "last_line": 1415,
+        "line_span": 14,
+        "min_date": "2026-01-09",
+        "max_date": "2026-02-02",
+        "distinct_dates": 14,
+        "known_participants_with_identical_scores_same_date": [
+          [
+            "P007",
+            1
+          ],
+          [
+            "P009",
+            1
+          ],
+          [
+            "P010",
+            1
+          ],
+          [
+            "P018",
+            1
+          ],
+          [
+            "P025",
+            1
+          ]
+        ],
+        "examples": [
+          {
+            "line": 1402,
+            "participant_id": "P999",
+            "date": "2026-01-09",
+            "fatigue_score": "1",
+            "stress_score": "2",
+            "readiness_score": "3",
+            "sleep_quality_score": "3"
+          },
+          {
+            "line": 1403,
+            "participant_id": "P999",
+            "date": "2026-01-10",
+            "fatigue_score": "3",
+            "stress_score": "2",
+            "readiness_score": "5",
+            "sleep_quality_score": "2"
+          },
+          {
+            "line": 1404,
+            "participant_id": "P999",
+            "date": "2026-01-14",
+            "fatigue_score": "3",
+            "stress_score": "3",
+            "readiness_score": "6",
+            "sleep_quality_score": "2"
+          },
+          {
+            "line": 1405,
+            "participant_id": "P999",
+            "date": "2026-01-16",
+            "fatigue_score": "4",
+            "stress_score": "3",
+            "readiness_score": "6",
+            "sleep_quality_score": "3"
+          },
+          {
+            "line": 1406,
+            "participant_id": "P999",
+            "date": "2026-01-18",
+            "fatigue_score": "3",
+            "stress_score": "3",
+            "readiness_score": "5",
+            "sleep_quality_score": "5"
+          },
+          {
+            "line": 1407,
+            "participant_id": "P999",
+            "date": "2026-01-20",
+            "fatigue_score": "1",
+            "stress_score": "1",
+            "readiness_score": "1",
+            "sleep_quality_score": "3"
+          },
+          {
+            "line": 1408,
+            "participant_id": "P999",
+            "date": "2026-01-21",
+            "fatigue_score": "3",
+            "stress_score": "2",
+            "readiness_score": "3",
+            "sleep_quality_score": "3"
+          },
+          {
+            "line": 1409,
+            "participant_id": "P999",
+            "date": "2026-01-24",
+            "fatigue_score": "1",
+            "stress_score": "3",
+            "readiness_score": "4",
+            "sleep_quality_score": "3"
+          },
+          {
+            "line": 1410,
+            "participant_id": "P999",
+            "date": "2026-01-26",
+            "fatigue_score": "1",
+            "stress_score": "3",
+            "readiness_score": "4",
+            "sleep_quality_score": "2"
+          },
+          {
+            "line": 1411,
+            "participant_id": "P999",
+            "date": "2026-01-27",
+            "fatigue_score": "2",
+            "stress_score": "2",
+            "readiness_score": "6",
+            "sleep_quality_score": "3"
+          }
+        ]
+      }
+    }
+  },
+  "date": {
+    "valid_dates": 1414,
+    "min": "2026-01-08",
+    "max": "2026-02-04",
+    "distinct": 28,
+    "before_window": 0,
+    "after_window": 0,
+    "outside_window_examples": []
+  },
+  "scores_out_of_range": {
+    "fatigue_score": {
+      "documented_range": [
+        1,
+        5
+      ],
+      "rows": 0,
+      "participants": 0,
+      "values": [],
+      "examples": []
+    },
+    "stress_score": {
+      "documented_range": [
+        1,
+        5
+      ],
+      "rows": 0,
+      "participants": 0,
+      "values": [],
+      "examples": []
+    },
+    "readiness_score": {
+      "documented_range": [
+        0,
+        10
+      ],
+      "rows": 0,
+      "participants": 0,
+      "values": [],
+      "examples": []
+    },
+    "sleep_quality_score": {
+      "documented_range": [
+        1,
+        5
+      ],
+      "rows": 0,
+      "participants": 0,
+      "values": [],
+      "examples": []
+    }
+  },
+  "rows_with_any_score_out_of_range": [
+    0,
+    0
+  ],
+  "duplicates": {
+    "exact_rows": {
+      "key": [
+        "participant_id",
+        "date",
+        "fatigue_score",
+        "stress_score",
+        "readiness_score",
+        "sleep_quality_score"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": []
+    },
+    "participant_id_date": {
+      "key": [
+        "participant_id",
+        "date"
+      ],
+      "duplicate_groups": 0,
+      "rows_in_duplicate_groups": 0,
+      "groups_with_differing_values": 0,
+      "examples": [],
+      "groups_where_column_differs": {
+        "fatigue_score": 0,
+        "stress_score": 0,
+        "readiness_score": 0,
+        "sleep_quality_score": 0
+      },
+      "participants": 0,
+      "copy_line_gaps": {}
+    }
+  },
+  "coverage": {
+    "participant_dates_expected": 1400,
+    "participant_dates_present": 1400,
+    "participant_dates_missing": 0,
+    "participants_with_missing_dates": 0,
+    "participants_with_duplicate_rows": 0,
+    "missing_examples": []
+  },
+  "order": {
+    "rows_lower_than_previous": 0,
+    "examples": []
+  },
+  "rows": 1414
+}
