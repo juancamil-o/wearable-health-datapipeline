@@ -668,6 +668,27 @@ room.
 
 ---
 
+## D-017 — Stage 3d: wellness survey (implementation record)
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** implementation of part 3d; rules from D-003 S-01 and G-03.
+
+### Implementation details (proposed during implementation; not asked separately)
+- Order: SUR-01 (quarantine non-enrolled participants, checked against the cleaned
+  `c_participants`) → SUR-02 (quarantine invalid or out-of-window dates) → SUR-03 (G-03) → SUR-04 →
+  SUR-05 → SUR-06. Output: work table `c_wellness_survey`.
+- Round half up is implemented as `floor(x::DECIMAL(38,10) + 0.5)`. Verified: Python's `round()`
+  rounds half to even (2.5 → 2) and DuckDB's `round()` rounds half away from zero (−2.5 → −3);
+  neither is half up for every input (D-003 consequence). A dedicated fixture
+  (`SUR-04-half-up`) covers 0.5, 4.5 and −0.5.
+- SUR-04 counts a score as numeric when it matches `^-?\d+(\.\d+)?$`; anything else is set to NULL.
+  SUR-04 runs before SUR-05, so a rounded value can then be clamped.
+- FS-06 is not recorded separately for the survey: the date is covered by SUR-02 (quarantine) and
+  the scores by SUR-04 (the survey-only exception to FS-06).
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

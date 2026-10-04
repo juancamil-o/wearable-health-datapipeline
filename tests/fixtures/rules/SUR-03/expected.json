@@ -1,0 +1,16 @@
+{
+  "results": {
+    "SUR-03/wellness_survey": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "surveys": {
+    "P002/2026-01-08": {
+      "readiness_score": 9
+    }
+  },
+  "row_counts": {
+    "surveys": 3
+  }
+}

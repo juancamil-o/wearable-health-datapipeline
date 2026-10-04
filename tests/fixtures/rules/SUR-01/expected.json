@@ -1,0 +1,14 @@
+{
+  "results": {
+    "SUR-01/wellness_survey": {
+      "violations": 2,
+      "rows_quarantined": 2
+    }
+  },
+  "quarantine": {
+    "SUR-01": 2
+  },
+  "row_counts": {
+    "surveys": 3
+  }
+}

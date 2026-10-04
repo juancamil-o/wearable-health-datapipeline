@@ -1,0 +1,22 @@
+{
+  "results": {
+    "SUR-05/wellness_survey": {
+      "violations": 3,
+      "rows_changed": 3
+    }
+  },
+  "surveys": {
+    "P001/2026-01-08": {
+      "fatigue_score": 5,
+      "dq_flags": [
+        "SUR-05"
+      ]
+    },
+    "P002/2026-01-08": {
+      "readiness_score": 0
+    },
+    "P003/2026-01-08": {
+      "sleep_quality_score": 1
+    }
+  }
+}

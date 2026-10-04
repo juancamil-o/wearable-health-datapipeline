@@ -1,0 +1,6 @@
+participant_id,date,fatigue_score,stress_score,readiness_score,sleep_quality_score
+P001,2026-01-08,3,3,5,3
+P002,2026-01-08,3,3,5,3
+P003,2026-01-08,3,3,5,3
+P999,2026-01-09,1,2,3,3
+P999,2026-01-10,3,2,5,2

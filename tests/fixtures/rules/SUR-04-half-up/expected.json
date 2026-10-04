@@ -1,0 +1,13 @@
+{
+  "surveys": {
+    "P001/2026-01-08": {
+      "readiness_score": 1
+    },
+    "P002/2026-01-08": {
+      "fatigue_score": 5
+    },
+    "P003/2026-01-08": {
+      "readiness_score": 0
+    }
+  }
+}

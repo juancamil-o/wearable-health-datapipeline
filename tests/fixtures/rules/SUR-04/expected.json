@@ -1,0 +1,28 @@
+{
+  "results": {
+    "SUR-04/wellness_survey": {
+      "violations": 3,
+      "rows_changed": 3
+    }
+  },
+  "surveys": {
+    "P001/2026-01-08": {
+      "readiness_score": 3,
+      "dq_flags": [
+        "SUR-04"
+      ]
+    },
+    "P002/2026-01-08": {
+      "fatigue_score": null,
+      "dq_flags": [
+        "SUR-04"
+      ]
+    },
+    "P003/2026-01-08": {
+      "stress_score": 3
+    }
+  },
+  "row_counts": {
+    "surveys": 3
+  }
+}

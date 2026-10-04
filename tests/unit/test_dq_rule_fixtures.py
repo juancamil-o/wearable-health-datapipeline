@@ -3,8 +3,10 @@
 Each fixture overlays files on the clean base dataset (`_base/`) and states in
 `expected.json` the counts the DQ report must show and the resulting values:
   results     {"<CHECK>/<source>": {"violations": n, "rows_changed": n, ...}}
-  <entity>    {"<participant_id>": {"<column>": value, "dq_flags": [ids that must be present]}}
+  <entity>    {"<key>": {"<column>": value, "dq_flags": [ids that must be present]}}
+              (composite keys joined with "/", e.g. "P001/2026-01-08")
   row_counts  {"<entity>": n}
+  quarantine  {"<CHECK>": n}  rows in dq_quarantine for that check
 """
 
 import json
@@ -26,10 +28,14 @@ TARGET = {
     "device_metadata.csv": "health_summaries/device_metadata.csv",
     "wellness_survey.csv": "health_summaries/wellness_survey.csv",
 }
-ENTITIES = {  # expected.json key → (work table, key column)
-    "participants": ("c_participants", "participant_id"),
-    "devices": ("c_devices", "participant_id"),
+ENTITIES = {  # expected.json key → (work table, key columns)
+    "participants": ("c_participants", ["participant_id"]),
+    "devices": ("c_devices", ["participant_id"]),
+    "surveys": ("c_wellness_survey", ["participant_id", "date"]),
 }
+# Report-only coverage checks the tiny base dataset violates by construction: it has 3
+# participants and 1 day of data, not 50 participants and 28 days.
+BASE_COVERAGE_CHECKS = {("PAR-11", "participants"), ("SUR-06", "wellness_survey")}
 
 
 class _Log:
@@ -61,11 +67,8 @@ def _run_fixture(tmp_path: Path, fixture: Path | None) -> DQContext:
 
 def test_base_dataset_has_no_violations(tmp_path):
     ctx = _run_fixture(tmp_path, None)
-    violating = {
-        (r.check_id, r.source): r.violations for r in ctx.results if r.violations
-    }
-    # The base has 3 participants, not the 50 expected by the study (PAR-11 is report-only).
-    assert violating == {("PAR-11", "participants"): 1}
+    violating = {(r.check_id, r.source) for r in ctx.results if r.violations}
+    assert violating == BASE_COVERAGE_CHECKS
 
 
 FIXTURES = sorted(p for p in RULES.iterdir() if (p / "expected.json").exists())
@@ -83,9 +86,12 @@ def test_rule_fixture(tmp_path, fixture):
     for entity, rows in expected.items():
         if entity not in ENTITIES:
             continue
-        table, key_col = ENTITIES[entity]
+        table, key_cols = ENTITIES[entity]
+        where = " AND ".join(f"{c}::VARCHAR = ?" for c in key_cols)
         for key, fields in rows.items():
-            cur = ctx.con.execute(f"SELECT * FROM {table} WHERE {key_col} = ?", [key])
+            cur = ctx.con.execute(
+                f"SELECT * FROM {table} WHERE {where}", key.split("/")
+            )
             cols = [d[0] for d in cur.description]
             found = [dict(zip(cols, r)) for r in cur.fetchall()]
             assert len(found) == 1, (entity, key, len(found))
@@ -101,3 +107,10 @@ def test_rule_fixture(tmp_path, fixture):
     for entity, n in expected.get("row_counts", {}).items():
         table, _ = ENTITIES[entity]
         assert ctx.con.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == n
+    for check_id, n in expected.get("quarantine", {}).items():
+        assert (
+            ctx.con.execute(
+                "SELECT count(*) FROM dq_quarantine WHERE check_id = ?", [check_id]
+            ).fetchone()[0]
+            == n
+        ), check_id

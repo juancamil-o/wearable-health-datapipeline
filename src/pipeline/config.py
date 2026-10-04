@@ -155,3 +155,11 @@ HEIGHT_CM_MIN, HEIGHT_CM_MAX = 100, 250  # T-02, PAR-06
 MAX_HR_MIN, MAX_HR_MAX = 120, 230  # T-03, PAR-09
 MAX_HR_BASE = 220  # PAR-10: max_heart_rate ≈ 220 − age + offset (dictionary)
 MAX_HR_OFFSET_TOLERANCE = 40  # T-04, PAR-10
+
+# wellness_survey.csv documented scales, inclusive (D-003 confirmed constants, G-01).
+SURVEY_SCORE_RANGES = {
+    "fatigue_score": (1, 5),
+    "stress_score": (1, 5),
+    "readiness_score": (0, 10),
+    "sleep_quality_score": (1, 5),
+}
