@@ -11,7 +11,7 @@ Design decisions are recorded in [`DECISIONS.md`](DECISIONS.md) and are binding.
 | 0 | Profiling | [`analysis/0_profiling/`](analysis/0_profiling/findings.md) | Done: 61 findings, 17 open decisions |
 | 1 | Data quality design | [`analysis/1_data_quality/`](analysis/1_data_quality/Checks.md) | Accepted (D-002, D-003, D-010) |
 | 2 | Architecture | [`analysis/2_architecture/`](analysis/2_architecture/Decision_Record_Architecture.md) | Accepted (D-004 – D-008, D-011 table schemas) |
-| 3 | Implementation | [`src/pipeline/`](src/pipeline/README.md), `sql/`, `tests/` | Placeholders |
+| 3 | Implementation | [`src/pipeline/`](src/pipeline/README.md), `sql/`, `tests/` | Stage 1 (`ingest`) done; stages 2–6 placeholders |
 | 4 | Delivery | this README, `Dockerfile` | Placeholders (sections below) |
 
 ## Repository map
@@ -37,13 +37,16 @@ Design decisions are recorded in [`DECISIONS.md`](DECISIONS.md) and are binding.
 ## How to run
 
 ```bash
-make setup      # .venv from uv.lock (Python 3.12, uv)
-make profile    # re-run the profiling (analysis only; ~2 min)
-make manifest   # re-pin data/raw/ against S3 (only when the snapshot should change)
+make setup        # .venv from uv.lock (Python 3.12, uv)
+make fetch-data   # download the public study bucket into data/raw/ (no credentials; ~3 min)
+make ingest       # stage 1: copy data/raw/ into data/lake/raw/ (SOURCE=s3://... to read S3)
+make test         # pytest
+make lint         # ruff check + format check
+make profile      # re-run the profiling (analysis only; ~2 min)
+make manifest     # re-pin data/raw/ against S3 (only when the snapshot should change)
 ```
 
-Pipeline targets (`make fetch-data`, `make run`, `make test`, `make lint`) exist as placeholders
-and fail with "not implemented yet".
+`make run` (the whole pipeline) fails with "not implemented yet" until stages 2–6 exist.
 
 ## Architecture diagram
 

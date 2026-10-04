@@ -1,7 +1,7 @@
 UV        := uv run --frozen
 PROFILING := analysis/0_profiling/scripts
 
-.PHONY: setup manifest profile fetch-data run test lint
+.PHONY: setup manifest profile fetch-data ingest run test lint
 
 # --- Environment ----------------------------------------------------------------
 
@@ -22,16 +22,24 @@ profile:
 		$(UV) python "$$s"; \
 	done
 
-# --- Pipeline (placeholders until implemented; order in DECISIONS.md D-009) -------
+# --- Pipeline (stage order: DECISIONS.md D-009) ----------------------------------------
 
-fetch-data:  # D-006 A-15a
-	@echo "fetch-data: not implemented yet (D-006 A-15a)"; exit 1
+PIPELINE := PYTHONPATH=src $(UV) python -m pipeline.cli
 
-run:  # D-007 A-26
-	@echo "run: not implemented yet (D-009 stage order)"; exit 1
+# Download the public study bucket into data/raw/ (D-006 A-15a, D-012 IG-04).
+fetch-data:
+	$(PIPELINE) fetch-data
+
+# Stage 1: copy the source into data/lake/raw/ (D-006 A-16, D-012). SOURCE=s3://... optional.
+ingest:
+	$(PIPELINE) ingest $(if $(SOURCE),--source $(SOURCE))
+
+run:  # D-007 A-26; stages 2-6 not implemented yet
+	@echo "run: not implemented yet (stage 1 available as 'make ingest')"; exit 1
 
 test:  # D-007 A-28
-	@echo "test: not implemented yet (D-007 A-28)"; exit 1
+	$(UV) pytest
 
 lint:  # D-007 A-28
-	@echo "lint: not implemented yet (D-007 A-28)"; exit 1
+	$(UV) ruff check src tests
+	$(UV) ruff format --check src tests

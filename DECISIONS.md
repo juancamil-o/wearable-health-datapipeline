@@ -513,6 +513,36 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 
 ---
 
+## D-012 — Stage 1 (ingest): local layout, raw ingestion log, fetch
+
+**Date:** 2026-10-03
+**Status:** Accepted
+**Source:** questions asked before implementing stage 1 (no form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| IG-01 | Local storage layout | `data/raw/` stays the downloaded source snapshot (nothing changes for profiling or `data/raw_manifest.json`). Pipeline layers live under `data/lake/` (`raw/`, `bronze/`, `silver/`, `gold/`, `dq/`, plus the publish manifest of A-20). In the cloud, one S3 prefix per layer (A-30). | Renaming the source snapshot to `data/source/` and using `data/raw/`, `data/bronze/`, … (changes the manifest, the profiling scripts and their outputs). |
+| IG-02 | Raw ingestion log | New table `raw_ingestion_log` (Parquet): `source_key`, `size_bytes`, `md5`, `raw_path`, `ingest_date`, `ingested_at`, `run_id`, `action` (`copied` / `skipped_unchanged`). MD5 because it equals the S3 ETag of single-part objects: an unchanged file is detected from the listing, without downloading it. | The same table with SHA-256 (collision-resistant, but every S3 object must be downloaded to compare). |
+| IG-03 | What ingest copies | Every object under the source prefix, including `data_dictionary.md` (PF-01) and unexpected files; bronze loads only the contract files. | Contract files only. |
+| IG-04 | `make fetch-data` (A-15a) | Python standard library over HTTPS: list the public bucket, download, verify MD5 = ETag, compare with `data/raw_manifest.json`. | AWS CLI (`aws s3 sync --no-sign-request`): an external tool to install. |
+
+### Implementation details (proposed during implementation; not asked separately)
+- Raw copy path: `data/lake/raw/ingest_date=YYYY-MM-DD/run_id=<run_id>/<source_key>`. The `run_id`
+  level keeps two ingestions on the same day apart, so a raw copy is never overwritten (A-16, A-20).
+  `ingest_date` is the UTC date of the run start.
+- `raw_ingestion_log` is written as one Parquet file per run under `data/lake/raw/_ingestion_log/`;
+  readers take the union of all files.
+- `run_id` format: `YYYYMMDDTHHMMSSZ-<8 hex>` (UTC start time + random suffix).
+- The S3 source is read anonymously over HTTPS, which covers public buckets such as the study
+  bucket. A private bucket would need signed requests; not implemented. Reading the lake from S3 in
+  later stages still uses DuckDB `httpfs` (A-15).
+- Keys ending in `/` (S3 folder markers) are not files and are skipped.
+- Hidden files of a local source (name starting with `.`, e.g. `.DS_Store`) are operating-system
+  artefacts, not source objects, and are skipped.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which
