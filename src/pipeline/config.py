@@ -163,3 +163,11 @@ SURVEY_SCORE_RANGES = {
     "readiness_score": (0, 10),
     "sleep_quality_score": (1, 5),
 }
+
+# sleep.json (D-003 confirmed constants; D-010 T-05).
+STAGE_VALUES = ("light", "deep", "rem", "awake")
+EXPECTED_STAGE_ORDER = ("light", "deep", "rem", "light", "awake")
+EXPECTED_STAGE_COUNT = 5
+EFFICIENCY_PCT_MIN, EFFICIENCY_PCT_MAX = 0.0, 100.0  # SLP-10
+RESTLESSNESS_MIN, RESTLESSNESS_MAX = 0.0, 1.0  # SLP-11
+SLEEP_DURATION_MIN_H, SLEEP_DURATION_MAX_H = 2, 16  # T-05, SLP-08

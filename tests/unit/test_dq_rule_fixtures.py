@@ -32,10 +32,16 @@ ENTITIES = {  # expected.json key → (work table, key columns)
     "participants": ("c_participants", ["participant_id"]),
     "devices": ("c_devices", ["participant_id"]),
     "surveys": ("c_wellness_survey", ["participant_id", "date"]),
+    "sleep_sessions": ("c_sleep_session", ["participant_id", "date"]),
+    "sleep_stages": ("c_sleep_stage", ["participant_id", "date", "stage_seq"]),
 }
 # Report-only coverage checks the tiny base dataset violates by construction: it has 3
 # participants and 1 day of data, not 50 participants and 28 days.
-BASE_COVERAGE_CHECKS = {("PAR-11", "participants"), ("SUR-06", "wellness_survey")}
+BASE_COVERAGE_CHECKS = {
+    ("PAR-11", "participants"),
+    ("SUR-06", "wellness_survey"),
+    ("SLP-05", "sleep"),
+}
 
 
 class _Log:
@@ -103,7 +109,10 @@ def test_rule_fixture(tmp_path, fixture):
                         found[0],
                     )
                 else:
-                    assert found[0][name] == value, (entity, key, name, found[0][name])
+                    actual = found[0][name]
+                    if isinstance(value, str) and not isinstance(actual, str):
+                        actual = str(actual)  # timestamps / dates compared as text
+                    assert actual == value, (entity, key, name, actual)
     for entity, n in expected.get("row_counts", {}).items():
         table, _ = ENTITIES[entity]
         assert ctx.con.execute(f"SELECT count(*) FROM {table}").fetchone()[0] == n

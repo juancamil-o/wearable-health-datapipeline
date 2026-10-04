@@ -1,0 +1,11 @@
+{
+  "results": {
+    "SLP-12/sleep": {
+      "violations": 1,
+      "rows_quarantined": 1
+    }
+  },
+  "quarantine": {
+    "SLP-12": 1
+  }
+}

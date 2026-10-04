@@ -1,0 +1,23 @@
+{
+  "results": {
+    "SLP-06/sleep": {
+      "violations": 3,
+      "rows_changed": 3,
+      "rows_quarantined": 0
+    }
+  },
+  "sleep_sessions": {
+    "P001/2026-01-08": {
+      "sleep_onset": "2026-01-07 23:00:00",
+      "sleep_end": "2026-01-08 06:00:00",
+      "dq_flags": [
+        "SLP-06"
+      ]
+    }
+  },
+  "sleep_stages": {
+    "P001/2026-01-08/1": {
+      "start_time": "2026-01-07 23:00:00"
+    }
+  }
+}

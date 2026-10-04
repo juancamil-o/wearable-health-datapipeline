@@ -1,0 +1,14 @@
+{
+  "results": {
+    "SLP-16/sleep": {
+      "violations": 1
+    }
+  },
+  "sleep_sessions": {
+    "P001/2026-01-08": {
+      "dq_flags": [
+        "SLP-16"
+      ]
+    }
+  }
+}

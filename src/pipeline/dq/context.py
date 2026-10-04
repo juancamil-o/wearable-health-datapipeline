@@ -94,20 +94,36 @@ class DQContext:
         metric_value: float | None = None,
         escalated: bool = False,
     ) -> Result:
+        """Record a check result. A second record for the same (check, source) is added to
+        the first, so dq_results keeps one row per check and source (D-011 PK)."""
         c = check(check_id)
         if c.stage == "test":
             raise ValueError(f"{check_id} is a CI test, not a runtime check")
-        result = Result(
-            check_id,
-            source,
-            int(rows_checked),
-            int(violations),
-            int(rows_changed),
-            int(rows_quarantined),
-            metric_value,
-            escalated,
+        existing = next(
+            (r for r in self.results if (r.check_id, r.source) == (check_id, source)),
+            None,
         )
-        self.results.append(result)
+        if existing:
+            existing.rows_checked += int(rows_checked)
+            existing.violations += int(violations)
+            existing.rows_changed += int(rows_changed)
+            existing.rows_quarantined += int(rows_quarantined)
+            if metric_value is not None:
+                existing.metric_value = metric_value
+            existing.escalated = existing.escalated or escalated
+            result = existing
+        else:
+            result = Result(
+                check_id,
+                source,
+                int(rows_checked),
+                int(violations),
+                int(rows_changed),
+                int(rows_quarantined),
+                metric_value,
+                escalated,
+            )
+            self.results.append(result)
         if violations:
             self.log.info(
                 "check violations",

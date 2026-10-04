@@ -1,0 +1,19 @@
+{
+  "results": {
+    "SLP-13/sleep": {
+      "violations": 1,
+      "rows_quarantined": 1
+    },
+    "FS-07/sleep": {
+      "rows_changed": 1
+    }
+  },
+  "quarantine": {
+    "SLP-13": 1
+  },
+  "sleep_stages": {
+    "P001/2026-01-09/2": {
+      "stage": "deep"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "results": {
+    "SLP-18/sleep": {
+      "violations": 2,
+      "rows_changed": 1
+    }
+  },
+  "sleep_sessions": {
+    "P001/2026-01-08": {
+      "sleep_end": "2026-01-08 06:00:00",
+      "dq_flags": [
+        "SLP-18"
+      ]
+    },
+    "P001/2026-01-09": {
+      "sleep_end": "2026-01-09 05:00:00",
+      "dq_flags": [
+        "SLP-18"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "results": {
+    "SLP-17/sleep": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "sleep_stages": {
+    "P001/2026-01-08/2": {
+      "duration_min": 60,
+      "dq_flags": [
+        "SLP-17"
+      ]
+    },
+    "P001/2026-01-08/4": {
+      "duration_min": 181
+    }
+  }
+}

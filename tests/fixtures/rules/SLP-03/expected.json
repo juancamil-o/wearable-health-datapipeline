@@ -1,0 +1,11 @@
+{
+  "results": {
+    "SLP-03/sleep": {
+      "violations": 2,
+      "rows_quarantined": 2
+    }
+  },
+  "row_counts": {
+    "sleep_sessions": 3
+  }
+}

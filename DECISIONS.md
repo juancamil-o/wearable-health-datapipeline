@@ -689,6 +689,37 @@ room.
 
 ---
 
+## D-018 — Stage 3e: sleep (implementation record)
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** implementation of part 3e; rules from D-003 SL-01..SL-09, G-03 and D-010 PF-03,
+PF-05..PF-07, T-05.
+
+### Implementation details (proposed during implementation; not asked separately)
+- Order: SLP-01 → SLP-02 → SLP-03 → FS-06 (non-numeric `efficiency_pct` / `restlessness`:
+  quarantine, as for every fact table) → SLP-06 (parse, convert) → SLP-04 (G-03) → stages (FS-07
+  value normalization, SLP-06, SLP-12, SLP-13, SLP-15, SLP-14 sort, SLP-17, SLP-16) → SLP-18 →
+  SLP-07 → SLP-08 → SLP-09 → SLP-10 / SLP-11 → SLP-19 → SLP-20 → SLP-05. Duplicates are resolved
+  after timestamps are parsed, as for minute data (D-010).
+- Timestamps are classified (`naive` / `utc` / `offset`) and converted explicitly to study-local
+  time by shared SQL macros (`dq/timestamps.py`), because a plain DuckDB CAST drops `Z` and offsets.
+- A stage-level failure (SLP-06, SLP-12, SLP-13, SLP-15) quarantines the whole session; its stages are
+  dropped with it.
+- SLP-06 counts quarantined sessions plus converted timestamp values; the session is flagged when any
+  of its timestamps (session or stage) was converted.
+- SLP-14: `rows_changed` = sessions whose stages were re-sorted; `violations` = sessions still out of
+  the documented order after sorting.
+- SLP-18 `violations` = sessions where the first stage does not start at `sleep_onset` or the last
+  non-awake stage does not end at `sleep_end`; `rows_changed` = sessions whose `sleep_end` was replaced.
+- SLP-19 `violations` = sessions whose recomputed efficiency, rounded to the reported precision (0.1),
+  differs from the reported value; `metric_value` = median |reported − recomputed|. No row is flagged.
+- SLP-20 flags the later of two overlapping sessions.
+- Stage values normalized here are added to the FS-07 result of `sleep` (one dq_results row per check
+  and source: `DQContext.record` accumulates repeated records).
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which
