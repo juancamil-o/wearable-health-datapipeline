@@ -269,9 +269,11 @@ class DQContext:
             if r.violations and check(r.check_id).severity == "ERROR"
         ]
 
-    def finalize(self) -> Path:
-        """Write dq_results, dq_quarantine and the report; raise DQError on ERROR."""
-        status = "failed" if self.errors() else "succeeded"
+    def finalize(self, failure: str | None = None) -> Path:
+        """Write dq_results, dq_quarantine and the report; raise DQError on ERROR.
+        `failure` marks a run that stopped on an unexpected error: the report is still
+        written (D-002) with status "failed" and the reason."""
+        status = "failed" if self.errors() or failure else "succeeded"
         dq = self.lake / DQ_LAYER
         self._write_results(dq / "dq_results" / f"run_id={self.run.run_id}.parquet")
         _copy_to_parquet(
@@ -286,7 +288,13 @@ class DQContext:
             "ORDER BY ALL"
         ).fetchall()
         write_report(
-            report_dir, self.run, status, self.results, quarantined, self.removed
+            report_dir,
+            self.run,
+            status,
+            self.results,
+            quarantined,
+            self.removed,
+            failure,
         )
         self.log.info(
             "dq finished",
@@ -296,7 +304,7 @@ class DQContext:
                 "report": str(report_dir),
             },
         )
-        if status == "failed":
+        if status == "failed" and not failure:
             ids = sorted({r.check_id for r in self.errors()})
             raise DQError(f"ERROR checks with violations: {', '.join(ids)}")
         return report_dir

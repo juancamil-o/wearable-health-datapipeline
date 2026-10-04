@@ -1,26 +1,27 @@
 """
 Pipeline run: stages in the order of DECISIONS.md D-009 R-03, one `run_id`, one DQ report.
 
-  1 ingest → 2 bronze → 3 dq input checks → 4 silver → (5 gold, output invariants, 6 publish:
-  not implemented yet)
+  1 ingest → 2 bronze → 3 dq input checks → 4 silver → 5 gold → (output invariants,
+  6 publish: not implemented yet)
 
 The run window comes from `--run-date D` (D and the LOOKBACK_DAYS before it) or
 `--full-refresh` (every study day) (D-006 A-17, A-18; D-014 DQ-02). If stage 3 has an ERROR
 violation, the run stops there: the report is written and nothing is published (D-002).
 """
 
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from pipeline.bronze.load import run_bronze
 from pipeline.dq.context import DQContext
 from pipeline.dq.stage import input_checks
+from pipeline.gold.build import build_gold
 from pipeline.ingest.raw import ingest
 from pipeline.lake.catalog import Catalog
 from pipeline.runtime import Run
 from pipeline.silver.build import build_silver, run_window
 
-STAGES = ("ingest", "bronze", "dq", "silver")
+STAGES = ("ingest", "bronze", "dq", "silver", "gold")
 
 
 def run_pipeline(
@@ -31,7 +32,7 @@ def run_pipeline(
     *,
     run_date: date | None,
     full_refresh: bool,
-    until: str = "silver",
+    until: str = STAGES[-1],
 ) -> Path | None:
     if until not in STAGES:
         raise ValueError(f"--until must be one of {STAGES}")
@@ -54,8 +55,19 @@ def run_pipeline(
     ctx = DQContext(lake, run, log)
     try:
         input_checks(ctx)
-        if until == "silver" and not ctx.errors():
-            build_silver(ctx, Catalog(lake), dates)
+        if until in ("silver", "gold") and not ctx.errors():
+            catalog = Catalog(lake)
+            build_silver(ctx, catalog, dates)
+            if until == "gold":
+                # GD-03: the clock for freezing weekly snapshots.
+                clock = run_date or datetime.now(UTC).date()
+                build_gold(ctx, catalog, dates, clock)
+    except Exception as e:
+        # Unexpected failure after stage 3 started: the report is still written (D-002).
+        ctx.finalize(failure=f"{type(e).__name__}: {e}")
+        ctx.con.close()
+        raise
+    try:
         return ctx.finalize()  # raises DQError on any ERROR violation (D-002)
     finally:
         ctx.con.close()

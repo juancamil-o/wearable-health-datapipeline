@@ -49,7 +49,13 @@ def _rows(results) -> list[dict]:
 
 
 def write_report(
-    directory: Path, run, status: str, results, quarantined, removed=None
+    directory: Path,
+    run,
+    status: str,
+    results,
+    quarantined,
+    removed=None,
+    failure=None,
 ) -> None:
     directory.mkdir(parents=True, exist_ok=True)
     rows = _rows(results)
@@ -68,6 +74,7 @@ def write_report(
         "run_started_at": run.started_at.isoformat(),
         "report_written_at": datetime.now(UTC).isoformat(),
         "status": status,
+        "failure": failure,
         "summary": summary,
         "rows_removed_by_cleaning": removed or {},
         "quarantine_by_check": [
@@ -85,7 +92,7 @@ def write_report(
     lines = [
         f"# Data-quality report — run `{run.run_id}`",
         "",
-        f"- **Status:** {status}",
+        f"- **Status:** {status}" + (f" — {failure}" if failure else ""),
         f"- **Started:** {run.started_at.isoformat()}",
         (
             f"- **Checks run:** {summary['checks_run']} of "

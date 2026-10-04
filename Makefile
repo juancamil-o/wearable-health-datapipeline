@@ -42,7 +42,7 @@ bronze:
 dq:
 	$(PIPELINE) dq
 
-# Stages 1-4 in one run (gold and publish pending). RUN_DATE=YYYY-MM-DD for a daily run
+# Stages 1-5 in one run (output invariants and publish pending). RUN_DATE=YYYY-MM-DD for a daily run
 # (D and LOOKBACK_DAYS before it); without it, a full refresh (D-006 A-17, D-014 DQ-02).
 run:
 	$(PIPELINE) run $(if $(RUN_DATE),--run-date $(RUN_DATE),--full-refresh) $(if $(SOURCE),--source $(SOURCE))

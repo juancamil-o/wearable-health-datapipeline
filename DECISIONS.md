@@ -772,6 +772,49 @@ PF-04 / T-09 / T-10 / T-13, scope from D-014 DQ-02, publish model from D-006 A-2
 
 ---
 
+## D-021 — Stage 5 (gold): weekly exclusions, snapshot clock
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** questions asked before implementing stage 5 (no form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| GD-01 | Low-coverage days in the weekly mart | The same rule as the cohort comparison (M-03, SC-05): a weekly metric ignores the days on which its own source is below `MIN_DAY_COVERAGE`; `<metric>_n_days` counts valid days only. Weekly and cohort figures stay consistent. | Averaging every day with data and leaving the filtering to biostatistics (a 75 % day lowers the steps mean). |
+| GD-02 | Heart rate of `steps_per_hour` participants in the weekly mart | Included: the weekly mart is per participant; `flagged_value_count` shows the XS-06 values. The PF-04 exclusion applies to the cohort comparison only. | NULL `resting_hr` for those participants. |
+| GD-03 | Clock for freezing a week (A-08a) | The run date for `--run-date D`; a `--full-refresh` uses the current UTC date. Week W is frozen once that date is at least its last day + `LOOKBACK_DAYS`. | A full refresh measured against the last study day (week 4 would wait). |
+
+### Implementation details (proposed during implementation; not asked separately)
+- Gold is computed from the run's work database (all study days, D-014 DQ-02); `gold_daily_participant`
+  writes the run-window partitions, the weekly snapshots and the comparison are computed over all days.
+- `gold_daily_participant` is dense: one row per enrolled participant and study day (50 × 28), also on
+  days without data. Coverage columns are percentages (0–100); `*_low_coverage` = coverage below
+  `MIN_DAY_COVERAGE`. `active_minutes` and the step / heart-rate metrics are NULL on a day without
+  data for that source. `resting_hr` = mean heart rate over the minutes inside the sleep session that
+  ends that day (PF-03).
+- `flagged_value_count` = minutes with a non-empty flag list (steps and heart rate) + 1 for a flagged
+  sleep session + 1 for a flagged survey; `dq_flags` = the distinct check IDs among them. Weekly
+  `flagged_value_count` sums the week's days.
+- Weekly snapshots: `gold/gold_weekly_participant/study_week=<w>/snapshot_version=<v>/part.parquet`,
+  never deleted. A frozen week gets a new version only when its content (all columns except
+  `snapshot_version`, `frozen_at`, `run_id`) differs from the latest version.
+- Chronotype comparison: per participant mean first, then per cohort; `sd_*` = sample standard
+  deviation, `iqr_*` = p75 − p25; exclusions per metric: low-coverage days (steps metrics: steps
+  coverage; `resting_hr`: heart-rate coverage), `steps_per_hour` participants for `resting_hr` (PF-04),
+  NULL chronotype. `n_participants_excluded` counts enrolled participants that contribute nothing to
+  the metric.
+- Every gold table carries `run_id` (D-011 conventions).
+- Computed DOUBLEs in gold (means, standard deviations, coverage, cohort statistics) are rounded to
+  `GOLD_DECIMALS` = 6: parallel aggregation can change the last bits of a mean between runs, which
+  made an unchanged week look changed (found by the weekly re-run check) and would break the
+  identical-checksum idempotency test (OUT-05).
+- `frozen_at` is the run's start time (UTC), not the wall clock at write time.
+- `pipeline run` writes the DQ report even when stage 4 or 5 fails unexpectedly (status `failed`, with
+  the error), as D-002 requires.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

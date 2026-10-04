@@ -194,3 +194,23 @@ MIN_DAY_COVERAGE = 0.80  # T-09, STP-10 / HR-12
 STEPS_DURING_SLEEP_MAX = (
     2.0  # T-10, XS-02: mean steps per minute over non-awake minutes
 )
+
+# --- Gold (D-005, D-011, D-021) --------------------------------------------------------
+
+GOLD_LAYER = "gold"
+ACTIVE_MINUTE_STEPS_THRESHOLD = 19  # T-12: active minute = steps > 19
+STUDY_WEEK_DAYS = 7  # A-11: study week 1 = days 1-7 from STUDY_START
+# Computed DOUBLEs are rounded so that re-runs publish identical values: parallel aggregation can
+# change the last bits of a mean or standard deviation (found by the weekly snapshot check).
+GOLD_DECIMALS = 6
+GOLD_METRICS = (  # A-13, D-011: weekly and cohort metrics, in column order
+    "steps_total",
+    "active_minutes",
+    "resting_hr",
+    "total_sleep_min",
+    "sleep_efficiency_pct",
+    "deep_sleep_pct",
+    "sleep_midpoint_min",
+    "readiness_score",
+    "fatigue_score",
+)

@@ -8,8 +8,8 @@ Implemented:
   bronze                stage 2: load the current raw copies into bronze (D-013)
   dq                    stage 3: data-quality checks and cleaning (D-014); exit 1 on ERROR
   run (--run-date D | --full-refresh) [--until STAGE] [--source S]
-                        stages 1-4 in one run with one DQ report (D-009 order; gold and
-                        publish pending). --start / --end backfill: pending (A-18).
+                        stages 1-5 in one run with one DQ report (D-009 order; output
+                        invariants and publish pending). --start / --end backfill: pending (A-18).
 """
 
 import argparse
@@ -45,9 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     p_bronze.add_argument("--lake", type=Path, default=LAKE_DIR)
     p_dq = sub.add_parser("dq", help="stage 3: data-quality checks and cleaning")
     p_dq.add_argument("--lake", type=Path, default=LAKE_DIR)
-    p_run = sub.add_parser(
-        "run", help="run stages 1-4 in one run (gold, publish: pending)"
-    )
+    p_run = sub.add_parser("run", help="run stages 1-5 in one run (publish: pending)")
     p_run.add_argument("--source", default=str(SOURCE_DIR))
     p_run.add_argument("--lake", type=Path, default=LAKE_DIR)
     window = p_run.add_mutually_exclusive_group(required=True)
