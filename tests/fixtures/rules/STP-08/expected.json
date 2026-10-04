@@ -1,0 +1,11 @@
+{
+  "results": {
+    "STP-08/steps": {
+      "violations": 1,
+      "rows_quarantined": 1
+    }
+  },
+  "quarantine": {
+    "STP-08": 1
+  }
+}

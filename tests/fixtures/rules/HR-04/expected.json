@@ -1,0 +1,16 @@
+{
+  "results": {
+    "HR-04/heart_rate": {
+      "violations": 1
+    },
+    "HR-07/heart_rate": {
+      "violations": 1,
+      "rows_changed": 1
+    }
+  },
+  "heart_rate": {
+    "P001/2026-01-08 00:01:00": {
+      "heart_rate_bpm": 70
+    }
+  }
+}

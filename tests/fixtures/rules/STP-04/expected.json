@@ -1,0 +1,22 @@
+{
+  "results": {
+    "STP-04/steps": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "steps": {
+    "P001/2026-01-08 00:01:00": {
+      "steps": 10
+    },
+    "P001/2026-01-08 00:02:00": {
+      "steps": 7,
+      "dq_flags": [
+        "STP-04"
+      ]
+    }
+  },
+  "row_counts": {
+    "steps": 5
+  }
+}

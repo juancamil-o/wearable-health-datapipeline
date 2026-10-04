@@ -1,0 +1,19 @@
+{
+  "results": {
+    "HR-11/heart_rate": {
+      "violations": 30,
+      "rows_quarantined": 30
+    }
+  },
+  "quarantine": {
+    "HR-11": 30
+  },
+  "heart_rate": {
+    "P001/2026-01-08 00:50:00": {
+      "heart_rate_bpm": 80
+    }
+  },
+  "row_counts": {
+    "heart_rate": 52
+  }
+}

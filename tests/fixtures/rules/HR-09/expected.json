@@ -1,0 +1,15 @@
+{
+  "results": {
+    "HR-09/heart_rate": {
+      "violations": 1
+    }
+  },
+  "heart_rate": {
+    "P001/2026-01-08 00:01:00": {
+      "heart_rate_bpm": 35,
+      "dq_flags": [
+        "HR-09"
+      ]
+    }
+  }
+}

@@ -17,12 +17,19 @@ from pipeline.config import BRONZE_CONTRACT, BRONZE_LINEAGE
 from pipeline.dq.context import DQContext
 from pipeline.dq.dimensions import dimension_checks
 from pipeline.dq.files import file_checks
+from pipeline.dq.minute import minute_checks
 from pipeline.dq.sleep import sleep_checks
 from pipeline.dq.survey import survey_checks
 from pipeline.runtime import Run
 
 # Cleaning steps, in execution order: callables taking the DQContext. Parts 3c-3f add theirs.
-STEPS: list = [file_checks, dimension_checks, survey_checks, sleep_checks]
+STEPS: list = [
+    file_checks,
+    dimension_checks,
+    survey_checks,
+    sleep_checks,
+    minute_checks,
+]
 
 
 def load_bronze(ctx: DQContext) -> list[str]:

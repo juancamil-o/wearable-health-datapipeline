@@ -1,0 +1,11 @@
+{
+  "results": {
+    "HR-08/heart_rate": {
+      "violations": 3,
+      "rows_quarantined": 3
+    }
+  },
+  "quarantine": {
+    "HR-08": 3
+  }
+}

@@ -720,6 +720,27 @@ PF-05..PF-07, T-05.
 
 ---
 
+## D-019 — Stage 3f: minute data (implementation record)
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** implementation of part 3f; rules from D-003 M-01, M-02, M-04, G-03 and D-010 PF-02,
+PF-08, PF-09, T-06..T-08.
+
+### Implementation details (proposed during implementation; not asked separately)
+- Order per source: folder (STP-01 / HR-01) → parse (STP-02 / HR-02) → Z / offset conversion
+  (STP-03 / HR-03) → repeated day block (STP-12 / HR-13, file order, after conversion) → window
+  (STP-05 / HR-06) → PF-09 (STP-04 / HR-05) → HR-04 count → G-03 (STP-06 / HR-07) → STP-11 ÷ 60 →
+  ranges (STP-07 / STP-08 / STP-09; HR-08 / HR-09 / HR-10) → stuck sensor (HR-11).
+- STP-07 and HR-08 include the integer cast, so FS-06 is not recorded separately for minute data.
+- HR-11: a run is identical values over consecutive minutes; a missing minute ends the run.
+  `metric_value` = number of participant-days with a stuck run.
+- Rows removed by cleaning (PF-09 drops and G-03 duplicates) are kept per source in
+  `DQContext.removed` and written to the report as `rows_removed_by_cleaning` (the "removed" term of
+  OUT-04).
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

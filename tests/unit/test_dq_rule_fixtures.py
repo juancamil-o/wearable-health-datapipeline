@@ -34,6 +34,8 @@ ENTITIES = {  # expected.json key → (work table, key columns)
     "surveys": ("c_wellness_survey", ["participant_id", "date"]),
     "sleep_sessions": ("c_sleep_session", ["participant_id", "date"]),
     "sleep_stages": ("c_sleep_stage", ["participant_id", "date", "stage_seq"]),
+    "steps": ("c_steps", ["participant_id", "ts_local"]),
+    "heart_rate": ("c_heart_rate", ["participant_id", "ts_local"]),
 }
 # Report-only coverage checks the tiny base dataset violates by construction: it has 3
 # participants and 1 day of data, not 50 participants and 28 days.

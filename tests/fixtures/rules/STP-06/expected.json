@@ -1,0 +1,13 @@
+{
+  "results": {
+    "STP-06/steps": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "steps": {
+    "P001/2026-01-08 00:02:00": {
+      "steps": 9
+    }
+  }
+}

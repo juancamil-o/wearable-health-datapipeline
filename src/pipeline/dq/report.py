@@ -48,7 +48,9 @@ def _rows(results) -> list[dict]:
     return rows
 
 
-def write_report(directory: Path, run, status: str, results, quarantined) -> None:
+def write_report(
+    directory: Path, run, status: str, results, quarantined, removed=None
+) -> None:
     directory.mkdir(parents=True, exist_ok=True)
     rows = _rows(results)
     run_rows = [r for r in rows if r["status"] == "run"]
@@ -67,6 +69,7 @@ def write_report(directory: Path, run, status: str, results, quarantined) -> Non
         "report_written_at": datetime.now(UTC).isoformat(),
         "status": status,
         "summary": summary,
+        "rows_removed_by_cleaning": removed or {},
         "quarantine_by_check": [
             {"source": s, "check_id": c, "rows": n} for s, c, n in quarantined
         ],

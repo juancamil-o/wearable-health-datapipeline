@@ -1,0 +1,15 @@
+{
+  "results": {
+    "STP-09/steps": {
+      "violations": 1
+    }
+  },
+  "steps": {
+    "P001/2026-01-08 00:01:00": {
+      "steps": 45,
+      "dq_flags": [
+        "STP-09"
+      ]
+    }
+  }
+}

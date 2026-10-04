@@ -67,7 +67,7 @@ def survey_checks(ctx: DQContext) -> None:
     ctx.rebuild(t, "* REPLACE (date::DATE AS date)")
 
     # SUR-03 — one survey per participant and day (G-03).
-    groups, _, removed = ctx.dedupe_last(t, ["participant_id", "date"], COLUMNS)
+    groups, _, removed = ctx.dedupe_last(t, ["participant_id", "date"], COLUMNS, SRC)
     ctx.record(
         "SUR-03", SRC, rows_checked=n2 - q2, violations=groups, rows_changed=removed
     )

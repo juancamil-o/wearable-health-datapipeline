@@ -86,7 +86,9 @@ def participants(ctx: DQContext) -> None:
     )
 
     # PAR-02 — one row per participant: exact copies dropped, conflicts → last wins (G-03).
-    groups, _, removed = ctx.dedupe_last(t, ["participant_id"], PARTICIPANT_COLUMNS)
+    groups, _, removed = ctx.dedupe_last(
+        t, ["participant_id"], PARTICIPANT_COLUMNS, src
+    )
     ctx.record("PAR-02", src, rows_checked=n, violations=groups, rows_changed=removed)
 
     # FS-06 — integer columns (dimension: NULL + flag).
@@ -166,8 +168,8 @@ def devices(ctx: DQContext) -> None:
     n = _count(ctx, f"SELECT count(*) FROM {t}")
 
     # DEV-04 — device_id unique, then participant_id unique (G-03 on each key).
-    g1, _, r1 = ctx.dedupe_last(t, ["device_id"], DEVICE_COLUMNS)
-    g2, _, r2 = ctx.dedupe_last(t, ["participant_id"], DEVICE_COLUMNS)
+    g1, _, r1 = ctx.dedupe_last(t, ["device_id"], DEVICE_COLUMNS, src)
+    g2, _, r2 = ctx.dedupe_last(t, ["participant_id"], DEVICE_COLUMNS, src)
     ctx.record("DEV-04", src, rows_checked=n, violations=g1 + g2, rows_changed=r1 + r2)
 
     # DEV-06 — wear site in allowed values.

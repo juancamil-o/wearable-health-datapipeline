@@ -79,6 +79,9 @@ class DQContext:
         cols = ", ".join(f"{c} {t}" for c, t in QUARANTINE_COLUMNS.items())
         self.con.execute(f"CREATE TABLE IF NOT EXISTS dq_quarantine ({cols})")
         self.results: list[Result] = []
+        # Rows removed by cleaning (exact / superseded duplicates, PF-09), per source:
+        # the "removed by cleaning" term of the OUT-04 reconciliation.
+        self.removed: dict[str, int] = {}
 
     # --- bookkeeping -----------------------------------------------------------------
 
@@ -198,8 +201,11 @@ class DQContext:
         self.con.execute(f"DROP TABLE {table}")
         self.con.execute(f"ALTER TABLE {table}__rebuild RENAME TO {table}")
 
+    def note_removed(self, source: str, n: int) -> None:
+        self.removed[source] = self.removed.get(source, 0) + int(n)
+
     def dedupe_last(
-        self, table: str, key: list[str], columns: list[str]
+        self, table: str, key: list[str], columns: list[str], source: str
     ) -> tuple[int, int, int]:
         """G-03 / P-02 on `table`: per `key`, keep the last occurrence in source-file order
         (highest `source_position`, then `source_file`). Rows with a NULL key are left alone.
@@ -222,6 +228,7 @@ class DQContext:
                     WHERE {" AND ".join(f'"{c}" IS NOT NULL' for c in key)})
                 WHERE rn > 1)""")
         after = self.con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        self.note_removed(source, before - after)
         return groups, conflicting, before - after
 
     # --- XS-05 -------------------------------------------------------------------------
@@ -278,7 +285,9 @@ class DQContext:
             "SELECT source, check_id, count(*) FROM dq_quarantine GROUP BY ALL "
             "ORDER BY ALL"
         ).fetchall()
-        write_report(report_dir, self.run, status, self.results, quarantined)
+        write_report(
+            report_dir, self.run, status, self.results, quarantined, self.removed
+        )
         self.log.info(
             "dq finished",
             fields={

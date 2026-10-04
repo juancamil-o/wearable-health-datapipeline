@@ -144,7 +144,9 @@ def sleep_checks(ctx: DQContext) -> None:
     )
 
     # SLP-04 — one session per participant and wake-up date (G-03).
-    groups, _, removed = ctx.dedupe_last(t, ["participant_id", "date"], SESSION_COLUMNS)
+    groups, _, removed = ctx.dedupe_last(
+        t, ["participant_id", "date"], SESSION_COLUMNS, SRC
+    )
     ctx.record(
         "SLP-04", SRC, rows_checked=left - q6, violations=groups, rows_changed=removed
     )
