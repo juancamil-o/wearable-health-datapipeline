@@ -1,6 +1,6 @@
 # `src/pipeline/` — the pipeline
 
-Run order (DECISIONS.md D-009). Stages 1–6 and the output invariants are implemented (`run.py` orchestrates them); range backfill (A-18) is pending.
+Run order (DECISIONS.md D-009). Stages 1–6, the output invariants and range backfill are implemented (`run.py` orchestrates them).
 
 | # | Package | Does | Decisions |
 |---|---|---|---|

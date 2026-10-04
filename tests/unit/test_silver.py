@@ -6,8 +6,9 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from pipeline.cli import main
 from pipeline.ingest.sources import LocalSource
-from pipeline.lake.catalog import Catalog
+from pipeline.lake.catalog import Catalog, read_manifest
 from pipeline.run import run_pipeline
 from pipeline.runtime import Run
 from pipeline.silver.build import SILVER_TABLES, run_window
@@ -145,6 +146,19 @@ def test_run_window_full_refresh_and_daily_lookback():
         run_window(None, False)
 
 
+def test_backfill_window_is_exactly_the_range_clipped_to_the_study():
+    # D-023 BF-02: no lookback before the start
+    assert run_window(None, False, (date(2026, 1, 20), date(2026, 1, 22))) == [
+        date(2026, 1, d) for d in (20, 21, 22)
+    ]
+    assert run_window(None, False, (date(2026, 1, 1), date(2026, 1, 9))) == [
+        date(2026, 1, 8),
+        date(2026, 1, 9),
+    ]
+    with pytest.raises(ValueError):
+        run_window(None, False, (date(2026, 1, 22), date(2026, 1, 20)))
+
+
 def test_catalog_staged_partitions_override_published(tmp_path):
     lake = tmp_path / "lake"
     lake.mkdir()
@@ -253,6 +267,20 @@ def test_xs02_flags_sessions_with_steps_during_sleep(tmp_path):
     assert "XS-02" in flags
 
 
+def test_backfill_writes_its_range_in_one_published_run(tmp_path):
+    lake, run = _lake(
+        tmp_path,
+        run_date=None,
+        full_refresh=False,
+        backfill=(date(2026, 1, 10), date(2026, 1, 12)),
+    )
+    days = sorted(
+        p.name for p in (lake / "silver" / "silver_steps").glob("study_date=*")
+    )
+    assert days == [f"study_date=2026-01-{d}" for d in (10, 11, 12)]
+    assert read_manifest(lake)["run_id"] == run.run_id
+
+
 def test_daily_run_writes_only_its_window(tmp_path):
     lake, _ = _lake(tmp_path, run_date=date(2026, 1, 20), full_refresh=False)
     days = sorted(
@@ -262,3 +290,10 @@ def test_daily_run_writes_only_its_window(tmp_path):
     assert (
         len(list((lake / "silver" / "silver_participants").rglob("part.parquet"))) == 1
     )
+
+
+def test_cli_requires_start_and_end_together():
+    with pytest.raises(SystemExit):
+        main(["run", "--start", "2026-01-10"])
+    with pytest.raises(SystemExit):
+        main(["run", "--start", "2026-01-10", "--run-date", "2026-01-11"])

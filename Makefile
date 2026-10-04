@@ -42,10 +42,11 @@ bronze:
 dq:
 	$(PIPELINE) dq
 
-# Stages 1-5 in one run (output invariants and publish pending). RUN_DATE=YYYY-MM-DD for a daily run
-# (D and LOOKBACK_DAYS before it); without it, a full refresh (D-006 A-17, D-014 DQ-02).
+# Stages 1-6 in one run. RUN_DATE=YYYY-MM-DD for a daily run (D and LOOKBACK_DAYS before it);
+# START=... END=... for a range backfill (exactly START..END, D-023); otherwise a full refresh
+# (D-006 A-17, A-18, D-014 DQ-02).
 run:
-	$(PIPELINE) run $(if $(RUN_DATE),--run-date $(RUN_DATE),--full-refresh) $(if $(SOURCE),--source $(SOURCE))
+	$(PIPELINE) run $(if $(RUN_DATE),--run-date $(RUN_DATE),$(if $(START),--start $(START) --end $(END),--full-refresh)) $(if $(SOURCE),--source $(SOURCE))
 
 test:  # D-007 A-28
 	$(UV) pytest

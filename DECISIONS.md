@@ -852,6 +852,26 @@ publish model from D-006 A-20, work area from D-014 DQ-01, retention from D-010 
 
 ---
 
+## D-023 — Range backfill (A-18)
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** questions asked before implementing the `--start` / `--end` backfill of D-006 A-18 (no form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| BF-01 | How a backfill runs | One run: one `run_id`, one DQ report and one atomic publish rewrite the partitions of the range; either the whole range is published or nothing. Cleaning already processes all of bronze (D-014 DQ-02), so only the partitions written change. | One daily run per date in the range (one report and publish per day; a failure halfway leaves half the range published). |
+| BF-02 | Lookback | None: a backfill rewrites exactly `start..end`, clipped to the study days. `LOOKBACK_DAYS` belongs to the automatic daily run (late data). | `start − LOOKBACK_DAYS .. end`, like the daily run. |
+| BF-03 | Clock for freezing weekly snapshots (GD-03) | The current UTC date, as for a full refresh: a backfill runs over past data. A frozen week whose content the backfill changed gets a new version (A-08a). | The end date `E` (only weeks with last day + `LOOKBACK_DAYS` ≤ E would be frozen). |
+
+### Implementation details (proposed during implementation; not asked separately)
+- `pipeline run --start S --end E` (`make run START=S END=E`); `--start` is exclusive with
+  `--run-date` and `--full-refresh`, and `--start` / `--end` must be given together. `start > end` is
+  an error; a range outside the study writes no fact partitions (dimensions are still rewritten).
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

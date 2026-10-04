@@ -95,11 +95,21 @@ def study_days() -> list[date]:
     return [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
 
-def run_window(run_date: date | None, full_refresh: bool) -> list[date]:
-    """Partitions a run rewrites (A-17, A-18, D-014 DQ-02)."""
+def run_window(
+    run_date: date | None,
+    full_refresh: bool,
+    backfill: tuple[date, date] | None = None,
+) -> list[date]:
+    """Partitions a run rewrites (A-17, A-18, D-014 DQ-02, D-023 BF-02): every study day, the
+    run date and the LOOKBACK_DAYS before it, or exactly the backfill range (no lookback)."""
     days = study_days()
     if full_refresh:
         return days
+    if backfill is not None:
+        start, end = backfill
+        if start > end:
+            raise ValueError(f"backfill start {start} is after end {end}")
+        return [d for d in days if start <= d <= end]
     if run_date is None:
         raise ValueError("a run needs --run-date or --full-refresh")
     window = {run_date - timedelta(days=i) for i in range(LOOKBACK_DAYS + 1)}

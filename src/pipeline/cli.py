@@ -7,10 +7,10 @@ Implemented:
                         S is a local directory (default data/raw/) or an s3:// URI
   bronze                stage 2: load the current raw copies into bronze (D-013)
   dq                    stage 3: data-quality checks and cleaning (D-014); exit 1 on ERROR
-  run (--run-date D | --full-refresh) [--until STAGE] [--source S]
+  run (--run-date D | --full-refresh | --start S --end E) [--until STAGE] [--source S]
                         stages 1-6 in one run with one DQ report (D-009 order:
                         ingest … gold, output invariants, publish).
-                        --start / --end backfill: pending (A-18).
+                        --start / --end: range backfill of exactly S..E in one run (D-023).
   rollback RUN_ID       make the manifest published by RUN_ID current again (D-006 A-20)
 """
 
@@ -54,6 +54,8 @@ def main(argv: list[str] | None = None) -> int:
     window = p_run.add_mutually_exclusive_group(required=True)
     window.add_argument("--run-date", type=date.fromisoformat)
     window.add_argument("--full-refresh", action="store_true")
+    window.add_argument("--start", type=date.fromisoformat)
+    p_run.add_argument("--end", type=date.fromisoformat)
     p_run.add_argument("--until", choices=STAGES, default=STAGES[-1])
     p_rollback = sub.add_parser(
         "rollback", help="restore a previously published manifest"
@@ -61,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rollback.add_argument("run_id")
     p_rollback.add_argument("--lake", type=Path, default=LAKE_DIR)
     args = parser.parse_args(argv)
+    if args.command == "run" and (args.start is None) != (args.end is None):
+        parser.error("--start and --end go together")
 
     run = Run()
     log = get_logger(f"pipeline.{args.command}", run)
@@ -85,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
                 log,
                 run_date=args.run_date,
                 full_refresh=args.full_refresh,
+                backfill=(args.start, args.end) if args.start else None,
                 until=args.until,
             )
         except DQError as e:
