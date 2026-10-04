@@ -6,6 +6,7 @@ Implemented:
   ingest [--source S]   stage 1: copy the source into the raw layer (D-006 A-16, D-012);
                         S is a local directory (default data/raw/) or an s3:// URI
   bronze                stage 2: load the current raw copies into bronze (D-013)
+  dq                    stage 3: data-quality checks and cleaning (D-014); exit 1 on ERROR
 Planned (D-006 A-17, A-18): `run` with --run-date / --full-refresh / --start --end, running
 stages 1-6 in the order of DECISIONS.md D-009.
 """
@@ -16,6 +17,8 @@ from pathlib import Path
 
 from pipeline.bronze.load import run_bronze
 from pipeline.config import LAKE_DIR, RAW_MANIFEST_PATH, SOURCE_DIR, SOURCE_S3_URI
+from pipeline.dq.context import DQError
+from pipeline.dq.stage import run_dq
 from pipeline.ingest.fetch import fetch
 from pipeline.ingest.raw import ingest
 from pipeline.ingest.sources import S3PublicSource, make_source
@@ -37,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     p_ingest.add_argument("--lake", type=Path, default=LAKE_DIR)
     p_bronze = sub.add_parser("bronze", help="stage 2: load raw copies into bronze")
     p_bronze.add_argument("--lake", type=Path, default=LAKE_DIR)
+    p_dq = sub.add_parser("dq", help="stage 3: data-quality checks and cleaning")
+    p_dq.add_argument("--lake", type=Path, default=LAKE_DIR)
     sub.add_parser("run", help="run the whole pipeline (not implemented yet)")
     args = parser.parse_args(argv)
 
@@ -48,6 +53,12 @@ def main(argv: list[str] | None = None) -> int:
         ingest(make_source(args.source), args.lake, run, log)
     elif args.command == "bronze":
         run_bronze(args.lake, run, log)
+    elif args.command == "dq":
+        try:
+            run_dq(args.lake, run, log)
+        except DQError as e:
+            log.error("run failed: nothing is published", fields={"reason": str(e)})
+            return 1
     else:
         log.error("not implemented yet; see DECISIONS.md D-009 for the stage order")
         return 1

@@ -112,3 +112,9 @@ BRONZE_LINEAGE = {
     "run_id": "VARCHAR",
 }
 MAX_JSON_FILE_BYTES = 1 << 28  # DuckDB reads each JSON file as one value
+
+# --- Data quality (D-002, D-014) -------------------------------------------------------
+
+DQ_LAYER = "dq"
+WORK_SUBDIR = "_work"  # per-run DuckDB work area (D-014 DQ-01)
+QUARANTINE_RATE_MAX = 0.05  # XS-05 escalation threshold (D-010 T-11)

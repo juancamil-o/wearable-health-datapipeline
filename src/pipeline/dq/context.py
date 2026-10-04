@@ -1,0 +1,270 @@
+"""
+Data-quality context of one run (DECISIONS.md D-002, D-004 A-07, D-006 A-21, D-014).
+
+`DQContext` owns the run's work database (`data/lake/_work/run_id=<id>.duckdb`, DQ-01) and the
+check bookkeeping every cleaning module uses:
+  - `record(...)`      one `dq_results` row per check and source (0 violations recorded too);
+  - `quarantine(...)`  move rows out of a work table into `dq_quarantine`, with the bronze record
+                       as `raw_record` (joined back through `source_file` + `source_position`);
+  - `flag(...)`        append a check ID to the `dq_flags` list of matching rows;
+  - `escalate_quarantine_rates()`  XS-05: a source file whose quarantine rate exceeds
+                       `QUARANTINE_RATE_MAX` escalates to ERROR (D-002 rule 2);
+  - `finalize()`       write dq_results, dq_quarantine and the report; raise `DQError` if any ERROR
+                       check has violations — after writing, so the report exists (D-002).
+"""
+
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+import duckdb
+
+from pipeline.config import DQ_LAYER, QUARANTINE_RATE_MAX, WORK_SUBDIR
+from pipeline.dq.catalog import check
+from pipeline.dq.report import write_report
+from pipeline.runtime import Run
+
+QUARANTINE_COLUMNS = {  # D-011 dq_quarantine
+    "source": "VARCHAR",
+    "source_file": "VARCHAR",
+    "source_position": "INTEGER",
+    "check_id": "VARCHAR",
+    "reason": "VARCHAR",
+    "raw_record": "VARCHAR",
+    "run_id": "VARCHAR",
+    "quarantined_at": "TIMESTAMP",
+}
+RESULT_COLUMNS = {  # D-011 dq_results
+    "run_id": "VARCHAR",
+    "run_started_at": "TIMESTAMP",
+    "check_id": "VARCHAR",
+    "source": "VARCHAR",
+    "severity": "VARCHAR",
+    "report_only": "BOOLEAN",
+    "rows_checked": "BIGINT",
+    "violations": "BIGINT",
+    "rows_changed": "BIGINT",
+    "rows_quarantined": "BIGINT",
+    "metric_value": "DOUBLE",
+    "escalated": "BOOLEAN",
+}
+
+
+class DQError(Exception):
+    """At least one ERROR check had violations: the run fails and publishes nothing."""
+
+
+@dataclass
+class Result:
+    check_id: str
+    source: str
+    rows_checked: int
+    violations: int
+    rows_changed: int = 0
+    rows_quarantined: int = 0
+    metric_value: float | None = None
+    escalated: bool = False
+
+
+def work_db_path(lake: Path, run: Run) -> Path:
+    return Path(lake) / WORK_SUBDIR / f"run_id={run.run_id}.duckdb"
+
+
+class DQContext:
+    def __init__(self, lake: Path, run: Run, log):
+        self.lake, self.run, self.log = Path(lake), run, log
+        path = work_db_path(self.lake, run)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.con = duckdb.connect(str(path))
+        cols = ", ".join(f"{c} {t}" for c, t in QUARANTINE_COLUMNS.items())
+        self.con.execute(f"CREATE TABLE IF NOT EXISTS dq_quarantine ({cols})")
+        self.results: list[Result] = []
+
+    # --- bookkeeping -----------------------------------------------------------------
+
+    def record(
+        self,
+        check_id: str,
+        source: str,
+        *,
+        rows_checked: int,
+        violations: int,
+        rows_changed: int = 0,
+        rows_quarantined: int = 0,
+        metric_value: float | None = None,
+        escalated: bool = False,
+    ) -> Result:
+        c = check(check_id)
+        if c.stage == "test":
+            raise ValueError(f"{check_id} is a CI test, not a runtime check")
+        result = Result(
+            check_id,
+            source,
+            int(rows_checked),
+            int(violations),
+            int(rows_changed),
+            int(rows_quarantined),
+            metric_value,
+            escalated,
+        )
+        self.results.append(result)
+        if violations:
+            self.log.info(
+                "check violations",
+                fields={
+                    "check_id": check_id,
+                    "source": source,
+                    "violations": int(violations),
+                    "rows_changed": int(rows_changed),
+                    "rows_quarantined": int(rows_quarantined),
+                },
+            )
+        return result
+
+    def quarantine(
+        self,
+        check_id: str,
+        source: str,
+        table: str,
+        where: str,
+        bronze_table: str,
+        reason: str,
+    ) -> int:
+        """Move the rows of work table `table` matching SQL `where` to dq_quarantine.
+        `bronze_table` (in the work db) provides `raw_record` for each moved row."""
+        moved = self.con.execute(
+            f"SELECT count(*) FROM {table} WHERE {where}"
+        ).fetchone()[0]
+        if not moved:
+            return 0
+        self.con.execute(
+            f"""
+            INSERT INTO dq_quarantine
+            SELECT ?, t.source_file, t.source_position, ?, ?,
+                   to_json(b)::VARCHAR, ?, ?::TIMESTAMP
+            FROM (SELECT source_file, source_position FROM {table} WHERE {where}) t
+            LEFT JOIN {bronze_table} b USING (source_file, source_position)
+            """,
+            [source, check_id, reason, self.run.run_id, _now()],
+        )
+        self.con.execute(f"DELETE FROM {table} WHERE {where}")
+        return moved
+
+    def flag(self, table: str, where: str, check_id: str) -> int:
+        """Append `check_id` to `dq_flags` of the rows matching `where`; return the count."""
+        check(check_id)
+        n = self.con.execute(f"SELECT count(*) FROM {table} WHERE {where}").fetchone()[
+            0
+        ]
+        if n:
+            self.con.execute(
+                f"UPDATE {table} SET dq_flags = list_append(dq_flags, ?) WHERE {where}",
+                [check_id],
+            )
+        return n
+
+    # --- XS-05 -------------------------------------------------------------------------
+
+    def escalate_quarantine_rates(self, bronze_tables: list[str]) -> Result:
+        """XS-05 per source file: quarantined rows ÷ bronze rows of that file."""
+        union = " UNION ALL ".join(
+            f"SELECT source_file, count(*) AS n FROM {t} GROUP BY 1"
+            for t in bronze_tables
+        )
+        rows = self.con.execute(f"""
+            WITH files AS ({union}),
+                 q AS (SELECT source_file, count(*) AS n FROM dq_quarantine GROUP BY 1)
+            SELECT f.source_file, f.n, coalesce(q.n, 0)
+            FROM files f LEFT JOIN q USING (source_file)""").fetchall()
+        over = [(f, nq / n) for f, n, nq in rows if n and nq / n > QUARANTINE_RATE_MAX]
+        worst = max((nq / n for _, n, nq in rows if n), default=0.0)
+        for source_file, rate in over:
+            self.log.error(
+                "quarantine rate escalated to ERROR",
+                fields={"source_file": source_file, "rate": rate},
+            )
+        return self.record(
+            "XS-05",
+            "cross_source",
+            rows_checked=len(rows),
+            violations=len(over),
+            metric_value=worst,
+            escalated=bool(over),
+        )
+
+    # --- finalize ----------------------------------------------------------------------
+
+    def errors(self) -> list[Result]:
+        return [
+            r
+            for r in self.results
+            if r.violations and check(r.check_id).severity == "ERROR"
+        ]
+
+    def finalize(self) -> Path:
+        """Write dq_results, dq_quarantine and the report; raise DQError on ERROR."""
+        status = "failed" if self.errors() else "succeeded"
+        dq = self.lake / DQ_LAYER
+        self._write_results(dq / "dq_results" / f"run_id={self.run.run_id}.parquet")
+        _copy_to_parquet(
+            self.con,
+            "SELECT * FROM dq_quarantine ORDER BY source, "
+            "source_file, source_position, check_id",
+            dq / "dq_quarantine" / f"run_id={self.run.run_id}.parquet",
+        )
+        report_dir = dq / "reports" / f"run_id={self.run.run_id}"
+        quarantined = self.con.execute(
+            "SELECT source, check_id, count(*) FROM dq_quarantine GROUP BY ALL "
+            "ORDER BY ALL"
+        ).fetchall()
+        write_report(report_dir, self.run, status, self.results, quarantined)
+        self.log.info(
+            "dq finished",
+            fields={
+                "status": status,
+                "checks_recorded": len(self.results),
+                "report": str(report_dir),
+            },
+        )
+        if status == "failed":
+            ids = sorted({r.check_id for r in self.errors()})
+            raise DQError(f"ERROR checks with violations: {', '.join(ids)}")
+        return report_dir
+
+    def _write_results(self, path: Path) -> None:
+        con = duckdb.connect()
+        cols = ", ".join(f"{c} {t}" for c, t in RESULT_COLUMNS.items())
+        con.execute(f"CREATE TABLE r ({cols})")
+        started = self.run.started_at.replace(tzinfo=None)
+        con.executemany(
+            f"INSERT INTO r VALUES ({', '.join('?' * len(RESULT_COLUMNS))})",
+            [
+                [
+                    self.run.run_id,
+                    started,
+                    r.check_id,
+                    r.source,
+                    check(r.check_id).severity,
+                    check(r.check_id).report_only,
+                    r.rows_checked,
+                    r.violations,
+                    r.rows_changed,
+                    r.rows_quarantined,
+                    r.metric_value,
+                    r.escalated,
+                ]
+                for r in self.results
+            ],
+        )
+        _copy_to_parquet(con, "SELECT * FROM r ORDER BY check_id, source", path)
+
+
+def _now() -> datetime:
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+def _copy_to_parquet(con, select: str, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".part")
+    con.execute(f"COPY ({select}) TO '{tmp}' (FORMAT parquet)")
+    tmp.rename(path)

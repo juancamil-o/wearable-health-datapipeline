@@ -1,7 +1,7 @@
 UV        := uv run --frozen
 PROFILING := analysis/0_profiling/scripts
 
-.PHONY: setup manifest profile fetch-data ingest bronze run test lint
+.PHONY: setup manifest profile fetch-data ingest bronze dq run test lint
 
 # --- Environment ----------------------------------------------------------------
 
@@ -38,8 +38,12 @@ ingest:
 bronze:
 	$(PIPELINE) bronze
 
-run:  # D-007 A-26; stages 3-6 not implemented yet
-	@echo "run: not implemented yet (stages 1-2: 'make ingest bronze')"; exit 1
+# Stage 3: data-quality checks and cleaning; report under data/lake/dq/reports/ (D-014).
+dq:
+	$(PIPELINE) dq
+
+run:  # D-007 A-26; stages 4-6 not implemented yet
+	@echo "run: not implemented yet (stages 1-3: 'make ingest bronze dq')"; exit 1
 
 test:  # D-007 A-28
 	$(UV) pytest

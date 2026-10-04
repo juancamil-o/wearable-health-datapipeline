@@ -578,6 +578,34 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 
 ---
 
+## D-014 — Stage 3 (data quality): work area, run scope, check catalog
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** questions asked before implementing stage 3 (no form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| DQ-01 | Where cleaned data lives between stages 3 and 4 | A DuckDB database per run, `data/lake/_work/run_id=<run_id>.duckdb`: transactional and inspectable when a run fails; removed after a successful publish or by retention. It is a work area, not a published layer. | Parquet staging files under `data/lake/dq/staging/` (more files to manage); memory only (nothing to inspect after a failure). |
+| DQ-02 | What cleaning processes on each run (A-17) | All current bronze, every run, so rules that need whole-file context (G-03 duplicates across days, stuck runs over midnight, repeated day block) always see everything and the result does not depend on the run date. `--run-date D` only selects which silver / gold partitions are rewritten (D and the `LOOKBACK_DAYS` before it). At much larger scale the scope would have to be narrowed per file. | Cleaning only the rows of D ± lookback (cheaper, but context-dependent rules become windowed and results can depend on the run date). |
+| DQ-03 | How the code knows the checks | A Python catalog (`src/pipeline/dq/catalog.py`) declares every check of `Checks.md`; a unit test compares IDs and severities with `Checks.md` and fails on any divergence. | Parsing `Checks.md` at run time (the pipeline would depend on a Markdown table). |
+
+### Implementation details (proposed during implementation; not asked separately)
+- Outputs per run, immutable: `data/lake/dq/dq_results/run_id=<id>.parquet`,
+  `data/lake/dq/dq_quarantine/run_id=<id>.parquet` (D-011 columns), and the report
+  `data/lake/dq/reports/run_id=<id>/report.json` + `report.md` (A-21). Cumulative readers take the union.
+- The report is written at the end of every run, including a run that fails (D-002); a check with
+  severity ERROR and at least one violation makes the run exit non-zero, and nothing is published.
+- XS-05 is evaluated per source file once all input checks have run: quarantined rows of the file ÷
+  its bronze rows, against `QUARANTINE_RATE_MAX`.
+- `dq_quarantine.raw_record` is the bronze record (documented columns + `extra_fields`) as JSON; the
+  exact bytes are reachable through `source_file` + `source_position`.
+- Checks with no runtime meaning in the catalog (OUT-05, an idempotency test in CI) are declared but
+  never recorded in `dq_results`.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which
