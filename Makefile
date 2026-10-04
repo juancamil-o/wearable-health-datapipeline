@@ -1,7 +1,7 @@
 UV        := uv run --frozen
 PROFILING := analysis/0_profiling/scripts
 
-.PHONY: setup manifest profile fetch-data ingest run test lint
+.PHONY: setup manifest profile fetch-data ingest bronze run test lint
 
 # --- Environment ----------------------------------------------------------------
 
@@ -34,8 +34,12 @@ fetch-data:
 ingest:
 	$(PIPELINE) ingest $(if $(SOURCE),--source $(SOURCE))
 
-run:  # D-007 A-26; stages 2-6 not implemented yet
-	@echo "run: not implemented yet (stage 1 available as 'make ingest')"; exit 1
+# Stage 2: load the current raw copies into data/lake/bronze/ (D-013).
+bronze:
+	$(PIPELINE) bronze
+
+run:  # D-007 A-26; stages 3-6 not implemented yet
+	@echo "run: not implemented yet (stages 1-2: 'make ingest bronze')"; exit 1
 
 test:  # D-007 A-28
 	$(UV) pytest

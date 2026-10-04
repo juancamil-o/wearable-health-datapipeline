@@ -5,6 +5,7 @@ Implemented:
   fetch-data            download the public study bucket into data/raw/ (D-006 A-15a)
   ingest [--source S]   stage 1: copy the source into the raw layer (D-006 A-16, D-012);
                         S is a local directory (default data/raw/) or an s3:// URI
+  bronze                stage 2: load the current raw copies into bronze (D-013)
 Planned (D-006 A-17, A-18): `run` with --run-date / --full-refresh / --start --end, running
 stages 1-6 in the order of DECISIONS.md D-009.
 """
@@ -13,6 +14,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from pipeline.bronze.load import run_bronze
 from pipeline.config import LAKE_DIR, RAW_MANIFEST_PATH, SOURCE_DIR, SOURCE_S3_URI
 from pipeline.ingest.fetch import fetch
 from pipeline.ingest.raw import ingest
@@ -33,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_ingest.add_argument("--source", default=str(SOURCE_DIR))
     p_ingest.add_argument("--lake", type=Path, default=LAKE_DIR)
+    p_bronze = sub.add_parser("bronze", help="stage 2: load raw copies into bronze")
+    p_bronze.add_argument("--lake", type=Path, default=LAKE_DIR)
     sub.add_parser("run", help="run the whole pipeline (not implemented yet)")
     args = parser.parse_args(argv)
 
@@ -42,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
         fetch(S3PublicSource(args.source), args.dest, RAW_MANIFEST_PATH, log)
     elif args.command == "ingest":
         ingest(make_source(args.source), args.lake, run, log)
+    elif args.command == "bronze":
+        run_bronze(args.lake, run, log)
     else:
         log.error("not implemented yet; see DECISIONS.md D-009 for the stage order")
         return 1

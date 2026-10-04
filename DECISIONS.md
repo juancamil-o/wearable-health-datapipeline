@@ -543,6 +543,41 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 
 ---
 
+## D-013 — Stage 2 (bronze): partitioning, lineage, text form
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** questions asked before implementing stage 2 (no form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| BR-01 | Bronze partitioning and refresh | One partition per raw copy (source file version). A partition whose raw copy is unchanged is reused, not rebuilt, following ingest's MD5 skip; incremental and idempotent. Partitioning by `study_date` (A-19) starts in silver, where timestamps are converted. | Unpartitioned and fully rebuilt every run (simplest; does not scale to many files); `study_date` taken from the raw text (misplaces `Z` records near midnight and interprets dates in bronze). |
+| BR-02 | `source_file` in bronze | The raw copy path (e.g. `raw/ingest_date=…/run_id=…/wearable_events/P001/steps.json`): identifies the exact file version; with `source_position` it locates the original record. | The logical source key (shorter, but the version needs a join with `raw_ingestion_log`). |
+| BR-03 | Text form of JSON values | JSON is read with DuckDB; a number is stored in DuckDB's canonical text form (`1.50` → `1.5`, `1e3` → `1000.0`), which never changes its value. The exact bytes stay in the raw copy. Strings are stored unchanged. | Exact source spelling via a custom Python parser (slower, more own code). |
+
+### Implementation details (proposed during implementation; not asked separately)
+- The current bronze state is defined by the latest ingest run: its `raw_ingestion_log` rows give the
+  current raw copy of every source key. Only contract files are loaded (D-012 IG-03): `participants/participants.csv`, `health_summaries/device_metadata.csv`,
+  `health_summaries/wellness_survey.csv`, `wearable_events/<id>/{sleep,steps,heart_rate}.json`.
+- Partition path: `bronze/<table>/<raw path without the leading raw/>.parquet` (mirrors the raw
+  layout, so a raw copy maps to exactly one bronze file).
+- `ingested_at` is the time the raw copy was made (its `copied` row in `raw_ingestion_log`); `run_id`
+  is the run that built the bronze partition.
+- CSV: read with the Python `csv` module to keep line numbers (`source_position` = file line, header =
+  line 1). A UTF-8 BOM is removed from the header only, to identify column names. A documented
+  column missing from the header is NULL; an undocumented column goes into `extra_fields`; a row with
+  more fields than the header keeps the surplus in `extra_fields` under `_overflow`.
+- JSON: `source_position` = 0-based index in the top-level array. Undocumented keys go into
+  `extra_fields`; an array element that is not an object is kept whole in `extra_fields` under
+  `_value`. A JSON `null` and a missing key are both NULL.
+- A file that cannot be decoded or parsed fails the run with check FS-03 in the error message.
+- Bronze is read only through `bronze_relation()`, which disables hive partitioning: the partition
+  path keeps raw's `ingest_date=…/run_id=…` folders, and DuckDB would otherwise overwrite the `run_id`
+  column (run that built the partition) with the raw copy's run.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which
