@@ -48,13 +48,19 @@ def load_bronze(ctx: DQContext) -> list[str]:
     return tables
 
 
+def input_checks(ctx: DQContext) -> None:
+    """Stage 3 proper: load bronze, run every cleaning step, then XS-05."""
+    tables = load_bronze(ctx)
+    for step in STEPS:
+        step(ctx)
+    ctx.escalate_quarantine_rates(tables)
+
+
 def run_dq(lake: Path, run: Run, log) -> Path:
+    """Stage 3 on its own (`make dq`): input checks, then the report."""
     ctx = DQContext(lake, run, log)
     try:
-        tables = load_bronze(ctx)
-        for step in STEPS:
-            step(ctx)
-        ctx.escalate_quarantine_rates(tables)
+        input_checks(ctx)
         return ctx.finalize()
     finally:
         ctx.con.close()

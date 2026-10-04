@@ -1,0 +1,61 @@
+"""
+Pipeline run: stages in the order of DECISIONS.md D-009 R-03, one `run_id`, one DQ report.
+
+  1 ingest → 2 bronze → 3 dq input checks → 4 silver → (5 gold, output invariants, 6 publish:
+  not implemented yet)
+
+The run window comes from `--run-date D` (D and the LOOKBACK_DAYS before it) or
+`--full-refresh` (every study day) (D-006 A-17, A-18; D-014 DQ-02). If stage 3 has an ERROR
+violation, the run stops there: the report is written and nothing is published (D-002).
+"""
+
+from datetime import date
+from pathlib import Path
+
+from pipeline.bronze.load import run_bronze
+from pipeline.dq.context import DQContext
+from pipeline.dq.stage import input_checks
+from pipeline.ingest.raw import ingest
+from pipeline.lake.catalog import Catalog
+from pipeline.runtime import Run
+from pipeline.silver.build import build_silver, run_window
+
+STAGES = ("ingest", "bronze", "dq", "silver")
+
+
+def run_pipeline(
+    source,
+    lake: Path,
+    run: Run,
+    log,
+    *,
+    run_date: date | None,
+    full_refresh: bool,
+    until: str = "silver",
+) -> Path | None:
+    if until not in STAGES:
+        raise ValueError(f"--until must be one of {STAGES}")
+    dates = run_window(run_date, full_refresh)
+    log.info(
+        "run started",
+        fields={
+            "until": until,
+            "full_refresh": full_refresh,
+            "run_date": str(run_date) if run_date else None,
+            "partitions": len(dates),
+        },
+    )
+    ingest(source, lake, run, log)
+    if until == "ingest":
+        return None
+    run_bronze(lake, run, log)
+    if until == "bronze":
+        return None
+    ctx = DQContext(lake, run, log)
+    try:
+        input_checks(ctx)
+        if until == "silver" and not ctx.errors():
+            build_silver(ctx, Catalog(lake), dates)
+        return ctx.finalize()  # raises DQError on any ERROR violation (D-002)
+    finally:
+        ctx.con.close()

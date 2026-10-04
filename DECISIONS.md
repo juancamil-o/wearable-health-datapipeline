@@ -741,6 +741,37 @@ PF-08, PF-09, T-06..T-08.
 
 ---
 
+## D-020 — Stage 4: silver and the run orchestrator (implementation record)
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** implementation of stage 4; schemas from D-011, rules from D-003 SL-09, D-010 PF-03 /
+PF-04 / T-09 / T-10 / T-13, scope from D-014 DQ-02, publish model from D-006 A-20.
+
+### Implementation details (proposed during implementation; not asked separately)
+- `pipeline run` runs stages 1–4 in one process with one `run_id` and one DQ report (the checks of
+  stage 4 need stage 3's context). It requires `--run-date D` or `--full-refresh`; `make run` uses a
+  full refresh unless `RUN_DATE` is given. If stage 3 has an ERROR violation, the run stops after
+  stage 3, writes the report and publishes nothing.
+- Run window: D and the `LOOKBACK_DAYS` before it, clipped to the study days. Dimensions are rewritten
+  on every run.
+- Paths: `silver/<table>/run_id=<id>/part.parquet` (dimensions) and
+  `silver/<table>/study_date=<d>/run_id=<id>/part.parquet` (facts). A day with no rows still gets an
+  empty partition file, so publishing it replaces older content. Written partitions are staged in a
+  run catalog (`lake/catalog.py`) that overlays the published manifest until stage 6 publishes.
+- `silver_minute`: `sleep_stage` and `sleep_date` come from the stage that contains the minute (so the
+  `awake` stage after `sleep_end` has a stage and a date, with `in_sleep_session` false); with
+  overlapping sessions (SLP-20) the session with the later onset wins.
+- `sleep_midpoint_min` is rounded half up to whole minutes.
+- Stage-4 checks: STP-10 / HR-12 count participant-days below `MIN_DAY_COVERAGE` (the day flag and
+  `coverage_pct` live in gold); XS-01 counts minutes with data in exactly one source; XS-02 flags the
+  session when the mean steps over its non-awake minutes exceeds `STEPS_DURING_SLEEP_MAX`; XS-03 counts
+  participants whose mean heart rate in sleep sessions is not below the rest; XS-04 counts
+  (participant, date) pairs with a survey or a session but not both; XS-06 flags every heart-rate
+  record of `steps_per_hour` participants (`metric_value` = participants).
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

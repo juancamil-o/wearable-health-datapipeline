@@ -11,7 +11,7 @@ Design decisions are recorded in [`DECISIONS.md`](DECISIONS.md) and are binding.
 | 0 | Profiling | [`analysis/0_profiling/`](analysis/0_profiling/findings.md) | Done: 61 findings, 17 open decisions |
 | 1 | Data quality design | [`analysis/1_data_quality/`](analysis/1_data_quality/Checks.md) | Accepted (D-002, D-003, D-010) |
 | 2 | Architecture | [`analysis/2_architecture/`](analysis/2_architecture/Decision_Record_Architecture.md) | Accepted (D-004 – D-008, D-011 table schemas) |
-| 3 | Implementation | [`src/pipeline/`](src/pipeline/README.md), `sql/`, `tests/` | Stages 1–2 (`ingest`, `bronze`) done; stages 3–6 placeholders |
+| 3 | Implementation | [`src/pipeline/`](src/pipeline/README.md), `sql/`, `tests/` | Stages 1–4 (`ingest`, `bronze`, `dq`, `silver`) done; stages 5–6 placeholders |
 | 4 | Delivery | this README, `Dockerfile` | Placeholders (sections below) |
 
 ## Repository map
@@ -41,13 +41,15 @@ make setup        # .venv from uv.lock (Python 3.12, uv)
 make fetch-data   # download the public study bucket into data/raw/ (no credentials; ~3 min)
 make ingest       # stage 1: copy data/raw/ into data/lake/raw/ (SOURCE=s3://... to read S3)
 make bronze       # stage 2: load the current raw copies into data/lake/bronze/
+make dq           # stage 3 alone: checks + cleaning, DQ report under data/lake/dq/reports/
+make run          # stages 1-4 in one run (full refresh; RUN_DATE=YYYY-MM-DD for a daily run)
 make test         # pytest
 make lint         # ruff check + format check
 make profile      # re-run the profiling (analysis only; ~2 min)
 make manifest     # re-pin data/raw/ against S3 (only when the snapshot should change)
 ```
 
-`make run` (the whole pipeline) fails with "not implemented yet" until stages 3–6 exist.
+`make run` stops after silver until gold (stage 5) and publishing (stage 6) exist.
 
 ## Architecture diagram
 

@@ -42,8 +42,10 @@ bronze:
 dq:
 	$(PIPELINE) dq
 
-run:  # D-007 A-26; stages 4-6 not implemented yet
-	@echo "run: not implemented yet (stages 1-3: 'make ingest bronze dq')"; exit 1
+# Stages 1-4 in one run (gold and publish pending). RUN_DATE=YYYY-MM-DD for a daily run
+# (D and LOOKBACK_DAYS before it); without it, a full refresh (D-006 A-17, D-014 DQ-02).
+run:
+	$(PIPELINE) run $(if $(RUN_DATE),--run-date $(RUN_DATE),--full-refresh) $(if $(SOURCE),--source $(SOURCE))
 
 test:  # D-007 A-28
 	$(UV) pytest

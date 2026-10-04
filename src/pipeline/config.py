@@ -181,3 +181,16 @@ STEPS_PER_HOUR_FACTOR = 60
 HR_HARD_MIN, HR_HARD_MAX = 25, 250  # T-07, HR-08
 HR_SOFT_MIN, HR_SOFT_MAX = 40, 200  # HR-09
 STUCK_SENSOR_MIN_RUN_MINUTES = 30  # T-08, HR-11
+
+# --- Silver and run scope (D-004, D-006 A-17..A-20, D-011, D-014 DQ-02) -----------------
+
+SILVER_LAYER = "silver"
+MANIFEST_FILE = (
+    "_manifest.json"  # publish manifest at the lake root (A-20, D-012 IG-01)
+)
+LOOKBACK_DAYS = 3  # T-13: a run for date D rewrites D and the 3 days before it
+RUN_RETENTION_DAYS = 30  # T-14
+MIN_DAY_COVERAGE = 0.80  # T-09, STP-10 / HR-12
+STEPS_DURING_SLEEP_MAX = (
+    2.0  # T-10, XS-02: mean steps per minute over non-awake minutes
+)
