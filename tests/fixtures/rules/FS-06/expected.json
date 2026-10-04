@@ -1,0 +1,19 @@
+{
+  "results": {
+    "FS-06/participants": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "participants": {
+    "P001": {
+      "age": null,
+      "dq_flags": [
+        "FS-06"
+      ]
+    },
+    "P002": {
+      "height_cm": null
+    }
+  }
+}

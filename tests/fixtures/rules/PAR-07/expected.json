@@ -1,0 +1,16 @@
+{
+  "results": {
+    "PAR-07/participants": {
+      "violations": 1,
+      "rows_changed": 1
+    }
+  },
+  "participants": {
+    "P001": {
+      "gender": null,
+      "dq_flags": [
+        "PAR-07"
+      ]
+    }
+  }
+}

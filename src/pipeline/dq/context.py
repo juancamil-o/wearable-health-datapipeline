@@ -163,6 +163,51 @@ class DQContext:
             )
         return n
 
+    def null_and_flag(self, table: str, column: str, where: str, check_id: str) -> int:
+        """Set `column` to NULL and flag `check_id` on the rows matching `where` (dimension
+        fields, D-002 rule 3; field-level WARNINGs elsewhere). Returns the count."""
+        n = self.flag(table, where, check_id)
+        if n:
+            self.con.execute(f'UPDATE {table} SET "{column}" = NULL WHERE {where}')
+        return n
+
+    def rebuild(self, table: str, select_list: str) -> None:
+        """Recreate `table` as `SELECT <select_list> FROM table` (casts, added or dropped
+        columns). Used instead of ALTER TABLE ... TYPE / ADD / DROP on work tables: with
+        DuckDB 1.5.6, a second ALTER ... TYPE on a table updated in place read the value of
+        another column from before its UPDATE (D-016)."""
+        self.con.execute(
+            f"CREATE OR REPLACE TABLE {table}__rebuild AS SELECT {select_list} FROM {table}"
+        )
+        self.con.execute(f"DROP TABLE {table}")
+        self.con.execute(f"ALTER TABLE {table}__rebuild RENAME TO {table}")
+
+    def dedupe_last(
+        self, table: str, key: list[str], columns: list[str]
+    ) -> tuple[int, int, int]:
+        """G-03 / P-02 on `table`: per `key`, keep the last occurrence in source-file order
+        (highest `source_position`, then `source_file`). Rows with a NULL key are left alone.
+        Returns (duplicate groups, groups whose copies differ in `columns`, rows removed)."""
+        k = ", ".join(f'"{c}"' for c in key)
+        cols = ", ".join(f'"{c}"' for c in columns)
+        groups, conflicting = self.con.execute(f"""
+            SELECT count(*), count(*) FILTER (WHERE variants > 1) FROM (
+                SELECT count(DISTINCT ({cols})) AS variants FROM {table}
+                WHERE {" AND ".join(f'"{c}" IS NOT NULL' for c in key)}
+                GROUP BY {k} HAVING count(*) > 1)""").fetchone()
+        before = self.con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        self.con.execute(f"""
+            DELETE FROM {table} WHERE (source_file, source_position) IN (
+                SELECT source_file, source_position FROM (
+                    SELECT source_file, source_position,
+                           row_number() OVER (PARTITION BY {k}
+                               ORDER BY source_position DESC, source_file DESC) AS rn
+                    FROM {table}
+                    WHERE {" AND ".join(f'"{c}" IS NOT NULL' for c in key)})
+                WHERE rn > 1)""")
+        after = self.con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        return groups, conflicting, before - after
+
     # --- XS-05 -------------------------------------------------------------------------
 
     def escalate_quarantine_rates(self, bronze_tables: list[str]) -> Result:

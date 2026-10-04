@@ -1,0 +1,16 @@
+{
+  "results": {
+    "DEV-07/device_metadata": {
+      "violations": 1,
+      "rows_changed": 1
+    }
+  },
+  "devices": {
+    "P001": {
+      "calibration_date": null,
+      "dq_flags": [
+        "DEV-07"
+      ]
+    }
+  }
+}

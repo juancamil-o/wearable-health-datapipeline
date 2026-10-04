@@ -1,0 +1,19 @@
+{
+  "results": {
+    "DEV-12/device_metadata": {
+      "violations": 1,
+      "rows_changed": 0
+    },
+    "DEV-03/device_metadata": {
+      "violations": 0
+    }
+  },
+  "devices": {
+    "P001": {
+      "device_id": "FBT-0001-AAAAAAAA",
+      "dq_flags": [
+        "DEV-12"
+      ]
+    }
+  }
+}

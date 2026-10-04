@@ -1,0 +1,37 @@
+{
+  "results": {
+    "DEV-03/device_metadata": {
+      "violations": 3,
+      "rows_changed": 3
+    }
+  },
+  "participants": {
+    "P001": {
+      "device_id": "FBT-0009-DDDDDDDD",
+      "dq_flags": [
+        "DEV-03"
+      ]
+    },
+    "P002": {
+      "device_id": "FBT-0002-BBBBBBBB"
+    },
+    "P003": {
+      "device_id": "FBT-0003-CCCCCCCC"
+    }
+  },
+  "devices": {
+    "P001": {
+      "device_id": "FBT-0009-DDDDDDDD"
+    },
+    "P002": {
+      "device_id": "FBT-0002-BBBBBBBB",
+      "dq_flags": [
+        "DEV-03",
+        "DEV-12"
+      ]
+    },
+    "P003": {
+      "device_id": "FBT-0003-CCCCCCCC"
+    }
+  }
+}

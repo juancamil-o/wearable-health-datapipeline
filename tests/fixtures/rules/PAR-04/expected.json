@@ -1,0 +1,22 @@
+{
+  "results": {
+    "PAR-04/participants": {
+      "violations": 2,
+      "rows_changed": 1
+    }
+  },
+  "participants": {
+    "P001": {
+      "device_id": "FBT-0001-AAAAAAAA",
+      "dq_flags": [
+        "PAR-04"
+      ]
+    },
+    "P002": {
+      "device_id": null,
+      "dq_flags": [
+        "PAR-04"
+      ]
+    }
+  }
+}

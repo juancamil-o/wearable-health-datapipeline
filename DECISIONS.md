@@ -635,6 +635,39 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 
 ---
 
+## D-016 — Stage 3c: dimensions (implementation record)
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** implementation of part 3c. No new design question: the rules are D-003 D-01..D-04,
+G-03 and D-010 T-01..T-04. This entry records how they were applied where the rule text leaves
+room.
+
+### Implementation details (proposed during implementation; not asked separately)
+- Order: participants (PAR-01 → PAR-02 → FS-06 → PAR-03 → PAR-05..09 → PAR-10), devices (DEV-04 →
+  DEV-06 → DEV-07 / DEV-08 → DEV-10 → DEV-09 / DEV-11), then the checks needing both (DEV-01 /
+  DEV-02 → DEV-03 / DEV-12 → PAR-04 → PAR-11 / DEV-05). Typed results: work tables
+  `c_participants`, `c_devices`.
+- FS-06 for integer dimension columns accepts only `^-?\d+$` (e.g. `38.5` is not an integer).
+- D-02 applied per device row whose participant exists: the winner is the device_metadata value when
+  the label SN equals it, otherwise the participants.csv value (SN equal to participants', or to
+  neither). Both tables take the winner; both rows are flagged DEV-03. A participant whose device_id
+  was nulled by PAR-03 gets the metadata device back only when the label SN confirms it.
+- D-01 (PAR-04): when device_metadata confirms one participant, that participant keeps the device and
+  is still flagged PAR-04 (affected); the others lose it (NULL + flag).
+- DEV-09 counts every firmware value not matching the pattern (blank included); DEV-11 only values
+  that match the pattern but differ from the label, so a blank is not counted twice. `rows_changed`
+  compares the final value with the reported one.
+- Work tables are never altered with `ALTER TABLE … TYPE / ADD / DROP`; they are rebuilt with
+  `CREATE TABLE … AS SELECT` (`DQContext.rebuild`). With DuckDB 1.5.6, a second `ALTER … TYPE` on a
+  table updated in place read another column's value from before its `UPDATE` (found by the FS-06
+  and DEV-07 fixtures).
+- Fixtures: `tests/fixtures/rules/_base/` (clean 3-participant dataset) plus one folder per cleaning
+  rule with the defect, an `expected.json` (report counts and resulting values) and a README; one
+  parametrized test runs them all through every registered stage-3 step.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

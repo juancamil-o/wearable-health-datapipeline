@@ -1,0 +1,19 @@
+{
+  "results": {
+    "DEV-09/device_metadata": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "devices": {
+    "P001": {
+      "firmware_version": "2.1.8",
+      "dq_flags": [
+        "DEV-09"
+      ]
+    },
+    "P002": {
+      "firmware_version": null
+    }
+  }
+}

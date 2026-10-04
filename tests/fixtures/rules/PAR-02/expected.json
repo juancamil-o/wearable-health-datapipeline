@@ -1,0 +1,16 @@
+{
+  "results": {
+    "PAR-02/participants": {
+      "violations": 2,
+      "rows_changed": 2
+    }
+  },
+  "participants": {
+    "P002": {
+      "age": 41
+    }
+  },
+  "row_counts": {
+    "participants": 3
+  }
+}

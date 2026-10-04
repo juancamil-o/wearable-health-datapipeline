@@ -1,0 +1,16 @@
+{
+  "results": {
+    "PAR-08/participants": {
+      "violations": 1,
+      "rows_changed": 1
+    }
+  },
+  "participants": {
+    "P001": {
+      "chronotype": null,
+      "dq_flags": [
+        "PAR-08"
+      ]
+    }
+  }
+}

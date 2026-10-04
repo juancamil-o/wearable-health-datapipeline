@@ -127,3 +127,31 @@ NOT_NORMALIZED_COLUMNS = (
     "stages",
 )  # nested JSON: stage values are normalized in part 3e
 WEARABLE_FILES = ("sleep", "steps", "heart_rate")  # FS-02: per participant
+
+# --- Confirmed constants (D-003 "Confirmed constants") ---------------------------------
+
+STUDY_START = "2026-01-08"
+STUDY_END = "2026-02-04"  # inclusive
+STUDY_UTC_OFFSET_HOURS = -5
+EXPECTED_PARTICIPANTS = 50
+EXPECTED_STUDY_DAYS = 28
+MINUTES_PER_DAY = 1440
+PARTICIPANT_ID_PATTERN = r"^P\d{3}$"
+DEVICE_ID_PATTERN = r"^FBT-\d{4}-[0-9A-F]{8}$"
+FIRMWARE_PATTERN = r"^\d+\.\d+\.\d+$"
+GENDER_VALUES = ("male", "female")
+CHRONOTYPE_VALUES = ("A", "B")
+WEAR_SITE_VALUES = ("wrist_dominant", "wrist_nondominant")
+
+# device_label "Fitbit Charge 5 · fw2.2.1 · SN:FBT-0001-9D79801C" (DEV-10)
+DEVICE_LABEL_MODEL_RE = r"^(.*?)\s*·"
+DEVICE_LABEL_FIRMWARE_RE = r"fw(\d+\.\d+\.\d+)"
+DEVICE_LABEL_SERIAL_RE = r"SN:(\S+)"
+
+# --- Thresholds set after profiling (D-010 T-01 to T-14) -------------------------------
+
+AGE_MIN, AGE_MAX = 18, 100  # T-01, PAR-05
+HEIGHT_CM_MIN, HEIGHT_CM_MAX = 100, 250  # T-02, PAR-06
+MAX_HR_MIN, MAX_HR_MAX = 120, 230  # T-03, PAR-09
+MAX_HR_BASE = 220  # PAR-10: max_heart_rate ≈ 220 − age + offset (dictionary)
+MAX_HR_OFFSET_TOLERANCE = 40  # T-04, PAR-10

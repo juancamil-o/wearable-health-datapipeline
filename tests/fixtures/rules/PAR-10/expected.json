@@ -1,0 +1,16 @@
+{
+  "results": {
+    "PAR-10/participants": {
+      "violations": 1,
+      "rows_changed": 0
+    }
+  },
+  "participants": {
+    "P001": {
+      "max_heart_rate": 230,
+      "dq_flags": [
+        "PAR-10"
+      ]
+    }
+  }
+}
