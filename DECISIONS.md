@@ -571,7 +571,8 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 - JSON: `source_position` = 0-based index in the top-level array. Undocumented keys go into
   `extra_fields`; an array element that is not an object is kept whole in `extra_fields` under
   `_value`. A JSON `null` and a missing key are both NULL.
-- A file that cannot be decoded or parsed fails the run with check FS-03 in the error message.
+- A file that cannot be decoded or parsed: ~~fails the run with check FS-03 in the error message~~
+  superseded by D-015 FC-02 (bronze records the error and continues; stage 3 fails with FS-03).
 - Bronze is read only through `bronze_relation()`, which disables hive partitioning: the partition
   path keeps raw's `ingest_date=…/run_id=…` folders, and DuckDB would otherwise overwrite the `run_id`
   column (run that built the partition) with the raw copy's run.
@@ -603,6 +604,34 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
   exact bytes are reachable through `source_file` + `source_position`.
 - Checks with no runtime meaning in the catalog (OUT-05, an idempotency test in CI) are declared but
   never recorded in `dq_results`.
+
+---
+
+## D-015 — Stage 3b: file and schema checks
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** questions asked before implementing part 3b (no form).
+**Amends:** D-013 implementation detail on unparseable files.
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| FC-01 | What FS-04 ("expected keys present", ERROR) means for JSON | A documented key is missing when it appears in no record of the file (the column disappeared, which is what A-33 guards). A key absent from only some records is treated as a NULL value and handled by that field's checks. | Any record without the key fails the whole run. |
+| FC-02 | Unparseable file (FS-03, ERROR) and the D-002 report | Bronze logs the error, writes `bronze/_parse_errors/<raw path>.json`, leaves that file without a partition and continues. Stage 3 finds the contract file without a partition, records FS-03, writes the report, and the run fails without publishing. | Bronze stops at the first unparseable file (the run fails with no DQ report, contradicting D-002). |
+
+### Implementation details (proposed during implementation; not asked separately)
+- Order inside part 3b: FS-01, FS-03, FS-04 (from the raw copies: only there can a missing key be
+  told apart from a NULL value; for CSV, from the header), FS-07, FS-05 (from bronze `extra_fields`),
+  FS-02.
+- FS-02 checks the three wearable files for every participant listed in `participants.csv`.
+- FS-07 normalizes text into work tables `w_<source>` (bronze tables stay untouched for
+  `raw_record`): leading / trailing whitespace (including Unicode spaces) and BOMs are removed from
+  every documented column except `stages`; `gender` and `wear_site` are lowercased; `chronotype`,
+  `participant_id` and `device_id` are uppercased. `rows_changed` counts changed values.
+  Lowercasing `stages[].stage` happens when stages are split (part 3e), counted under FS-07.
+- `make bronze` exits 0 when a file is unparseable (the error is logged), so the next stage can
+  record FS-03 and fail with a report.
 
 ---
 

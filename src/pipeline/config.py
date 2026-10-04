@@ -112,9 +112,18 @@ BRONZE_LINEAGE = {
     "run_id": "VARCHAR",
 }
 MAX_JSON_FILE_BYTES = 1 << 28  # DuckDB reads each JSON file as one value
+PARSE_ERRORS_SUBDIR = "_parse_errors"  # under the bronze layer (D-015 FC-02)
 
 # --- Data quality (D-002, D-014) -------------------------------------------------------
 
 DQ_LAYER = "dq"
 WORK_SUBDIR = "_work"  # per-run DuckDB work area (D-014 DQ-01)
 QUARANTINE_RATE_MAX = 0.05  # XS-05 escalation threshold (D-010 T-11)
+
+# FS-07 text normalization (D-003 G-02, D-015).
+LOWERCASE_COLUMNS = ("gender", "wear_site", "stage")
+UPPERCASE_COLUMNS = ("chronotype", "participant_id", "device_id")
+NOT_NORMALIZED_COLUMNS = (
+    "stages",
+)  # nested JSON: stage values are normalized in part 3e
+WEARABLE_FILES = ("sleep", "steps", "heart_rate")  # FS-02: per participant

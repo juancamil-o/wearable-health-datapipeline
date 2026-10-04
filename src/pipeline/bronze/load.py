@@ -9,7 +9,8 @@ Stage 2 — load the current raw copies into bronze tables, values as text
   cannot have changed.
 - Columns: the documented source columns as text, `extra_fields` (undocumented content, JSON),
   `source_file` (raw copy path, BR-02), `source_position`, `ingested_at`, `run_id`.
-A file that cannot be decoded or parsed fails the run (check FS-03).
+A file that cannot be decoded or parsed is recorded under `bronze/_parse_errors/` and skipped;
+stage 3 then reports FS-03 and fails the run (D-015 FC-02).
 """
 
 import csv
@@ -25,6 +26,7 @@ from pipeline.config import (
     BRONZE_CONTRACT,
     BRONZE_LAYER,
     MAX_JSON_FILE_BYTES,
+    PARSE_ERRORS_SUBDIR,
     RAW_LAYER,
 )
 from pipeline.ingest.raw import log_dir
@@ -47,6 +49,9 @@ class BronzeResult:
     built: int = 0
     reused: int = 0
     rows_built: dict = field(default_factory=dict)
+    parse_errors: list = field(
+        default_factory=list
+    )  # raw paths that could not be parsed
 
 
 def table_for(source_key: str) -> str | None:
@@ -76,18 +81,27 @@ def current_raw(lake: Path) -> list[RawCopy]:
     return [RawCopy(*r) for r in rows]
 
 
+def parse_error_path(lake: Path, raw_path: str) -> Path:
+    """Where bronze records why a raw copy could not be parsed (D-015 FC-02)."""
+    rel = Path(raw_path).relative_to(RAW_LAYER)
+    return lake / BRONZE_LAYER / PARSE_ERRORS_SUBDIR / (str(rel) + ".json")
+
+
 def partition_path(lake: Path, table: str, raw_path: str) -> Path:
     rel = Path(raw_path).relative_to(RAW_LAYER)
     return lake / BRONZE_LAYER / table / (str(rel) + ".parquet")
 
 
 def current_partitions(lake: Path, table: str) -> list[Path]:
-    """Bronze files that make up the current state of `table` (for later stages)."""
-    return [
+    """Existing bronze files that make up the current state of `table` (for later stages).
+    A current raw copy without a partition (unparseable, D-015 FC-02) is left out; stage 3
+    reports it as FS-03."""
+    paths = (
         partition_path(lake, table, c.raw_path)
         for c in current_raw(lake)
         if table_for(c.source_key) == table
-    ]
+    )
+    return [p for p in paths if p.exists()]
 
 
 def bronze_relation(lake: Path, table: str) -> str:
@@ -209,7 +223,29 @@ def run_bronze(lake: Path, run: Run, log) -> BronzeResult:
         if partition_path(lake, table, raw.raw_path).exists():
             result.reused += 1
             continue
-        rows = build_partition(lake, table, raw, run)
+        try:
+            rows = build_partition(lake, table, raw, run)
+        except BronzeParseError as e:
+            # Recorded and skipped: stage 3 reports FS-03 and fails the run (D-015 FC-02).
+            target = parse_error_path(lake, raw.raw_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(
+                json.dumps(
+                    {
+                        "source_key": raw.source_key,
+                        "raw_path": raw.raw_path,
+                        "error": str(e),
+                        "run_id": run.run_id,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            result.parse_errors.append(raw.raw_path)
+            log.error(
+                "unparseable file; stage 3 will fail with FS-03",
+                fields={"source_file": raw.raw_path, "error": str(e)},
+            )
+            continue
         result.built += 1
         result.rows_built[table] = result.rows_built.get(table, 0) + rows
         log.info(
@@ -222,6 +258,7 @@ def run_bronze(lake: Path, run: Run, log) -> BronzeResult:
             "built": result.built,
             "reused": result.reused,
             "rows_built": result.rows_built,
+            "parse_errors": len(result.parse_errors),
         },
     )
     return result

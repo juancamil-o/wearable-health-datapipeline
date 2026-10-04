@@ -15,10 +15,11 @@ from pathlib import Path
 from pipeline.bronze.load import bronze_relation, current_partitions
 from pipeline.config import BRONZE_CONTRACT, BRONZE_LINEAGE
 from pipeline.dq.context import DQContext
+from pipeline.dq.files import file_checks
 from pipeline.runtime import Run
 
-# Cleaning steps, in execution order: callables taking the DQContext. Filled in by parts 3b-3f.
-STEPS: list = []
+# Cleaning steps, in execution order: callables taking the DQContext. Parts 3c-3f add theirs.
+STEPS: list = [file_checks]
 
 
 def load_bronze(ctx: DQContext) -> list[str]:

@@ -6,9 +6,9 @@ import duckdb
 import pytest
 
 from pipeline.bronze.load import (
-    BronzeParseError,
     bronze_relation,
     current_raw,
+    parse_error_path,
     run_bronze,
     table_for,
 )
@@ -59,6 +59,7 @@ def _lake(tmp_path: Path, files: dict[str, bytes | str], run: Run | None = None)
 class _NullLog:
     def info(self, *a, **k): ...
     def warning(self, *a, **k): ...
+    def error(self, *a, **k): ...
 
 
 def _rows(lake: Path, table: str) -> list[dict]:
@@ -157,14 +158,19 @@ def test_non_contract_files_stay_in_raw_only(tmp_path, run):
     assert not (lake / "bronze").exists()
 
 
-@pytest.mark.parametrize("content", ["[{", '{"a": 1}', b"\xff\xfe"])
-def test_unparseable_contract_file_fails_with_fs03(tmp_path, run, content):
-    _, lake = _lake(tmp_path, {"wearable_events/P001/steps.json": content})
-    with pytest.raises(BronzeParseError, match="FS-03"):
-        run_bronze(lake, run, _NullLog())
-
-
-def test_unparseable_csv_fails_with_fs03(tmp_path, run):
-    _, lake = _lake(tmp_path, {"participants/participants.csv": b"\xff\xfeid\n"})
-    with pytest.raises(BronzeParseError, match="FS-03"):
-        run_bronze(lake, run, _NullLog())
+@pytest.mark.parametrize(
+    ("key", "content"),
+    [
+        ("wearable_events/P001/steps.json", "[{"),
+        ("wearable_events/P001/steps.json", '{"a": 1}'),
+        ("wearable_events/P001/steps.json", b"\xff\xfe"),
+        ("participants/participants.csv", b"\xff\xfeid\n"),
+    ],
+)
+def test_unparseable_file_is_recorded_and_skipped(tmp_path, run, key, content):
+    files = {key: content, "wearable_events/P002/steps.json": json.dumps(STEPS)}
+    _, lake = _lake(tmp_path, files)
+    result = run_bronze(lake, run, _NullLog())
+    assert result.built == 1 and len(result.parse_errors) == 1
+    error = json.loads(parse_error_path(lake, result.parse_errors[0]).read_text())
+    assert error["source_key"] == key and error["error"].startswith("FS-03")

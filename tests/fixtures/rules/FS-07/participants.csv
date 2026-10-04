@@ -1,0 +1,3 @@
+﻿participant_id,device_id,age,height_cm,gender,chronotype,max_heart_rate
+  p001 ,fbt-0001-9d79801c,38,183, MALE ,b ,167
+P002,FBT-0002-D11AD6BD,31,181,female,A,199
