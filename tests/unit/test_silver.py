@@ -130,12 +130,8 @@ def _lake(tmp_path: Path, overlay: dict | None = None, **window):
 
 
 def _read(lake: Path, table: str) -> duckdb.DuckDBPyRelation:
-    cat = Catalog(lake)
-    files = sorted(str(p) for p in (lake / "silver" / table).rglob("part.parquet"))
-    cat.staged[table] = {
-        str(i): str(Path(f).relative_to(lake)) for i, f in enumerate(files)
-    }
-    return duckdb.sql(f"SELECT * FROM {cat.relation(table)}")
+    """The published state of `table` (the run publishes, stage 6)."""
+    return duckdb.sql(f"SELECT * FROM {Catalog(lake).relation(table)}")
 
 
 def test_run_window_full_refresh_and_daily_lookback():

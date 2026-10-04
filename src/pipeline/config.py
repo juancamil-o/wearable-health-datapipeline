@@ -188,6 +188,7 @@ SILVER_LAYER = "silver"
 MANIFEST_FILE = (
     "_manifest.json"  # publish manifest at the lake root (A-20, D-012 IG-01)
 )
+MANIFEST_HISTORY_SUBDIR = "_manifests"  # every published manifest, for rollback (A-20)
 LOOKBACK_DAYS = 3  # T-13: a run for date D rewrites D and the 3 days before it
 RUN_RETENTION_DAYS = 30  # T-14
 MIN_DAY_COVERAGE = 0.80  # T-09, STP-10 / HR-12

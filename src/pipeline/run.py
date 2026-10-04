@@ -1,27 +1,31 @@
 """
 Pipeline run: stages in the order of DECISIONS.md D-009 R-03, one `run_id`, one DQ report.
 
-  1 ingest → 2 bronze → 3 dq input checks → 4 silver → 5 gold → (output invariants,
-  6 publish: not implemented yet)
+  1 ingest → 2 bronze → 3 dq input checks → 4 silver → 5 gold → output invariants
+  (OUT-01..04) → 6 publish (atomic manifest, then retention)
 
 The run window comes from `--run-date D` (D and the LOOKBACK_DAYS before it) or
 `--full-refresh` (every study day) (D-006 A-17, A-18; D-014 DQ-02). If stage 3 has an ERROR
 violation, the run stops there: the report is written and nothing is published (D-002).
+`--until gold` builds and checks everything but does not publish (the staged partitions stay
+unreferenced and fall to retention).
 """
 
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 from pipeline.bronze.load import run_bronze
-from pipeline.dq.context import DQContext
+from pipeline.dq.context import DQContext, work_db_path
+from pipeline.dq.output import output_invariants
 from pipeline.dq.stage import input_checks
 from pipeline.gold.build import build_gold
 from pipeline.ingest.raw import ingest
 from pipeline.lake.catalog import Catalog
+from pipeline.publish.manifest import apply_retention, publish
 from pipeline.runtime import Run
 from pipeline.silver.build import build_silver, run_window
 
-STAGES = ("ingest", "bronze", "dq", "silver", "gold")
+STAGES = ("ingest", "bronze", "dq", "silver", "gold", "publish")
 
 
 def run_pipeline(
@@ -53,21 +57,28 @@ def run_pipeline(
     if until == "bronze":
         return None
     ctx = DQContext(lake, run, log)
+    catalog = None
     try:
         input_checks(ctx)
-        if until in ("silver", "gold") and not ctx.errors():
+        if STAGES.index(until) >= STAGES.index("silver") and not ctx.errors():
             catalog = Catalog(lake)
             build_silver(ctx, catalog, dates)
-            if until == "gold":
+            if STAGES.index(until) >= STAGES.index("gold"):
                 # GD-03: the clock for freezing weekly snapshots.
                 clock = run_date or datetime.now(UTC).date()
                 build_gold(ctx, catalog, dates, clock)
+            output_invariants(ctx, catalog)
     except Exception as e:
         # Unexpected failure after stage 3 started: the report is still written (D-002).
         ctx.finalize(failure=f"{type(e).__name__}: {e}")
         ctx.con.close()
         raise
     try:
-        return ctx.finalize()  # raises DQError on any ERROR violation (D-002)
+        report = ctx.finalize()  # raises DQError on any ERROR violation (D-002)
     finally:
         ctx.con.close()
+    if until == "publish" and catalog is not None:
+        publish(catalog, run, log)
+        work_db_path(lake, run).unlink()  # DQ-01: removed after a successful publish
+        apply_retention(lake, datetime.now(UTC), log)
+    return report

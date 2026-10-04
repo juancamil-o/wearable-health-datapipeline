@@ -8,8 +8,10 @@ Implemented:
   bronze                stage 2: load the current raw copies into bronze (D-013)
   dq                    stage 3: data-quality checks and cleaning (D-014); exit 1 on ERROR
   run (--run-date D | --full-refresh) [--until STAGE] [--source S]
-                        stages 1-5 in one run with one DQ report (D-009 order; output
-                        invariants and publish pending). --start / --end backfill: pending (A-18).
+                        stages 1-6 in one run with one DQ report (D-009 order:
+                        ingest … gold, output invariants, publish).
+                        --start / --end backfill: pending (A-18).
+  rollback RUN_ID       make the manifest published by RUN_ID current again (D-006 A-20)
 """
 
 import argparse
@@ -24,6 +26,7 @@ from pipeline.dq.stage import run_dq
 from pipeline.ingest.fetch import fetch
 from pipeline.ingest.raw import ingest
 from pipeline.ingest.sources import S3PublicSource, make_source
+from pipeline.publish.manifest import rollback
 from pipeline.run import STAGES, run_pipeline
 from pipeline.runtime import Run, get_logger
 
@@ -45,13 +48,18 @@ def main(argv: list[str] | None = None) -> int:
     p_bronze.add_argument("--lake", type=Path, default=LAKE_DIR)
     p_dq = sub.add_parser("dq", help="stage 3: data-quality checks and cleaning")
     p_dq.add_argument("--lake", type=Path, default=LAKE_DIR)
-    p_run = sub.add_parser("run", help="run stages 1-5 in one run (publish: pending)")
+    p_run = sub.add_parser("run", help="run stages 1-6 in one run")
     p_run.add_argument("--source", default=str(SOURCE_DIR))
     p_run.add_argument("--lake", type=Path, default=LAKE_DIR)
     window = p_run.add_mutually_exclusive_group(required=True)
     window.add_argument("--run-date", type=date.fromisoformat)
     window.add_argument("--full-refresh", action="store_true")
     p_run.add_argument("--until", choices=STAGES, default=STAGES[-1])
+    p_rollback = sub.add_parser(
+        "rollback", help="restore a previously published manifest"
+    )
+    p_rollback.add_argument("run_id")
+    p_rollback.add_argument("--lake", type=Path, default=LAKE_DIR)
     args = parser.parse_args(argv)
 
     run = Run()
@@ -82,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
         except DQError as e:
             log.error("run failed: nothing is published", fields={"reason": str(e)})
             return 1
+    elif args.command == "rollback":
+        rollback(args.lake, args.run_id)
+        log.info("rolled back", fields={"manifest_of": args.run_id})
     return 0
 
 

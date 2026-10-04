@@ -815,6 +815,43 @@ PF-04 / T-09 / T-10 / T-13, scope from D-014 DQ-02, publish model from D-006 A-2
 
 ---
 
+## D-022 — Output invariants and stage 6 (publish): implementation record
+
+**Date:** 2026-10-04
+**Status:** Accepted
+**Source:** implementation of the output invariants (D-003 P-01, `Checks.md` OUT-01..05) and stage 6;
+publish model from D-006 A-20, work area from D-014 DQ-01, retention from D-010 T-14.
+
+### Implementation details (proposed during implementation; not asked separately)
+- `pipeline run` gains a last stage, `publish`, which is the default. `--until gold` builds and
+  checks everything but publishes nothing (its partitions stay unreferenced and fall to retention).
+- The output invariants run after the last built stage (silver or gold) and before the report is
+  finalized, so a violation is an ERROR of the run: the report says `failed` and nothing is published.
+  - OUT-01 / OUT-02 / OUT-03 read every silver and gold table as the run would publish it (published
+    partitions overlaid with the ones the run staged). Keys: the D-011 primary keys; weekly snapshots
+    by (`participant_id`, `study_week`, `snapshot_version`), the comparison by `metric`. OUT-03
+    checks every table with `participant_id` against `silver_participants`.
+  - OUT-04 reconciles per source over the run's full cleaned tables (D-014 DQ-02): bronze rows =
+    cleaned rows + quarantined rows + rows removed by cleaning. Sleep is reconciled per session
+    (one bronze row per session; stages are nested in it). `metric_value` = the signed gap.
+- Manifest `data/lake/_manifest.json`: `run_id`, `previous_run_id`, `published_at` and
+  `tables` → partition → path. Written to a temporary file and renamed (atomic). For
+  `gold_weekly_participant` the manifest points at the latest version of each week; older versions
+  stay on disk and are never deleted (A-20).
+- Every published manifest is also kept as `data/lake/_manifests/run_id=<id>.json`;
+  `python -m pipeline.cli rollback RUN_ID` copies one of them over the current manifest. A rollback
+  works while the partitions it references are within retention.
+- Retention runs after each publish: a silver / gold partition file not referenced by the current
+  manifest is deleted once the run that wrote it (the start time in its `run_id`) is older than
+  `RUN_RETENTION_DAYS`. Raw, bronze, DQ results / reports and manifest history are not touched.
+  The publishing run's work database is deleted right after publishing; work databases of runs that
+  did not publish are deleted by the same retention.
+- OUT-05 is a pytest test (runs in CI): two full refreshes on the base fixture must give, per
+  published table, the same row count and the same order-independent checksum of every column
+  except `run_id` and `frozen_at`, and the same weekly snapshot paths.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which

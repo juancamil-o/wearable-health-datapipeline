@@ -1,6 +1,6 @@
-# `src/pipeline/` — the pipeline (placeholders)
+# `src/pipeline/` — the pipeline
 
-Run order (DECISIONS.md D-009). Stages 1–5 are implemented (`run.py` orchestrates them); output invariants and stage 6 are pending.
+Run order (DECISIONS.md D-009). Stages 1–6 and the output invariants are implemented (`run.py` orchestrates them); range backfill (A-18) is pending.
 
 | # | Package | Does | Decisions |
 |---|---|---|---|
@@ -9,8 +9,8 @@ Run order (DECISIONS.md D-009). Stages 1–5 are implemented (`run.py` orchestra
 | 3 | `dq/` | **Done.** Input checks, cleaning rules, quarantine, DQ report (files, dimensions, survey, sleep, minute data) | D-002, D-003, D-010, D-014 – D-019 |
 | 4 | `silver/` | **Done.** D-011 tables, dense minute grid, coverage and cross-source checks; partitions staged in `lake/catalog.py` | D-004, D-011, D-020 |
 | 5 | `gold/` | **Done.** Daily (clinical), weekly snapshots (biostatistics), chronotype comparison | D-005, D-011, D-021 |
-| — | `dq/` | Output invariants (PK, not null, FK, reconciliation): ERROR blocks publish | D-003 P-01 |
-| 6 | `publish/` | Atomic manifest swap; rollback = previous manifest | D-006 A-20 |
+| — | `dq/` | **Done.** Output invariants OUT-01..04 (PK, not null, FK, reconciliation) in `dq/output.py`: ERROR blocks publish | D-003 P-01, D-022 |
+| 6 | `publish/` | **Done.** Atomic manifest swap, manifest history, `rollback`, retention of unreferenced partitions and work databases | D-006 A-20, D-022 |
 
 `cli.py` orchestrates the stages (D-006 A-17, A-18); `runtime.py` holds the run identity and
 JSON logging (D-007 A-29). `config.py` holds every constant
