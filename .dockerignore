@@ -1,0 +1,8 @@
+# Allowlist: only what the image needs (data, .venv and .git stay out).
+*
+!pyproject.toml
+!uv.lock
+!src/
+!tests/
+!analysis/1_data_quality/Checks.md
+**/__pycache__

@@ -134,7 +134,10 @@ def file_checks(ctx: DQContext) -> None:
                 header = _csv_header(path)
                 missing += [(str(path), c) for c in columns if c not in header]
         else:
-            missing += _missing_json_keys(ctx, files, columns)
+            # One file per query: unnesting every file at once does not spill to disk and
+            # exceeded the memory of a 8 GB container (D-024).
+            for path in files:
+                missing += _missing_json_keys(ctx, [path], columns)
     for path, column in missing:
         ctx.log.error(
             "documented column missing",

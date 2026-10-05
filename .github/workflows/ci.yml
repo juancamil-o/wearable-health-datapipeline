@@ -1,0 +1,33 @@
+# CI (DECISIONS.md D-007 A-28, D-024): lint + tests with uv, and the Docker image built and tested.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.7.21"
+      - name: Install (uv.lock)
+        run: make setup
+      - name: Lint (ruff)
+        run: make lint
+      - name: Tests (unit, integration, idempotency)
+        run: make test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the runtime image
+        run: make docker-build
+      - name: Build the test image and run pytest inside it
+        run: make docker-test

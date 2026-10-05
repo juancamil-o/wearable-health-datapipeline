@@ -1,0 +1,1122 @@
+[
+{
+"participant_id": "P002",
+"date": "2026-01-08",
+"sleep_onset": "2026-01-07T23:00:00.000",
+"sleep_end": "2026-01-08T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-07T23:00:00.000",
+"end_time": "2026-01-08T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-08T01:00:00.000",
+"end_time": "2026-01-08T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-08T02:00:00.000",
+"end_time": "2026-01-08T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-08T03:00:00.000",
+"end_time": "2026-01-08T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-08T06:00:00.000",
+"end_time": "2026-01-08T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-09",
+"sleep_onset": "2026-01-08T23:00:00.000",
+"sleep_end": "2026-01-09T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-08T23:00:00.000",
+"end_time": "2026-01-09T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-09T01:00:00.000",
+"end_time": "2026-01-09T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-09T02:00:00.000",
+"end_time": "2026-01-09T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-09T03:00:00.000",
+"end_time": "2026-01-09T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-09T06:00:00.000",
+"end_time": "2026-01-09T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-10",
+"sleep_onset": "2026-01-09T23:00:00.000",
+"sleep_end": "2026-01-10T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-09T23:00:00.000",
+"end_time": "2026-01-10T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-10T01:00:00.000",
+"end_time": "2026-01-10T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-10T02:00:00.000",
+"end_time": "2026-01-10T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-10T03:00:00.000",
+"end_time": "2026-01-10T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-10T06:00:00.000",
+"end_time": "2026-01-10T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-11",
+"sleep_onset": "2026-01-10T23:00:00.000",
+"sleep_end": "2026-01-11T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-10T23:00:00.000",
+"end_time": "2026-01-11T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-11T01:00:00.000",
+"end_time": "2026-01-11T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-11T02:00:00.000",
+"end_time": "2026-01-11T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-11T03:00:00.000",
+"end_time": "2026-01-11T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-11T06:00:00.000",
+"end_time": "2026-01-11T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-12",
+"sleep_onset": "2026-01-11T23:00:00.000",
+"sleep_end": "2026-01-12T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-11T23:00:00.000",
+"end_time": "2026-01-12T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-12T01:00:00.000",
+"end_time": "2026-01-12T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-12T02:00:00.000",
+"end_time": "2026-01-12T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-12T03:00:00.000",
+"end_time": "2026-01-12T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-12T06:00:00.000",
+"end_time": "2026-01-12T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-13",
+"sleep_onset": "2026-01-12T23:00:00.000",
+"sleep_end": "2026-01-13T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-12T23:00:00.000",
+"end_time": "2026-01-13T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-13T01:00:00.000",
+"end_time": "2026-01-13T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-13T02:00:00.000",
+"end_time": "2026-01-13T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-13T03:00:00.000",
+"end_time": "2026-01-13T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-13T06:00:00.000",
+"end_time": "2026-01-13T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-14",
+"sleep_onset": "2026-01-13T23:00:00.000",
+"sleep_end": "2026-01-14T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-13T23:00:00.000",
+"end_time": "2026-01-14T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-14T01:00:00.000",
+"end_time": "2026-01-14T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-14T02:00:00.000",
+"end_time": "2026-01-14T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-14T03:00:00.000",
+"end_time": "2026-01-14T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-14T06:00:00.000",
+"end_time": "2026-01-14T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-15",
+"sleep_onset": "2026-01-14T23:00:00.000",
+"sleep_end": "2026-01-15T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-14T23:00:00.000",
+"end_time": "2026-01-15T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-15T01:00:00.000",
+"end_time": "2026-01-15T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-15T02:00:00.000",
+"end_time": "2026-01-15T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-15T03:00:00.000",
+"end_time": "2026-01-15T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-15T06:00:00.000",
+"end_time": "2026-01-15T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-16",
+"sleep_onset": "2026-01-15T23:00:00.000",
+"sleep_end": "2026-01-16T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-15T23:00:00.000",
+"end_time": "2026-01-16T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-16T01:00:00.000",
+"end_time": "2026-01-16T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-16T02:00:00.000",
+"end_time": "2026-01-16T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-16T03:00:00.000",
+"end_time": "2026-01-16T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-16T06:00:00.000",
+"end_time": "2026-01-16T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-17",
+"sleep_onset": "2026-01-16T23:00:00.000",
+"sleep_end": "2026-01-17T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-16T23:00:00.000",
+"end_time": "2026-01-17T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-17T01:00:00.000",
+"end_time": "2026-01-17T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-17T02:00:00.000",
+"end_time": "2026-01-17T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-17T03:00:00.000",
+"end_time": "2026-01-17T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-17T06:00:00.000",
+"end_time": "2026-01-17T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-18",
+"sleep_onset": "2026-01-17T23:00:00.000",
+"sleep_end": "2026-01-18T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-17T23:00:00.000",
+"end_time": "2026-01-18T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-18T01:00:00.000",
+"end_time": "2026-01-18T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-18T02:00:00.000",
+"end_time": "2026-01-18T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-18T03:00:00.000",
+"end_time": "2026-01-18T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-18T06:00:00.000",
+"end_time": "2026-01-18T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-19",
+"sleep_onset": "2026-01-18T23:00:00.000",
+"sleep_end": "2026-01-19T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-18T23:00:00.000",
+"end_time": "2026-01-19T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-19T01:00:00.000",
+"end_time": "2026-01-19T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-19T02:00:00.000",
+"end_time": "2026-01-19T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-19T03:00:00.000",
+"end_time": "2026-01-19T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-19T06:00:00.000",
+"end_time": "2026-01-19T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-20",
+"sleep_onset": "2026-01-19T23:00:00.000",
+"sleep_end": "2026-01-20T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-19T23:00:00.000",
+"end_time": "2026-01-20T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-20T01:00:00.000",
+"end_time": "2026-01-20T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-20T02:00:00.000",
+"end_time": "2026-01-20T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-20T03:00:00.000",
+"end_time": "2026-01-20T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-20T06:00:00.000",
+"end_time": "2026-01-20T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-21",
+"sleep_onset": "2026-01-20T23:00:00.000",
+"sleep_end": "2026-01-21T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-20T23:00:00.000",
+"end_time": "2026-01-21T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-21T01:00:00.000",
+"end_time": "2026-01-21T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-21T02:00:00.000",
+"end_time": "2026-01-21T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-21T03:00:00.000",
+"end_time": "2026-01-21T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-21T06:00:00.000",
+"end_time": "2026-01-21T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-22",
+"sleep_onset": "2026-01-21T23:00:00.000",
+"sleep_end": "2026-01-22T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-21T23:00:00.000",
+"end_time": "2026-01-22T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-22T01:00:00.000",
+"end_time": "2026-01-22T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-22T02:00:00.000",
+"end_time": "2026-01-22T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-22T03:00:00.000",
+"end_time": "2026-01-22T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-22T06:00:00.000",
+"end_time": "2026-01-22T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-23",
+"sleep_onset": "2026-01-22T23:00:00.000",
+"sleep_end": "2026-01-23T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-22T23:00:00.000",
+"end_time": "2026-01-23T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-23T01:00:00.000",
+"end_time": "2026-01-23T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-23T02:00:00.000",
+"end_time": "2026-01-23T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-23T03:00:00.000",
+"end_time": "2026-01-23T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-23T06:00:00.000",
+"end_time": "2026-01-23T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-24",
+"sleep_onset": "2026-01-23T23:00:00.000",
+"sleep_end": "2026-01-24T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-23T23:00:00.000",
+"end_time": "2026-01-24T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-24T01:00:00.000",
+"end_time": "2026-01-24T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-24T02:00:00.000",
+"end_time": "2026-01-24T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-24T03:00:00.000",
+"end_time": "2026-01-24T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-24T06:00:00.000",
+"end_time": "2026-01-24T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-25",
+"sleep_onset": "2026-01-24T23:00:00.000",
+"sleep_end": "2026-01-25T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-24T23:00:00.000",
+"end_time": "2026-01-25T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-25T01:00:00.000",
+"end_time": "2026-01-25T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-25T02:00:00.000",
+"end_time": "2026-01-25T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-25T03:00:00.000",
+"end_time": "2026-01-25T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-25T06:00:00.000",
+"end_time": "2026-01-25T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-26",
+"sleep_onset": "2026-01-25T23:00:00.000",
+"sleep_end": "2026-01-26T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-25T23:00:00.000",
+"end_time": "2026-01-26T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-26T01:00:00.000",
+"end_time": "2026-01-26T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-26T02:00:00.000",
+"end_time": "2026-01-26T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-26T03:00:00.000",
+"end_time": "2026-01-26T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-26T06:00:00.000",
+"end_time": "2026-01-26T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-27",
+"sleep_onset": "2026-01-26T23:00:00.000",
+"sleep_end": "2026-01-27T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-26T23:00:00.000",
+"end_time": "2026-01-27T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-27T01:00:00.000",
+"end_time": "2026-01-27T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-27T02:00:00.000",
+"end_time": "2026-01-27T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-27T03:00:00.000",
+"end_time": "2026-01-27T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-27T06:00:00.000",
+"end_time": "2026-01-27T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-28",
+"sleep_onset": "2026-01-27T23:00:00.000",
+"sleep_end": "2026-01-28T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-27T23:00:00.000",
+"end_time": "2026-01-28T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-28T01:00:00.000",
+"end_time": "2026-01-28T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-28T02:00:00.000",
+"end_time": "2026-01-28T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-28T03:00:00.000",
+"end_time": "2026-01-28T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-28T06:00:00.000",
+"end_time": "2026-01-28T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-29",
+"sleep_onset": "2026-01-28T23:00:00.000",
+"sleep_end": "2026-01-29T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-28T23:00:00.000",
+"end_time": "2026-01-29T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-29T01:00:00.000",
+"end_time": "2026-01-29T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-29T02:00:00.000",
+"end_time": "2026-01-29T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-29T03:00:00.000",
+"end_time": "2026-01-29T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-29T06:00:00.000",
+"end_time": "2026-01-29T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-30",
+"sleep_onset": "2026-01-29T23:00:00.000",
+"sleep_end": "2026-01-30T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-29T23:00:00.000",
+"end_time": "2026-01-30T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-30T01:00:00.000",
+"end_time": "2026-01-30T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-30T02:00:00.000",
+"end_time": "2026-01-30T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-30T03:00:00.000",
+"end_time": "2026-01-30T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-30T06:00:00.000",
+"end_time": "2026-01-30T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-01-31",
+"sleep_onset": "2026-01-30T23:00:00.000",
+"sleep_end": "2026-01-31T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-30T23:00:00.000",
+"end_time": "2026-01-31T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-01-31T01:00:00.000",
+"end_time": "2026-01-31T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-01-31T02:00:00.000",
+"end_time": "2026-01-31T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-01-31T03:00:00.000",
+"end_time": "2026-01-31T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-01-31T06:00:00.000",
+"end_time": "2026-01-31T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-02-01",
+"sleep_onset": "2026-01-31T23:00:00.000",
+"sleep_end": "2026-02-01T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-01-31T23:00:00.000",
+"end_time": "2026-02-01T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-02-01T01:00:00.000",
+"end_time": "2026-02-01T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-02-01T02:00:00.000",
+"end_time": "2026-02-01T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-02-01T03:00:00.000",
+"end_time": "2026-02-01T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-02-01T06:00:00.000",
+"end_time": "2026-02-01T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-02-02",
+"sleep_onset": "2026-02-01T23:00:00.000",
+"sleep_end": "2026-02-02T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-02-01T23:00:00.000",
+"end_time": "2026-02-02T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-02-02T01:00:00.000",
+"end_time": "2026-02-02T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-02-02T02:00:00.000",
+"end_time": "2026-02-02T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-02-02T03:00:00.000",
+"end_time": "2026-02-02T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-02-02T06:00:00.000",
+"end_time": "2026-02-02T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-02-03",
+"sleep_onset": "2026-02-02T23:00:00.000",
+"sleep_end": "2026-02-03T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-02-02T23:00:00.000",
+"end_time": "2026-02-03T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-02-03T01:00:00.000",
+"end_time": "2026-02-03T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-02-03T02:00:00.000",
+"end_time": "2026-02-03T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-02-03T03:00:00.000",
+"end_time": "2026-02-03T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-02-03T06:00:00.000",
+"end_time": "2026-02-03T06:30:00.000",
+"duration_min": 30
+}
+]
+},
+{
+"participant_id": "P002",
+"date": "2026-02-04",
+"sleep_onset": "2026-02-03T23:00:00.000",
+"sleep_end": "2026-02-04T06:00:00.000",
+"efficiency_pct": 93.3,
+"restlessness": 0.1,
+"stages": [
+{
+"stage": "light",
+"start_time": "2026-02-03T23:00:00.000",
+"end_time": "2026-02-04T01:00:00.000",
+"duration_min": 120
+},
+{
+"stage": "deep",
+"start_time": "2026-02-04T01:00:00.000",
+"end_time": "2026-02-04T02:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "rem",
+"start_time": "2026-02-04T02:00:00.000",
+"end_time": "2026-02-04T03:00:00.000",
+"duration_min": 60
+},
+{
+"stage": "light",
+"start_time": "2026-02-04T03:00:00.000",
+"end_time": "2026-02-04T06:00:00.000",
+"duration_min": 180
+},
+{
+"stage": "awake",
+"start_time": "2026-02-04T06:00:00.000",
+"end_time": "2026-02-04T06:30:00.000",
+"duration_min": 30
+}
+]
+}
+]

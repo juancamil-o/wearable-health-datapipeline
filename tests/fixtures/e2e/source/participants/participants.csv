@@ -1,0 +1,6 @@
+participant_id,device_id,age,height_cm,gender,chronotype,max_heart_rate
+P001,FBT-0001-AAAAAAAA,31,165,female,A,185
+P002,FBT-0002-BBBBBBBB,32,170,male,A,185
+P002,FBT-0002-BBBBBBBB,32,170,male,A,185
+P003,FBT-0003-CCCCCCCC,33,175,female,B,185
+P004,FBT-0004-DDDDDDDD,34,180,male,B,185

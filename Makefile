@@ -1,7 +1,7 @@
 UV        := uv run --frozen
 PROFILING := analysis/0_profiling/scripts
 
-.PHONY: setup manifest profile fetch-data ingest bronze dq run test lint
+.PHONY: setup manifest profile fetch-data ingest bronze dq run test lint docker-build docker-run docker-test
 
 # --- Environment ----------------------------------------------------------------
 
@@ -25,6 +25,8 @@ profile:
 # --- Pipeline (stage order: DECISIONS.md D-009) ----------------------------------------
 
 PIPELINE := PYTHONPATH=src $(UV) python -m pipeline.cli
+# Run window of `run` / `docker-run`: RUN_DATE, START + END, or a full refresh.
+RUN_ARGS = $(if $(RUN_DATE),--run-date $(RUN_DATE),$(if $(START),--start $(START) --end $(END),--full-refresh)) $(if $(SOURCE),--source $(SOURCE))
 
 # Download the public study bucket into data/raw/ (D-006 A-15a, D-012 IG-04).
 fetch-data:
@@ -46,7 +48,7 @@ dq:
 # START=... END=... for a range backfill (exactly START..END, D-023); otherwise a full refresh
 # (D-006 A-17, A-18, D-014 DQ-02).
 run:
-	$(PIPELINE) run $(if $(RUN_DATE),--run-date $(RUN_DATE),$(if $(START),--start $(START) --end $(END),--full-refresh)) $(if $(SOURCE),--source $(SOURCE))
+	$(PIPELINE) run $(RUN_ARGS)
 
 test:  # D-007 A-28
 	$(UV) pytest
@@ -54,3 +56,20 @@ test:  # D-007 A-28
 lint:  # D-007 A-28
 	$(UV) ruff check src tests
 	$(UV) ruff format --check src tests
+
+# --- Container (D-007 A-26, D-024) -------------------------------------------------------
+
+IMAGE := wearable-health-pipeline
+
+docker-build:
+	docker build --target runtime -t $(IMAGE) .
+
+# Same arguments as `make run`; ./data is mounted, so the lake stays on the host. Runs as the host
+# user so the files it writes are yours.
+docker-run: docker-build
+	docker run --rm --user $$(id -u):$$(id -g) -v "$(CURDIR)/data:/app/data" $(IMAGE) run $(RUN_ARGS)
+
+# The test image: pytest inside the container (what CI runs).
+docker-test:
+	docker build --target test -t $(IMAGE):test .
+	docker run --rm $(IMAGE):test

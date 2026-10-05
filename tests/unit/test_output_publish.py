@@ -16,9 +16,6 @@ from pipeline.run import run_pipeline
 from pipeline.runtime import Run
 
 RULES = Path(__file__).resolve().parents[1] / "fixtures" / "rules"
-# OUT-05: columns that differ between runs by construction (which run wrote the row, when a
-# snapshot was frozen); everything else must be identical.
-RUN_SPECIFIC = ("run_id", "frozen_at")
 
 
 class _Log:
@@ -203,25 +200,3 @@ def test_error_publishes_nothing(tmp_path):
     with pytest.raises(DQError):
         _run(tmp_path)
     assert not (tmp_path / "lake" / MANIFEST_FILE).exists()
-
-
-def _content_checksums(lake: Path) -> dict[str, tuple[int, str]]:
-    """Per published table: row count and an order-independent checksum of its content."""
-    out = {}
-    for table in read_manifest(lake)["tables"]:
-        rel = duckdb.sql(f"SELECT * FROM {Catalog(lake).relation(table)}")
-        cols = ", ".join(c for c in rel.columns if c not in RUN_SPECIFIC)
-        out[table] = duckdb.sql(
-            f"SELECT count(*), bit_xor(hash(({cols}))) FROM {Catalog(lake).relation(table)}"
-        ).fetchone()
-    return out
-
-
-def test_out05_two_runs_on_the_same_input_are_identical(tmp_path):
-    lake = tmp_path / "lake"
-    _run(tmp_path)
-    first = _content_checksums(lake)
-    weekly = read_manifest(lake)["tables"]["gold_weekly_participant"]
-    _run(tmp_path)
-    assert _content_checksums(lake) == first
-    assert read_manifest(lake)["tables"]["gold_weekly_participant"] == weekly
