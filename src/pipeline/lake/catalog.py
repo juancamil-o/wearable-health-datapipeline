@@ -49,3 +49,14 @@ class Catalog:
             raise FileNotFoundError(f"no current partitions for {table}")
         listed = ", ".join("'" + f.replace("'", "''") + "'" for f in files)
         return f"read_parquet([{listed}], hive_partitioning = false)"
+
+
+def create_views(con, lake: Path) -> list[str]:
+    """One DuckDB view per published table, over the partitions of the current manifest
+    (A-20: readers go through the manifest, never by listing directories)."""
+    catalog = Catalog(lake)
+    for table in catalog.published:
+        con.execute(
+            f"CREATE OR REPLACE VIEW {table} AS SELECT * FROM {catalog.relation(table)}"
+        )
+    return sorted(catalog.published)

@@ -1,7 +1,7 @@
 UV        := uv run --frozen
 PROFILING := analysis/0_profiling/scripts
 
-.PHONY: setup manifest profile fetch-data ingest bronze dq run test lint docker-build docker-run docker-test
+.PHONY: setup manifest profile fetch-data ingest bronze dq run query test lint docker-build docker-run docker-test
 
 # --- Environment ----------------------------------------------------------------
 
@@ -49,6 +49,10 @@ dq:
 # (D-006 A-17, A-18, D-014 DQ-02).
 run:
 	$(PIPELINE) run $(RUN_ARGS)
+
+# Deliverable query (D-005 A-12, A-13) against the published gold tables; QUERY=<file> for another.
+query:
+	@$(PIPELINE) query $(or $(QUERY),sql/gold/chronotype_comparison.sql)
 
 test:  # D-007 A-28
 	$(UV) pytest

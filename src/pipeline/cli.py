@@ -12,12 +12,15 @@ Implemented:
                         ingest … gold, output invariants, publish).
                         --start / --end: range backfill of exactly S..E in one run (D-023).
   rollback RUN_ID       make the manifest published by RUN_ID current again (D-006 A-20)
+  query FILE            run a SQL file against the published tables (one view per table)
 """
 
 import argparse
 import sys
 from datetime import date
 from pathlib import Path
+
+import duckdb
 
 from pipeline.bronze.load import run_bronze
 from pipeline.config import LAKE_DIR, RAW_MANIFEST_PATH, SOURCE_DIR, SOURCE_S3_URI
@@ -26,9 +29,16 @@ from pipeline.dq.stage import run_dq
 from pipeline.ingest.fetch import fetch
 from pipeline.ingest.raw import ingest
 from pipeline.ingest.sources import S3PublicSource, make_source
+from pipeline.lake.catalog import create_views
 from pipeline.publish.manifest import rollback
 from pipeline.run import STAGES, run_pipeline
 from pipeline.runtime import Run, get_logger
+
+
+def markdown_table(rel: duckdb.DuckDBPyRelation) -> str:
+    rows = [[("" if v is None else str(v)) for v in r] for r in rel.fetchall()]
+    lines = ["| " + " | ".join(rel.columns) + " |", "|" + "---|" * len(rel.columns)]
+    return "\n".join(lines + ["| " + " | ".join(r) + " |" for r in rows])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -62,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_rollback.add_argument("run_id")
     p_rollback.add_argument("--lake", type=Path, default=LAKE_DIR)
+    p_query = sub.add_parser(
+        "query", help="run a SQL file against the published tables"
+    )
+    p_query.add_argument("sql_file", type=Path)
+    p_query.add_argument("--lake", type=Path, default=LAKE_DIR)
     args = parser.parse_args(argv)
     if args.command == "run" and (args.start is None) != (args.end is None):
         parser.error("--start and --end go together")
@@ -95,6 +110,10 @@ def main(argv: list[str] | None = None) -> int:
         except DQError as e:
             log.error("run failed: nothing is published", fields={"reason": str(e)})
             return 1
+    elif args.command == "query":
+        con = duckdb.connect()
+        create_views(con, args.lake)
+        print(markdown_table(con.sql(args.sql_file.read_text(encoding="utf-8"))))
     elif args.command == "rollback":
         rollback(args.lake, args.run_id)
         log.info("rolled back", fields={"manifest_of": args.run_id})

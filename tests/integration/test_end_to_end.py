@@ -153,3 +153,16 @@ def test_out05_two_runs_on_the_same_input_are_identical(tmp_path):
     assert _run(lake, "--full-refresh") == 0
     assert _content_checksums(lake) == first
     assert read_manifest(lake)["tables"]["gold_weekly_participant"] == weekly
+
+
+def test_query_command_reads_the_published_gold(lake, capsys):
+    sql = (
+        Path(__file__).resolve().parents[2]
+        / "sql"
+        / "gold"
+        / "chronotype_comparison.sql"
+    )
+    assert main(["query", str(sql), "--lake", str(lake)]) == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert lines[0].startswith("| metric | n_a |")
+    assert len(lines) == 2 + 9  # header, separator, one row per gold metric

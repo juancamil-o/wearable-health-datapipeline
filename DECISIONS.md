@@ -904,6 +904,30 @@ publish model from D-006 A-20, work area from D-014 DQ-01, retention from D-010 
 
 ---
 
+## D-025 — README delivery sections and the deliverable query
+
+**Date:** 2026-10-05
+**Status:** Accepted
+**Source:** questions asked before writing the README sections of D-008 (no form).
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| RD-01 | How the analytical query is delivered | A SQL file, `sql/gold/chronotype_comparison.sql`, run by `make query` against the published tables (one DuckDB view per table, from the manifest; no new dependency). The README shows the query's output on the study data: all metrics of `gold_chronotype_comparison`. | The query and its output pasted in the README only. |
+| RD-02 | Reading of the results | A short descriptive reading: where cohorts A and B differ most and where not, stating the limits (A-12 is descriptive only: no test, no intervals; 22–28 participants per cohort; PF-04 and coverage exclusions). | Numbers only. |
+| RD-03 | AI usage disclosure | A factual draft written by the AI (what the AI did, what the author decided, how the work was verified), marked as a draft for the author to review before delivery. | Headings only, for the author to write. |
+
+### Implementation details (proposed during implementation; not asked separately)
+- `pipeline.cli query FILE` prints the result as a Markdown table (pasted into the README as is);
+  `lake/catalog.create_views` builds the views.
+- A-13's "eight metrics" appear as nine rows: the survey metric is split into `readiness_score` and
+  `fatigue_score`, as defined in D-005.
+- The README's security section restates A-32 and what the repository already does (no data
+  committed, no credentials, non-root container, allowlisted build context, logs without measurement
+  values); it adds no new control.
+
+---
+
 ## Pending (not decided — do not assume)
 Nothing pending. The four decision forms were converted on 2026-10-03 into English decision
 records (decision taken, rejected alternatives with their trade-offs, where it is recorded), which
