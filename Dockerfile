@@ -19,6 +19,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
+COPY sql ./sql
 RUN useradd --create-home --uid 1000 pipeline && mkdir -p /app/data && chown pipeline /app/data
 USER pipeline
 ENTRYPOINT ["python", "-m", "pipeline.cli"]

@@ -12,7 +12,7 @@ Design decisions are recorded in [`DECISIONS.md`](DECISIONS.md) and are binding.
 | 1 | Data quality design | [`analysis/1_data_quality/`](analysis/1_data_quality/Checks.md) | Accepted (D-002, D-003, D-010) |
 | 2 | Architecture | [`analysis/2_architecture/`](analysis/2_architecture/Decision_Record_Architecture.md) | Accepted (D-004 – D-008, D-011 table schemas) |
 | 3 | Implementation | [`src/pipeline/`](src/pipeline/README.md), `sql/`, `tests/` | Stages 1–6 (`ingest`, `bronze`, `dq`, `silver`, `gold`, output invariants, `publish`) and range backfill done |
-| 4 | Delivery | this README, `Dockerfile`, `.github/workflows/ci.yml` | Done (the AI usage section is a draft for the author's review) |
+| 4 | Delivery | this README, `Dockerfile`, `.github/workflows/ci.yml` | Done |
 
 ## Repository map
 
@@ -211,8 +211,6 @@ Health data, even pseudonymized, is treated as sensitive (D-008 A-32).
   identifiers. Column masking was considered and not implemented (A-32).
 
 ## AI usage disclosure
-
-> **Draft — to be reviewed by the author before delivery.**
 
 This project was built with **Claude Code** (Anthropic; model Claude Opus 5.5) as a coding assistant.
 

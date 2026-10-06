@@ -915,7 +915,7 @@ publish model from D-006 A-20, work area from D-014 DQ-01, retention from D-010 
 |---|---|---|---|
 | RD-01 | How the analytical query is delivered | A SQL file, `sql/gold/chronotype_comparison.sql`, run by `make query` against the published tables (one DuckDB view per table, from the manifest; no new dependency). The README shows the query's output on the study data: all metrics of `gold_chronotype_comparison`. | The query and its output pasted in the README only. |
 | RD-02 | Reading of the results | A short descriptive reading: where cohorts A and B differ most and where not, stating the limits (A-12 is descriptive only: no test, no intervals; 22–28 participants per cohort; PF-04 and coverage exclusions). | Numbers only. |
-| RD-03 | AI usage disclosure | A factual draft written by the AI (what the AI did, what the author decided, how the work was verified), marked as a draft for the author to review before delivery. | Headings only, for the author to write. |
+| RD-03 | AI usage disclosure | A factual draft written by the AI (what the AI did, what the author decided, how the work was verified), marked as a draft for the author to review before delivery. *Reviewed by the author on 2026-10-06; the draft marker was removed.* | Headings only, for the author to write. |
 
 ### Implementation details (proposed during implementation; not asked separately)
 - `pipeline.cli query FILE` prints the result as a Markdown table (pasted into the README as is);

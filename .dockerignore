@@ -3,6 +3,7 @@
 !pyproject.toml
 !uv.lock
 !src/
+!sql/
 !tests/
 !analysis/1_data_quality/Checks.md
 **/__pycache__
