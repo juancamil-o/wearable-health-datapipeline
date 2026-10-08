@@ -9,7 +9,8 @@ The run window comes from `--run-date D` (D and the LOOKBACK_DAYS before it), `-
 D-023) (D-006 A-17, A-18; D-014 DQ-02). If stage 3 has an ERROR
 violation, the run stops there: the report is written and nothing is published (D-002).
 `--until gold` builds and checks everything but does not publish (the staged partitions stay
-unreferenced and fall to retention).
+unreferenced and fall to retention). The caller holds the lake lock (`lake/lock.py`); if the
+manifest changed anyway since the run read it, the run fails without publishing (D-026 AU-01).
 """
 
 from datetime import UTC, date, datetime
@@ -22,7 +23,7 @@ from pipeline.dq.stage import input_checks
 from pipeline.gold.build import build_gold
 from pipeline.ingest.raw import ingest
 from pipeline.lake.catalog import Catalog
-from pipeline.publish.manifest import apply_retention, publish
+from pipeline.publish.manifest import PublishConflict, apply_retention, publish
 from pipeline.runtime import Run
 from pipeline.silver.build import build_silver, run_window
 
@@ -72,6 +73,10 @@ def run_pipeline(
                 clock = run_date or datetime.now(UTC).date()
                 build_gold(ctx, catalog, dates, clock)
             output_invariants(ctx, catalog)
+        if until == "publish" and catalog is not None and catalog.manifest_changed():
+            raise PublishConflict(
+                f"the manifest changed since this run read it (was {catalog.base_run_id})"
+            )
     except Exception as e:
         # Unexpected failure after stage 3 started: the report is still written (D-002).
         ctx.finalize(failure=f"{type(e).__name__}: {e}")

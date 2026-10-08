@@ -3,7 +3,8 @@
 Each fixture overlays files on the clean base dataset (`_base/`) and states in
 `expected.json` the counts the DQ report must show and the resulting values:
   results     {"<CHECK>/<source>": {"violations": n, "rows_changed": n, ...}}
-  <entity>    {"<key>": {"<column>": value, "dq_flags": [ids that must be present]}}
+  <entity>    {"<key>": {"<column>": value, "dq_flags": [ids that must be present],
+                         "dq_flags_absent": [ids that must not be present]}}
               (composite keys joined with "/", e.g. "P001/2026-01-08")
   row_counts  {"<entity>": n}
   quarantine  {"<CHECK>": n}  rows in dq_quarantine for that check
@@ -106,6 +107,12 @@ def test_rule_fixture(tmp_path, fixture):
             for name, value in fields.items():
                 if name == "dq_flags":
                     assert set(value) <= set(found[0]["dq_flags"]), (
+                        entity,
+                        key,
+                        found[0],
+                    )
+                elif name == "dq_flags_absent":
+                    assert not set(value) & set(found[0]["dq_flags"]), (
                         entity,
                         key,
                         found[0],

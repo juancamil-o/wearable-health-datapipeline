@@ -59,6 +59,16 @@ def test_xs05_escalates_when_the_file_rate_exceeds_the_max(ctx, quarantined, esc
     assert (result.violations > 0, result.escalated) == (escalated, escalated)
 
 
+def test_xs05_does_not_count_stuck_sensor_quarantines(ctx):
+    # D-026 AU-03: 2 of 3 rows quarantined by HR-11 (a device failure) do not escalate...
+    ctx.quarantine("HR-11", "heart_rate", "clean_x", "v >= 2", "bronze_x", "stuck")
+    result = ctx.escalate_quarantine_rates(["bronze_x"])
+    assert (result.violations, result.escalated, result.metric_value) == (0, False, 0.0)
+    # ...while any other quarantine reason still does
+    ctx.quarantine("HR-08", "heart_rate", "clean_x", "v = 1", "bronze_x", "range")
+    assert ctx.escalate_quarantine_rates(["bronze_x"]).escalated
+
+
 def test_finalize_writes_results_quarantine_and_report_listing_every_check(ctx):
     ctx.record("STP-09", "steps", rows_checked=3, violations=0)
     report_dir = ctx.finalize()

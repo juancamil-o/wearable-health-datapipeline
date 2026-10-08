@@ -11,8 +11,13 @@ Implemented:
                         stages 1-6 in one run with one DQ report (D-009 order:
                         ingest … gold, output invariants, publish).
                         --start / --end: range backfill of exactly S..E in one run (D-023).
-  rollback RUN_ID       make the manifest published by RUN_ID current again (D-006 A-20)
+  rollback RUN_ID       make the manifest published by RUN_ID current again (D-006 A-20);
+                        refused if any partition it references is gone (D-026 AU-10)
+  unlock                remove the lake lock left by a run that died (D-026 AU-01)
   query FILE            run a SQL file against the published tables (one view per table)
+
+Commands that write the lake (ingest, bronze, dq, run, rollback) hold the lake lock: a second
+writer fails at once with exit code 1 (D-026 AU-01).
 """
 
 import argparse
@@ -26,11 +31,13 @@ from pipeline.bronze.load import run_bronze
 from pipeline.config import LAKE_DIR, RAW_MANIFEST_PATH, SOURCE_DIR, SOURCE_S3_URI
 from pipeline.dq.context import DQError
 from pipeline.dq.stage import run_dq
+from pipeline.gold.build import SchemaChanged
 from pipeline.ingest.fetch import fetch
 from pipeline.ingest.raw import ingest
 from pipeline.ingest.sources import S3PublicSource, make_source
 from pipeline.lake.catalog import create_views
-from pipeline.publish.manifest import rollback
+from pipeline.lake.lock import LockHeld, run_lock, unlock
+from pipeline.publish.manifest import PublishConflict, RollbackError, rollback
 from pipeline.run import STAGES, run_pipeline
 from pipeline.runtime import Run, get_logger
 
@@ -72,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_rollback.add_argument("run_id")
     p_rollback.add_argument("--lake", type=Path, default=LAKE_DIR)
+    p_unlock = sub.add_parser("unlock", help="remove a lake lock left by a dead run")
+    p_unlock.add_argument("--lake", type=Path, default=LAKE_DIR)
     p_query = sub.add_parser(
         "query", help="run a SQL file against the published tables"
     )
@@ -85,39 +94,44 @@ def main(argv: list[str] | None = None) -> int:
     log = get_logger(f"pipeline.{args.command}", run)
     if args.command == "fetch-data":
         fetch(S3PublicSource(args.source), args.dest, RAW_MANIFEST_PATH, log)
-    elif args.command == "ingest":
-        ingest(make_source(args.source), args.lake, run, log)
-    elif args.command == "bronze":
-        run_bronze(args.lake, run, log)
-    elif args.command == "dq":
-        try:
-            run_dq(args.lake, run, log)
-        except DQError as e:
-            log.error("run failed: nothing is published", fields={"reason": str(e)})
-            return 1
-    elif args.command == "run":
-        try:
-            run_pipeline(
-                make_source(args.source),
-                args.lake,
-                run,
-                log,
-                run_date=args.run_date,
-                full_refresh=args.full_refresh,
-                backfill=(args.start, args.end) if args.start else None,
-                until=args.until,
-            )
-        except DQError as e:
-            log.error("run failed: nothing is published", fields={"reason": str(e)})
-            return 1
     elif args.command == "query":
         con = duckdb.connect()
         create_views(con, args.lake)
         print(markdown_table(con.sql(args.sql_file.read_text(encoding="utf-8"))))
+    elif args.command == "unlock":
+        log.info("lock removed", fields={"held": unlock(args.lake)})
+    else:
+        try:
+            with run_lock(args.lake, run, log):
+                _write_command(args, run, log)
+        except (DQError, LockHeld, PublishConflict, RollbackError, SchemaChanged) as e:
+            log.error("run failed: nothing is published", fields={"reason": str(e)})
+            return 1
+    return 0
+
+
+def _write_command(args, run: Run, log) -> None:
+    """The commands that write the lake; the caller holds the lake lock."""
+    if args.command == "ingest":
+        ingest(make_source(args.source), args.lake, run, log)
+    elif args.command == "bronze":
+        run_bronze(args.lake, run, log)
+    elif args.command == "dq":
+        run_dq(args.lake, run, log)
+    elif args.command == "run":
+        run_pipeline(
+            make_source(args.source),
+            args.lake,
+            run,
+            log,
+            run_date=args.run_date,
+            full_refresh=args.full_refresh,
+            backfill=(args.start, args.end) if args.start else None,
+            until=args.until,
+        )
     elif args.command == "rollback":
         rollback(args.lake, args.run_id)
         log.info("rolled back", fields={"manifest_of": args.run_id})
-    return 0
 
 
 if __name__ == "__main__":

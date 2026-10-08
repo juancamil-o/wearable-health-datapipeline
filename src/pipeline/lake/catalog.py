@@ -9,12 +9,16 @@ replaces that one file atomically. Until then, a run's partitions are *staged*.
 `Catalog` gives a run its view of the lake: published partitions overlaid with the partitions it
 staged itself, so a later stage of the same run reads what an earlier stage just wrote.
 Partition key "" denotes an unpartitioned table (dimensions).
+
+The overlay is built from the manifest read when the catalog was created; `manifest_changed()`
+tells whether another run published since, in which case publishing this overlay would undo that
+run's partitions (a lost update), so the run must not publish (D-026 AU-01).
 """
 
 import json
 from pathlib import Path
 
-from pipeline.config import MANIFEST_FILE
+from pipeline.config import MANIFEST_FILE, MIN_DAY_COVERAGE
 
 
 def read_manifest(lake: Path) -> dict:
@@ -27,8 +31,14 @@ def read_manifest(lake: Path) -> dict:
 class Catalog:
     def __init__(self, lake: Path):
         self.lake = Path(lake)
-        self.published: dict[str, dict[str, str]] = read_manifest(lake)["tables"]
+        manifest = read_manifest(lake)
+        self.base_run_id: str | None = manifest.get("run_id")
+        self.published: dict[str, dict[str, str]] = manifest["tables"]
         self.staged: dict[str, dict[str, str]] = {}
+
+    def manifest_changed(self) -> bool:
+        """True when the published manifest is no longer the one this catalog was built on."""
+        return read_manifest(self.lake).get("run_id") != self.base_run_id
 
     def stage(self, table: str, partition: str, path: Path) -> None:
         rel = Path(path).relative_to(self.lake).as_posix()
@@ -53,7 +63,10 @@ class Catalog:
 
 def create_views(con, lake: Path) -> list[str]:
     """One DuckDB view per published table, over the partitions of the current manifest
-    (A-20: readers go through the manifest, never by listing directories)."""
+    (A-20: readers go through the manifest, never by listing directories). The thresholds a
+    reader's query needs are set as DuckDB variables from config.py, so SQL files never
+    hardcode them (`getvariable('min_day_coverage')`, D-026 AU-09)."""
+    con.execute("SET VARIABLE min_day_coverage = ?", [MIN_DAY_COVERAGE])
     catalog = Catalog(lake)
     for table in catalog.published:
         con.execute(

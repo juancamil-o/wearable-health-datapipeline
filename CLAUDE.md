@@ -8,4 +8,4 @@
   and a count in the data quality report.
 - Thresholds and constants live in config.py, never hardcoded.
 - During profiling: only report findings. Do not fix anything.
-- Code and documentation language: [English]
+- Code and documentation language: English

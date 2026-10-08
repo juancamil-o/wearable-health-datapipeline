@@ -25,6 +25,7 @@ PRIMARY_KEYS = {  # D-011
     "silver_heart_rate": ["participant_id", "ts_local"],
     "silver_minute": ["participant_id", "ts_local"],
     "gold_daily_participant": ["participant_id", "date"],
+    "gold_participant": ["participant_id"],  # D-026 AU-08
     "gold_weekly_participant": ["participant_id", "study_week", "snapshot_version"],
     "gold_chronotype_comparison": ["metric"],
 }

@@ -656,10 +656,10 @@ _CHECKS = [
         "STP-09",
         "steps",
         "WARNING",
-        False,
+        True,
         "input",
         "steps > soft maximum (dictionary: bursts may exceed 30)",
-        "Flag",
+        "Count only (D-026 AU-04)",
         ("STEPS_SOFT_MAX",),
     ),
     Check(
@@ -868,9 +868,10 @@ _CHECKS = [
         "ERROR",
         False,
         "input",
-        "Quarantine rate per source file ≤ threshold, else escalate",
+        "Quarantine rate per source file ≤ threshold, else escalate; stuck-sensor (HR-11) "
+        "quarantines do not count [AU-03]",
         "",
-        ("QUARANTINE_RATE_MAX",),
+        ("QUARANTINE_RATE_MAX", "QUARANTINE_RATE_EXCLUDED_CHECKS"),
     ),
     Check(
         "XS-06",

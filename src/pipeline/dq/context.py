@@ -8,7 +8,8 @@ check bookkeeping every cleaning module uses:
                        as `raw_record` (joined back through `source_file` + `source_position`);
   - `flag(...)`        append a check ID to the `dq_flags` list of matching rows;
   - `escalate_quarantine_rates()`  XS-05: a source file whose quarantine rate exceeds
-                       `QUARANTINE_RATE_MAX` escalates to ERROR (D-002 rule 2);
+                       `QUARANTINE_RATE_MAX` escalates to ERROR (D-002 rule 2); quarantines of
+                       `QUARANTINE_RATE_EXCLUDED_CHECKS` do not count (D-026 AU-03);
   - `finalize()`       write dq_results, dq_quarantine and the report; raise `DQError` if any ERROR
                        check has violations — after writing, so the report exists (D-002).
 """
@@ -19,7 +20,12 @@ from pathlib import Path
 
 import duckdb
 
-from pipeline.config import DQ_LAYER, QUARANTINE_RATE_MAX, WORK_SUBDIR
+from pipeline.config import (
+    DQ_LAYER,
+    QUARANTINE_RATE_EXCLUDED_CHECKS,
+    QUARANTINE_RATE_MAX,
+    WORK_SUBDIR,
+)
 from pipeline.dq.catalog import check
 from pipeline.dq.report import write_report
 from pipeline.runtime import Run
@@ -234,16 +240,22 @@ class DQContext:
     # --- XS-05 -------------------------------------------------------------------------
 
     def escalate_quarantine_rates(self, bronze_tables: list[str]) -> Result:
-        """XS-05 per source file: quarantined rows ÷ bronze rows of that file."""
+        """XS-05 per source file: quarantined rows ÷ bronze rows of that file. Rows quarantined
+        by an excluded check (a stuck sensor, D-026 AU-03) stay out of silver but do not count:
+        they are a device failure, not a sign that the source format changed."""
         union = " UNION ALL ".join(
             f"SELECT source_file, count(*) AS n FROM {t} GROUP BY 1"
             for t in bronze_tables
         )
-        rows = self.con.execute(f"""
+        rows = self.con.execute(
+            f"""
             WITH files AS ({union}),
-                 q AS (SELECT source_file, count(*) AS n FROM dq_quarantine GROUP BY 1)
+                 q AS (SELECT source_file, count(*) AS n FROM dq_quarantine
+                       WHERE NOT list_contains(?, check_id) GROUP BY 1)
             SELECT f.source_file, f.n, coalesce(q.n, 0)
-            FROM files f LEFT JOIN q USING (source_file)""").fetchall()
+            FROM files f LEFT JOIN q USING (source_file)""",
+            [list(QUARANTINE_RATE_EXCLUDED_CHECKS)],
+        ).fetchall()
         over = [(f, nq / n) for f, n, nq in rows if n and nq / n > QUARANTINE_RATE_MAX]
         worst = max((nq / n for _, n, nq in rows if n), default=0.0)
         for source_file, rate in over:

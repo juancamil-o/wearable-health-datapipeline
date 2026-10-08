@@ -1,6 +1,7 @@
 # Design Decisions
 
 Binding record of design decisions (see `CLAUDE.md`). If it is not here, it is not decided.
+D-026 records the audit of the delivered pipeline (`analysis/3_audit/`).
 
 Format per decision: context, decision, rejected alternatives, consequences,
 when to revisit.
@@ -224,7 +225,8 @@ it; IDs match the form; IDs with a letter suffix, e.g. A-08a, were follow-up que
 | Daily steps | Sum of `steps` over the day's minutes with data; no imputation. The day carries `coverage_pct`; days below `MIN_DAY_COVERAGE` are excluded from cohort aggregates (D-003 M-03). |
 | Active minutes per day | Count of the day's minutes with `steps > ACTIVE_MINUTE_STEPS_THRESHOLD`. |
 | Sleep midpoint | Midpoint between `sleep_onset` and `sleep_end` (after D-010 PF-06; D-003 SL-08 is superseded), expressed as minutes relative to 00:00 of the wake-up date (negative = before midnight). Averaged in minutes, displayed as HH:MM. Avoids the midnight wrap (23:30 and 00:30 average to 00:00, not 12:00). |
-| Resting HR | Mean `heart_rate_bpm` over the minutes of the sleep session (between `sleep_onset` and `sleep_end`), excluding quarantined minutes; assigned to the wake-up date (A-06). |
+| Resting HR | Mean `heart_rate_bpm` over the minutes of the sleep session (between `sleep_onset` and `sleep_end`), excluding quarantined minutes; assigned to the wake-up date (A-06). *Valid for aggregates when the sleep window's heart-rate coverage ≥ `MIN_DAY_COVERAGE` (D-026 AU-06).* |
+| Activity midpoint | *Added by D-026 AU-09:* steps-weighted mean minute of the day (minutes after local midnight); valid when the day's steps coverage ≥ `MIN_DAY_COVERAGE`. |
 | Survey scores | Mean `readiness_score` and mean `fatigue_score`. |
 
 Each metric is averaged per participant first, then per chronotype cohort (A-12).
@@ -249,7 +251,7 @@ Each metric is averaged per participant first, then per chronotype cohort (A-12)
 ### Decisions
 | ID | Topic | Decision | Rejected |
 |---|---|---|---|
-| A-15 | Source | Configurable: S3 URI or local path. Default is the local path `data/raw/`; reading from S3 is documented. DuckDB reads S3 through its `httpfs` extension. | S3 only; local only (no cloud read). |
+| A-15 | Source | Configurable: S3 URI or local path. Default is the local path `data/raw/`; reading from S3 is documented. ~~DuckDB reads S3 through its `httpfs` extension.~~ *S3 is read with the Python standard library (D-012 IG-04; D-024 DL-01).* | S3 only; local only (no cloud read). |
 | A-15a | How the data reaches whoever runs the pipeline | The data is not committed (`data/` in `.gitignore`). `make fetch-data` downloads the public bucket into `data/raw/` without credentials (verified 2026-10-01: the bucket is publicly listable). Tests and CI use a small fixture dataset versioned in `tests/fixtures/`. | Git LFS; data only inside a zip delivery. |
 | A-16 | Raw / bronze | Exact copy of the source files (immutable, by ingestion date) + a bronze table holding values as text plus `source_file`, `source_position`, `ingested_at`, `run_id`. | Bronze table only (not reproducible if the source changes); file copy only (no per-record lineage). |
 | A-17 | Execution mode | Incremental by date: `--run-date D` reprocesses and overwrites partition D. Plus `--full-refresh`. | Always full refresh; full refresh now with the incremental only documented. |
@@ -311,7 +313,7 @@ Each metric is averaged per participant first, then per chronotype cohort (A-12)
 ### Approved dependencies
 - `pytest` (dev) and `ruff` (dev), approved by the user on 2026-10-01.
 - `uv` (tool, not a runtime dependency).
-- DuckDB's `httpfs` extension (runtime; DuckDB downloads it on first use).
+- ~~DuckDB's `httpfs` extension (runtime; DuckDB downloads it on first use).~~ *Not used (D-024 DL-01).*
 - `duckdb` itself was approved in D-001.
 
 ### Consequences
@@ -352,7 +354,7 @@ dots (`0. Profiling/`), awkward in Make, shells and Python.
 | R-01 | Pipeline vs study work | Two areas. The pipeline is `src/pipeline/`, `sql/`, `tests/` (A-25, unchanged). Study work that is not part of the pipeline goes in `analysis/`, numbered by phase: `0_profiling/`, `1_data_quality/`, `2_architecture/`. | `pipeline/` at the root with numbered stage folders (Python cannot import names that start with a digit; it would also supersede A-25 for no gain); everything under `docs/` now. |
 | R-02 | Folder naming | snake_case, no spaces or dots. | Keeping `0. Profiling` style. |
 | R-03 | Pipeline stage order | 1 `ingest` → 2 `bronze` → 3 `dq` (input checks, cleaning, quarantine) → 4 `silver` → 5 `gold` → `dq` output invariants (ERROR blocks publishing) → 6 `publish`. `cli.py` runs the stages in this order. The order is documented here and in `src/pipeline/README.md`, not encoded in module names. | Numbered module names. |
-| R-04 | Placeholders | Stages not built yet exist as empty packages whose docstrings state purpose, inputs, outputs and decisions. Pipeline `make` targets fail with "not implemented yet" until built. | Creating folders only when implemented. |
+| R-04 | Placeholders | Stages not built yet exist as empty packages whose docstrings state purpose, inputs, outputs and decisions. Pipeline `make` targets fail with "not implemented yet" until built. *Every stage is built (D-022); no placeholder remains.* | Creating folders only when implemented. |
 | R-05 | Profiling after the reorganisation | Profiling stays runnable as `make profile` from `analysis/0_profiling/scripts/` and is never part of `make run`. | Deleting the profiling code after profiling. |
 
 ### Consequences
@@ -505,6 +507,11 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
 | `gold_weekly_participant` (biostatistics; immutable snapshot) | participant-week-version; PK (`participant_id`, `study_week`, `snapshot_version`) | `participant_id VARCHAR`, `study_week SMALLINT`, `week_start DATE`, `week_end DATE`, `chronotype VARCHAR`, `age INTEGER`, `gender VARCHAR`; for each metric in `steps_total`, `active_minutes`, `resting_hr`, `total_sleep_min`, `sleep_efficiency_pct`, `deep_sleep_pct`, `sleep_midpoint_min`, `readiness_score`, `fatigue_score`: `<metric>_mean DOUBLE`, `<metric>_sd DOUBLE`, `<metric>_n_days SMALLINT`; `flagged_value_count INTEGER`, `snapshot_version SMALLINT`, `frozen_at TIMESTAMP` |
 | `gold_chronotype_comparison` | metric; PK `metric` (scope SC-06) | `metric VARCHAR`, `n_a INTEGER`, `mean_a`, `median_a`, `sd_a`, `iqr_a` (`DOUBLE`), `n_b INTEGER`, `mean_b`, `median_b`, `sd_b`, `iqr_b` (`DOUBLE`), `diff_mean_b_minus_a DOUBLE`, `diff_median_b_minus_a DOUBLE`, `n_participants_excluded INTEGER` |
 
+*Amended by D-026: `gold_daily_participant` gains `activity_midpoint_min INTEGER` (after
+`active_minutes`) and `resting_hr_coverage_pct DOUBLE` (after `hr_coverage_pct`);
+`gold_weekly_participant` gains the `activity_midpoint_min_*` triple; new table `gold_participant`
+(AU-06, AU-08, AU-09).*
+
 ### Consequences
 - Any column change after this point is a schema change and needs approval (`CLAUDE.md`, A-33).
 - `silver_participants.steps_unit_per_hour` is set from the steps files (STP-11) and drives the
@@ -535,8 +542,9 @@ Plus lineage (SC-01) and `dq_flags` on every table, except as noted.
   readers take the union of all files.
 - `run_id` format: `YYYYMMDDTHHMMSSZ-<8 hex>` (UTC start time + random suffix).
 - The S3 source is read anonymously over HTTPS, which covers public buckets such as the study
-  bucket. A private bucket would need signed requests; not implemented. Reading the lake from S3 in
-  later stages still uses DuckDB `httpfs` (A-15).
+  bucket. A private bucket would need signed requests; not implemented. ~~Reading the lake from S3 in
+  later stages still uses DuckDB `httpfs` (A-15).~~ *The lake is local only; what changes on AWS is
+  listed in the README (D-026, AUD-12).*
 - Keys ending in `/` (S3 folder markers) are not files and are skipped.
 - Hidden files of a local source (name starting with `.`, e.g. `.DS_Store`) are operating-system
   artefacts, not source objects, and are skipped.
@@ -786,8 +794,10 @@ PF-04 / T-09 / T-10 / T-13, scope from D-014 DQ-02, publish model from D-006 A-2
 | GD-03 | Clock for freezing a week (A-08a) | The run date for `--run-date D`; a `--full-refresh` uses the current UTC date. Week W is frozen once that date is at least its last day + `LOOKBACK_DAYS`. | A full refresh measured against the last study day (week 4 would wait). |
 
 ### Implementation details (proposed during implementation; not asked separately)
-- Gold is computed from the run's work database (all study days, D-014 DQ-02); `gold_daily_participant`
-  writes the run-window partitions, the weekly snapshots and the comparison are computed over all days.
+- ~~Gold is computed from the run's work database (all study days, D-014 DQ-02); `gold_daily_participant`
+  writes the run-window partitions, the weekly snapshots and the comparison are computed over all days.~~
+  *Superseded by D-026 AU-07: the weekly snapshots and the comparison aggregate the daily mart as the
+  run publishes it.*
 - `gold_daily_participant` is dense: one row per enrolled participant and study day (50 × 28), also on
   days without data. Coverage columns are percentages (0–100); `*_low_coverage` = coverage below
   `MIN_DAY_COVERAGE`. `active_minutes` and the step / heart-rate metrics are NULL on a day without
@@ -925,6 +935,67 @@ publish model from D-006 A-20, work area from D-014 DQ-01, retention from D-010 
 - The README's security section restates A-32 and what the repository already does (no data
   committed, no credentials, non-root container, allowlisted build context, logs without measurement
   values); it adds no new control.
+
+---
+
+## D-026 — Audit: operations, data-quality signal, marts (decision record)
+
+**Date:** 2026-10-06
+**Status:** Accepted
+**Source:** audit of commit `8e53ab1` (`analysis/3_audit/findings.md`) and its decision record
+`analysis/3_audit/Decision_Record_Audit.md` (IDs match: finding AUD-xx → decision AU-xx).
+**Amends:** D-002 rule 2 (XS-05 scope), D-005 A-13 (new metric) and the resting-HR exclusion of
+M-03 / SC-05, D-011 (gold schemas), D-021 (what the weekly mart and the comparison are computed
+from). Notes are added inline where older text no longer holds.
+
+### Decisions
+| ID | Topic | Decision | Rejected |
+|---|---|---|---|
+| AU-01 | Concurrent runs (AUD-01) | Lake lock `_lock.json` (atomic create; S3: conditional PUT) held by every command that writes the lake; a second writer fails at once (exit 1). A lock older than `LOCK_STALE_HOURS` = 6 is replaced; `pipeline.cli unlock` removes one by hand. Before publishing, the run checks that the manifest is the one it read and fails without publishing otherwise. | Publish check only; documenting scheduler concurrency only; 2 h / 24 h. |
+| AU-03 | XS-05 and stuck sensors (AUD-03) | Quarantines by HR-11 do not count toward the XS-05 rate (`QUARANTINE_RATE_EXCLUDED_CHECKS`); every other reason still escalates. | XS-05 as an alert only; keeping it. |
+| AU-04 | STP-09 (AUD-04) | Report-only: counted, no per-row flag. | Flag kept but left out of `flagged_value_count`; keeping it. |
+| AU-05 | PF-04 (AUD-05) | Kept; the measured ≈ 2.4 bpm daytime leak into the sleep window is documented. | Including the 3 participants; using only their minutes before 07:00. |
+| AU-06 | `resting_hr` coverage (AUD-06) | New `gold_daily_participant.resting_hr_coverage_pct` (sleep-window minutes with heart rate ÷ window minutes, PF-03); `resting_hr` counts in weekly / cohort aggregates when it is ≥ `MIN_DAY_COVERAGE`, replacing the calendar-day test for this metric. | NULL without a column; keeping the day test. |
+| AU-07 | One source of truth (AUD-07) | `gold_weekly_participant` and `gold_chronotype_comparison` aggregate `gold_daily_participant` as the run publishes it (published partitions overlaid with the run's). | Computing from all of bronze, documented. |
+| AU-08 | Participant attributes (AUD-08) | New `gold_participant` (`participant_id`, `chronotype`, `age`, `gender`, `height_cm`, `steps_unit_per_hour`, `run_id`; PK `participant_id`; unpartitioned, rewritten every run), readable by both teams. No `device_id` (A-14 stands). | Read access to `silver_participants`; denormalizing into the daily mart (reverses SC-07). |
+| AU-09 | Query and activity timing (AUD-09) | (1) The deliverable SQL recomputes the comparison from `gold_daily_participant` + `gold_participant`; a test checks it equals `gold_chronotype_comparison`. (2) New metric `activity_midpoint_min` (steps-weighted mean minute of the day) in the daily, weekly and comparison marts, valid on days with enough step coverage. | Neither. |
+| AU-11 | Deploying a gold schema change (AUD-11) | A run that finds published `gold_daily_participant` partitions with another column set fails ("run --full-refresh") and publishes nothing; the first run after deploying is a full refresh. | `union_by_name` (old days silently NULL in the new columns). |
+
+### Implementation details (proposed during implementation; not asked separately)
+- **AU-02 (AUD-02):** a frozen week is compared with the version the published manifest points at,
+  never with the disk listing (A-20). A changed week gets the number after the highest version in
+  any published manifest (`_manifests/`), so published numbers are contiguous; a file left at that
+  path by a run that did not publish is replaced (safe under the AU-01 lock). A published version
+  with an older column set counts as changed.
+- **AU-10 (AUD-10):** `rollback` refuses an unknown run ID and a manifest that references a missing
+  partition (`RollbackError`, exit 1), and holds the lock.
+- **AU-01:** the lock covers `ingest`, `bronze`, `dq`, `run`, `rollback`; `fetch-data` (writes
+  `data/raw/`) and `query` (read only) do not take it. The lock file records `run_id`, `acquired_at`,
+  host and pid; a run releases only its own lock. The publish check compares the manifest's `run_id`
+  with the one read when silver started; it runs before the report is finalized (the report says
+  `failed`) and again inside `publish`.
+- **AU-06:** window minutes = `ceil(epoch(sleep_end) / 60) − ceil(epoch(sleep_onset) / 60)`, so the
+  minutes of the first night before the study's first minute count as missing.
+- **AU-09:** `activity_midpoint_min` uses the start of each minute and is rounded half up to an
+  integer, like `sleep_midpoint_min`; NULL on a day without steps. Linear mean over the calendar day
+  (activity is diurnal; no midnight wrap). The CLI's views set `getvariable('min_day_coverage')` from
+  `config.py`, so the SQL file does not hardcode the threshold.
+- **AU-11:** the check compares each kept partition's columns with the columns this version writes;
+  `SchemaChanged` fails the run like an ERROR (report written, exit 1).
+
+### Consequences
+- **AU-03:** a stuck sensor longer than 5 % of a file no longer stops the run; HR-11 still reports
+  every quarantined minute and `metric_value` = participant-days with a stuck run.
+- **AU-04:** on the study data, participant-days with flags drop from 952 to 98.
+- **AU-06:** on the study data, 12 nights the day test kept fall below the window threshold (11
+  first nights, 1 night with a stuck sensor; 10 of them count in the cohort `resting_hr`), and 3
+  nights the day test dropped (75 % days) have a fully covered window and now count; the cohort
+  means move by < 0.001 bpm.
+- **AU-07:** late data outside a daily run's window reaches the weekly mart only through a backfill
+  (D-023), exactly as it reaches the daily mart.
+- **AU-11:** deploying this version requires `make run` (full refresh) once.
+- New config keys: `LOCK_FILE`, `LOCK_STALE_HOURS`, `QUARANTINE_RATE_EXCLUDED_CHECKS`;
+  `GOLD_METRICS` gains `activity_midpoint_min`.
 
 ---
 

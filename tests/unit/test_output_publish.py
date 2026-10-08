@@ -11,7 +11,13 @@ from pipeline.dq.context import DQContext, DQError, work_db_path
 from pipeline.dq.output import RECONCILED, output_invariants
 from pipeline.ingest.sources import LocalSource
 from pipeline.lake.catalog import Catalog, read_manifest
-from pipeline.publish.manifest import apply_retention, publish, rollback
+from pipeline.publish.manifest import (
+    PublishConflict,
+    RollbackError,
+    apply_retention,
+    publish,
+    rollback,
+)
 from pipeline.run import run_pipeline
 from pipeline.runtime import Run
 
@@ -99,6 +105,8 @@ def _touch(lake: Path, rel: str) -> str:
 
 def test_publish_replaces_the_manifest_keeps_history_and_rolls_back(tmp_path):
     lake = tmp_path / "lake"
+    for name in ("a", "b", "c"):
+        _touch(lake, f"silver/t/{name}.parquet")
     first, second = Run(), Run()
     cat = Catalog(lake)
     cat.stage("t", "study_date=2026-01-08", lake / "silver/t/a.parquet")
@@ -123,6 +131,39 @@ def test_publish_replaces_the_manifest_keeps_history_and_rolls_back(tmp_path):
     assert read_manifest(lake)["tables"]["t"]["study_date=2026-01-09"] == (
         "silver/t/b.parquet"
     )
+
+
+def test_publish_refuses_a_manifest_changed_by_another_run(tmp_path):
+    # D-026 AU-01: two runs read the same manifest; the second to publish would undo the first
+    lake = tmp_path / "lake"
+    slow, fast = Catalog(lake), Catalog(lake)
+    fast.stage("t", "study_date=2026-01-15", lake / "silver/t/fast.parquet")
+    publish(fast, Run(), _Log())
+    slow.stage("t", "study_date=2026-01-30", lake / "silver/t/slow.parquet")
+    assert slow.manifest_changed()
+    with pytest.raises(PublishConflict):
+        publish(slow, Run(), _Log())
+    assert read_manifest(lake)["tables"]["t"] == {
+        "study_date=2026-01-15": "silver/t/fast.parquet"
+    }
+
+
+def test_rollback_refuses_unknown_runs_and_deleted_partitions(tmp_path):
+    # D-026 AU-10
+    lake = tmp_path / "lake"
+    with pytest.raises(RollbackError, match="no published manifest"):
+        rollback(lake, "20260101T000000Z-00000000")
+    first, second = Run(), Run()
+    cat = Catalog(lake)
+    cat.stage("t", "", lake / _touch(lake, "silver/t/old.parquet"))
+    publish(cat, first, _Log())
+    cat = Catalog(lake)
+    cat.stage("t", "", lake / _touch(lake, "silver/t/new.parquet"))
+    publish(cat, second, _Log())
+    (lake / "silver/t/old.parquet").unlink()  # as retention would
+    with pytest.raises(RollbackError, match="no longer exist"):
+        rollback(lake, first.run_id)
+    assert read_manifest(lake)["run_id"] == second.run_id
 
 
 def test_retention_deletes_only_old_unreferenced_files(tmp_path):
@@ -176,7 +217,7 @@ def test_run_publishes_every_table_and_removes_its_work_database(tmp_path):
     lake = tmp_path / "lake"
     manifest = read_manifest(lake)
     assert manifest["run_id"] == run.run_id
-    assert len(manifest["tables"]) == 11
+    assert len(manifest["tables"]) == 12
     assert len(manifest["tables"]["silver_steps"]) == 28
     assert not work_db_path(lake, run).exists()
     report = json.loads(

@@ -22,7 +22,7 @@ from pipeline.dq.sleep import sleep_checks
 from pipeline.dq.survey import survey_checks
 from pipeline.runtime import Run
 
-# Cleaning steps, in execution order: callables taking the DQContext. Parts 3c-3f add theirs.
+# Cleaning steps, in execution order: callables taking the DQContext (parts 3b-3f).
 STEPS: list = [
     file_checks,
     dimension_checks,

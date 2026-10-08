@@ -12,7 +12,9 @@ import duckdb
 import pytest
 
 from pipeline.cli import main
-from pipeline.lake.catalog import Catalog, read_manifest
+from pipeline.lake.catalog import Catalog, create_views, read_manifest
+from pipeline.lake.lock import acquire, lock_path
+from pipeline.runtime import Run
 
 SOURCE = Path(__file__).resolve().parents[1] / "fixtures" / "e2e" / "source"
 # OUT-05: columns that differ between runs by construction (which run wrote the row, when a
@@ -98,6 +100,7 @@ def test_output_invariants_ran_and_hold(lake):
 def test_gold_marts(lake):
     assert _sql(lake, "SELECT count(*) FROM {gold_daily_participant}") == [(4 * 28,)]
     assert _sql(lake, "SELECT count(*) FROM {gold_weekly_participant}") == [(4 * 4,)]
+    assert _sql(lake, "SELECT count(*) FROM {gold_participant}") == [(4,)]
     # PF-04: P003 (steps per hour) is left out of resting_hr, cohort B keeps P004 only
     assert _sql(
         lake,
@@ -155,6 +158,20 @@ def test_out05_two_runs_on_the_same_input_are_identical(tmp_path):
     assert read_manifest(lake)["tables"]["gold_weekly_participant"] == weekly
 
 
+def test_a_second_writer_fails_while_the_lake_is_locked(tmp_path):
+    # D-026 AU-01: the run lock refuses a concurrent writer before it writes anything
+    lake = tmp_path / "lake"
+    assert _run(lake, "--full-refresh") == 0
+    published = read_manifest(lake)["run_id"]
+    acquire(lake, Run(), None)  # another run holds the lock
+    assert _run(lake, "--run-date", "2026-01-20") == 1
+    assert main(["rollback", published, "--lake", str(lake)]) == 1
+    assert read_manifest(lake)["run_id"] == published
+    assert main(["unlock", "--lake", str(lake)]) == 0
+    assert _run(lake, "--run-date", "2026-01-20") == 0
+    assert not lock_path(lake).exists()
+
+
 def test_query_command_reads_the_published_gold(lake, capsys):
     sql = (
         Path(__file__).resolve().parents[2]
@@ -165,4 +182,26 @@ def test_query_command_reads_the_published_gold(lake, capsys):
     assert main(["query", str(sql), "--lake", str(lake)]) == 0
     lines = capsys.readouterr().out.strip().splitlines()
     assert lines[0].startswith("| metric | n_a |")
-    assert len(lines) == 2 + 9  # header, separator, one row per gold metric
+    assert len(lines) == 2 + 10  # header, separator, one row per gold metric
+
+
+def test_deliverable_query_reproduces_the_materialized_comparison(lake):
+    # D-026 AU-09: the SQL over gold_daily_participant + gold_participant gives the same
+    # numbers as gold_chronotype_comparison (rounded as the query displays them)
+    sql = (
+        Path(__file__).resolve().parents[2]
+        / "sql"
+        / "gold"
+        / "chronotype_comparison.sql"
+    )
+    con = duckdb.connect()
+    create_views(con, lake)
+    query = con.sql(sql.read_text(encoding="utf-8")).fetchall()
+    table = con.sql(
+        """SELECT metric, n_a, round(mean_a, 2), round(median_a, 2), round(sd_a, 2), n_b,
+                  round(mean_b, 2), round(median_b, 2), round(sd_b, 2),
+                  round(diff_mean_b_minus_a, 2), round(diff_median_b_minus_a, 2),
+                  n_participants_excluded
+           FROM gold_chronotype_comparison"""
+    ).fetchall()
+    assert sorted(query) == sorted(table)

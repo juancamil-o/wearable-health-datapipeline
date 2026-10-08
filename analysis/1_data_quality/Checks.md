@@ -4,7 +4,8 @@
 - **Severity** follows D-002 (`DECISIONS.md`): `ERROR` fails the run, `QUARANTINE`
   removes the row from silver, `WARNING` keeps the row with a `dq_flags` entry.
   Every check is counted in the DQ report, including those with 0 violations.
-- Severities and actions are decided in D-003; the decision ID is shown in brackets.
+- Severities and actions are decided in D-003 (amended by D-010 and the audit, D-026 `AU-xx`);
+  the decision ID is shown in brackets.
 - **`TBD`** = still pending. Do not implement until it is decided and recorded.
 - **Config keys** are constants in `config.py`. Values not given by the data
   dictionary were set after profiling: D-010 T-01 to T-14.
@@ -125,7 +126,7 @@ Application order [D-010]: parse → convert `Z` → STP-04 → STP-06 → STP-1
 | STP-06 | `(participant_id, timestamp)` unique | — | Drop exact duplicates; conflicting → last occurrence wins [G-03] | — |
 | STP-07 | `steps` integer and ≥ hard minimum | QUARANTINE | — | `STEPS_HARD_MIN` |
 | STP-08 | `steps` ≤ hard maximum (physically impossible) | QUARANTINE | — | `STEPS_HARD_MAX` |
-| STP-09 | `steps` > soft maximum (dictionary: bursts may exceed 30) | WARNING | Flag | `STEPS_SOFT_MAX` |
+| STP-09 | `steps` > soft maximum (dictionary: bursts may exceed 30) | WARNING (report; no per-row flag) [AU-04] | Count only | `STEPS_SOFT_MAX` |
 | STP-10 | Coverage: minutes per participant-day and per participant | WARNING (flag day) | `coverage_pct` column; days below threshold flagged and excluded from cohort aggregates [M-03] | `MINUTES_PER_DAY`, `MIN_DAY_COVERAGE` |
 | STP-11 | File carries `_unit = "steps_per_hour"` | WARNING (every record of the file) | Convert every record of the file to steps per minute (÷ 60, round half up); counted [PF-02] | — |
 | STP-12 | Repeated day block: a calendar day whose records appear in more than one contiguous block of the file (after `Z` conversion) | WARNING (report: participant, day, record ranges) | — (duplicates resolved by STP-06) [PF-08] | — |
@@ -156,7 +157,7 @@ Application order [D-010]: parse → convert `Z` → STP-04 → STP-06 → STP-1
 | XS-02 | Steps during sleep are near zero: mean steps per minute over the session's non-awake stage minutes ≤ max | WARNING (session) | Flag | `STEPS_DURING_SLEEP_MAX` [T-10] |
 | XS-03 | Mean HR during sleep is lower than awake, per participant | WARNING (monitoring) | — | — |
 | XS-04 | Survey dates align with sleep wake-up dates | WARNING (report) | — | — |
-| XS-05 | Quarantine rate per source file ≤ threshold, else escalate | ERROR (D-002 rule 2) | — | `QUARANTINE_RATE_MAX` |
+| XS-05 | Quarantine rate per source file ≤ threshold, else escalate; quarantines by a stuck sensor (HR-11) do not count [AU-03] | ERROR (D-002 rule 2) | — | `QUARANTINE_RATE_MAX`, `QUARANTINE_RATE_EXCLUDED_CHECKS` |
 | XS-06 | Heart rate of a participant whose steps file carries `_unit = "steps_per_hour"` | WARNING (every HR record of the participant) | Values unchanged; participant excluded from HR cohort aggregates [PF-04] | — |
 
 ## 8. Output invariants (silver and gold)

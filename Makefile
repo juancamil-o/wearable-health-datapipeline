@@ -1,7 +1,7 @@
 UV        := uv run --frozen
 PROFILING := analysis/0_profiling/scripts
 
-.PHONY: setup manifest profile fetch-data ingest bronze dq run query test lint docker-build docker-run docker-test
+.PHONY: setup manifest profile audit fetch-data ingest bronze dq run query unlock test lint docker-build docker-run docker-query docker-test
 
 # --- Environment ----------------------------------------------------------------
 
@@ -14,6 +14,10 @@ setup:
 # Re-pin the raw snapshot from S3. Run on purpose only; `profile` never calls it.
 manifest:
 	$(UV) python $(PROFILING)/build_manifest.py
+
+# Re-measure the audit findings on the current lake (analysis only; after `make run`).
+audit:
+	PYTHONPATH=src $(UV) python analysis/3_audit/scripts/measure.py
 
 # Run every profiling script in numeric order. Stops at the first failure.
 profile:
@@ -50,9 +54,16 @@ dq:
 run:
 	$(PIPELINE) run $(RUN_ARGS)
 
-# Deliverable query (D-005 A-12, A-13) against the published gold tables; QUERY=<file> for another.
+# Deliverable query (D-005 A-12, A-13, D-026 AU-09) against the published gold tables;
+# QUERY=<file> for another.
+QUERY_FILE = $(or $(QUERY),sql/gold/chronotype_comparison.sql)
 query:
-	@$(PIPELINE) query $(or $(QUERY),sql/gold/chronotype_comparison.sql)
+	@$(PIPELINE) query $(QUERY_FILE)
+
+# Remove the lake lock left by a run that died (D-026 AU-01; a lock older than LOCK_STALE_HOURS
+# is replaced automatically).
+unlock:
+	$(PIPELINE) unlock
 
 test:  # D-007 A-28
 	$(UV) pytest
@@ -72,6 +83,10 @@ docker-build:
 # user so the files it writes are yours.
 docker-run: docker-build
 	docker run --rm --user $$(id -u):$$(id -g) -v "$(CURDIR)/data:/app/data" $(IMAGE) run $(RUN_ARGS)
+
+# The deliverable query in the container, against the lake in ./data (no local Python needed).
+docker-query: docker-build
+	@docker run --rm --user $$(id -u):$$(id -g) -v "$(CURDIR)/data:/app/data" $(IMAGE) query $(QUERY_FILE)
 
 # The test image: pytest inside the container (what CI runs).
 docker-test:

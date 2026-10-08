@@ -14,7 +14,8 @@ Order (D-010 "Minute-data cleaning order"), per source:
   STP-11          files tagged steps_per_hour converted ÷ 60, half up  WARNING (PF-02)
   STP-07 / STP-08 steps integer, ≥ hard min, ≤ hard max                QUARANTINE
   HR-08           heart rate integer within the hard range             QUARANTINE
-  STP-09 / HR-09  outside the soft range                               WARNING
+  STP-09          above the soft maximum (bursts allowed)              report only (D-026 AU-04)
+  HR-09           outside the soft range                               WARNING
   HR-10           above the participant's max_heart_rate               WARNING
   HR-11           stuck sensor: identical value over ≥ N consecutive minutes → whole run
                   QUARANTINE
@@ -227,12 +228,15 @@ def steps_checks(ctx: DQContext) -> None:
     )
     ctx.record("STP-08", src, rows_checked=left, violations=q, rows_quarantined=q)
 
-    # STP-09 — above the soft maximum (bursts may exceed it: flag only).
+    # STP-09 — above the soft maximum. The dictionary allows bursts above it, so the minutes
+    # are counted in the report, not flagged on the row (D-026 AU-04).
     ctx.record(
         "STP-09",
         src,
         rows_checked=left - q,
-        violations=ctx.flag(t, f"v::BIGINT > {STEPS_SOFT_MAX}", "STP-09"),
+        violations=_n(
+            ctx, f"SELECT count(*) FROM {t} WHERE v::BIGINT > {STEPS_SOFT_MAX}"
+        ),
     )
     ctx.rebuild(
         t,

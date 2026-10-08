@@ -1,9 +1,8 @@
 """
 Pipeline configuration.
 
-Every threshold and constant lives here, never hardcoded (CLAUDE.md). Values are added as the
-stages that use them are implemented. Still to come, from DECISIONS.md: D-003 "Confirmed
-constants" and D-010 T-01 to T-14 (thresholds, LOOKBACK_DAYS, RUN_RETENTION_DAYS).
+Every threshold and constant lives here, never hardcoded (CLAUDE.md): the D-003 "Confirmed
+constants", the D-010 thresholds T-01 to T-14 and the audit settings of D-026.
 
 The profiling constants in analysis/0_profiling/scripts/config.py are not reused here:
 they describe claims under test, not pipeline rules.
@@ -119,6 +118,9 @@ PARSE_ERRORS_SUBDIR = "_parse_errors"  # under the bronze layer (D-015 FC-02)
 DQ_LAYER = "dq"
 WORK_SUBDIR = "_work"  # per-run DuckDB work area (D-014 DQ-01)
 QUARANTINE_RATE_MAX = 0.05  # XS-05 escalation threshold (D-010 T-11)
+# Quarantine checks left out of the XS-05 rate (D-026 AU-03): a stuck sensor is a known physical
+# failure of one device, not a sign that the source format changed.
+QUARANTINE_RATE_EXCLUDED_CHECKS = ("HR-11",)
 
 # FS-07 text normalization (D-003 G-02, D-015).
 LOWERCASE_COLUMNS = ("gender", "wear_site", "stage")
@@ -189,6 +191,10 @@ MANIFEST_FILE = (
     "_manifest.json"  # publish manifest at the lake root (A-20, D-012 IG-01)
 )
 MANIFEST_HISTORY_SUBDIR = "_manifests"  # every published manifest, for rollback (A-20)
+# One writer at a time (D-026 AU-01): a run holds this lock file at the lake root; a lock older
+# than LOCK_STALE_HOURS belongs to a run that died without releasing it and is replaced.
+LOCK_FILE = "_lock.json"
+LOCK_STALE_HOURS = 6
 LOOKBACK_DAYS = 3  # T-13: a run for date D rewrites D and the 3 days before it
 RUN_RETENTION_DAYS = 30  # T-14
 MIN_DAY_COVERAGE = 0.80  # T-09, STP-10 / HR-12
@@ -204,9 +210,10 @@ STUDY_WEEK_DAYS = 7  # A-11: study week 1 = days 1-7 from STUDY_START
 # Computed DOUBLEs are rounded so that re-runs publish identical values: parallel aggregation can
 # change the last bits of a mean or standard deviation (found by the weekly snapshot check).
 GOLD_DECIMALS = 6
-GOLD_METRICS = (  # A-13, D-011: weekly and cohort metrics, in column order
+GOLD_METRICS = (  # A-13, D-011, D-026 AU-09: weekly and cohort metrics, in column order
     "steps_total",
     "active_minutes",
+    "activity_midpoint_min",
     "resting_hr",
     "total_sleep_min",
     "sleep_efficiency_pct",
