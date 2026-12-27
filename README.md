@@ -4,6 +4,8 @@ Turns the raw study exports (50 participants, 28 days: steps, heart rate, sleep,
 into analysis-ready tables for clinical analytics (daily) and biostatistics (weekly).
 Design decisions are recorded in [`DECISIONS.md`](DECISIONS.md) and are binding.
 
+> Built as a take-home data engineering assessment and published with permission. The study data belongs to the company that set the assessment and is not included: `SOURCE_S3_URI` in `src/pipeline/config.py` points to a placeholder bucket. The 136 tests run on the small fixtures in `tests/fixtures/`.
+
 ## Phases
 
 | # | Phase | Where | Status |
